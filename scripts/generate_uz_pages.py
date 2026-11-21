@@ -1224,7 +1224,7 @@ def generate_uz_index(products_uz: list) -> str:
             page_location: window.location.href,
             lead_source: 'uz_index_wa'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch (err) {{}}
     }});
@@ -1612,7 +1612,7 @@ def generate_uz_shop(products_uz: list) -> str:
             page_location: window.location.href,
             lead_source: 'uz_shop_wa'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch (err) {{}}
     }});
@@ -2818,7 +2818,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
               page_location: window.location.href,
               lead_source: 'uz_product_' + PRODUCT.id
             }});
-            gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+            gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': Number(currentActivePrice) || 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
           }}
         }} catch(e){{}}
       }});
@@ -2856,7 +2856,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
             page_location: window.location.href,
             lead_source: 'uz_wa_link'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': Number((typeof currentActivePrice !== 'undefined' ? currentActivePrice : 40000)) || 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch(err){{}}
     }});
@@ -3250,7 +3250,7 @@ def generate_uz_service_pages():
             method: 'WhatsApp',
             page_location: window.location.href
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
         if (typeof fbq === 'function') {{
           fbq('track', 'Contact');
@@ -3437,7 +3437,7 @@ def generate_uz_service_pages():
             method: 'WhatsApp',
             page_location: window.location.href
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 30000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch (err) {{}}
     }});

@@ -1596,8 +1596,8 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
           }});
           gtag('event', 'conversion', {{
             'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-',
-            'value': 1.0,
-            'currency': 'USD',
+            'value': Number(currentActivePrice) || 40000,
+            'currency': 'KZT',
             'transport_type': 'beacon'
           }});
         }}
@@ -1644,8 +1644,8 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
           }});
           gtag('event', 'conversion', {{
             'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-',
-            'value': 1.0,
-            'currency': 'USD',
+            'value': Number((typeof currentActivePrice !== 'undefined' ? currentActivePrice : 40000)) || 40000,
+            'currency': 'KZT',
             'transport_type': 'beacon'
           }});
         }}

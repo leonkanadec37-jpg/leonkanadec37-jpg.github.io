@@ -1702,7 +1702,7 @@ def generate_hub_page(hub, products):
             page_location: window.location.href,
             lead_source: 'seo_hub'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch (err) {{}}
     }});
@@ -2096,7 +2096,7 @@ def generate_kz_hub_page(slug: str, hub_meta: dict, products: list):
             page_location: window.location.href,
             lead_source: 'seo_hub'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch (err) {{}}
     }});
@@ -2492,7 +2492,7 @@ def generate_uz_hub_page(slug: str, hub_meta: dict, products: list):
             page_location: window.location.href,
             lead_source: 'seo_hub'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch (err) {{}}
     }});

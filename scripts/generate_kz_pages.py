@@ -1162,7 +1162,7 @@ def generate_kz_index(products_kz: list) -> str:
             page_location: window.location.href,
             lead_source: 'kz_index_wa'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch (err) {{}}
     }});
@@ -1571,7 +1571,7 @@ def generate_kz_shop(products_kz: list) -> str:
             page_location: window.location.href,
             lead_source: 'kz_shop_wa'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch (err) {{}}
     }});
@@ -2892,7 +2892,7 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
               page_location: window.location.href,
               lead_source: 'kz_product_' + PRODUCT.id
             }});
-            gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+            gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': Number(currentActivePrice) || 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
           }}
         }} catch(e){{}}
       }});
@@ -2930,7 +2930,7 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
             page_location: window.location.href,
             lead_source: 'kz_wa_link'
           }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 1.0, 'currency': 'USD', 'transport_type': 'beacon' }});
+          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': Number((typeof currentActivePrice !== 'undefined' ? currentActivePrice : 40000)) || 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
         }}
       }} catch(err){{}}
     }});
