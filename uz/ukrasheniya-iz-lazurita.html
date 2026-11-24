@@ -557,8 +557,12 @@
           <a href="/kz/ukrasheniya-iz-lazurita.html" hreflang="kk" onclick="localStorage.setItem('lang','kk')">KZ</a>
           <a href="/uz/ukrasheniya-iz-lazurita.html" hreflang="uz" class="active" onclick="localStorage.setItem('lang','uz')">UZ</a>
         </nav>
-        <a class="cart-link" href="/uz/cart.html" aria-label="Savatcha">
-          <span data-i18n="nav.cart">Savatcha</span> <span id="cartBadge" class="cart-badge" style="display:none"></span>
+        <a class="header-wa-link" href="https://wa.me/77054510584?text=Salom!%20Livi%20Jewelry%20taqinchoqlari%20bo‘yicha%20maslahat%20olmoqchiman." target="_blank" rel="noopener" aria-label="WhatsApp orqali buyurtma berish" data-wa-source="header">
+          <svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+            <path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/>
+            <path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/>
+          </svg>
+          <span>WhatsApp</span>
         </a>
       </div>
     </div>
@@ -637,13 +641,11 @@
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
             </a>
-            <a href="/uz/cart.html" class="smm-icon-btn smm-cart-btn" aria-label="Savatcha">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            <a href="https://wa.me/77054510584?text=Salom!%20Livi%20Jewelry%20taqinchoqlari%20bo‘yicha%20maslahat%20olmoqchiman." class="smm-icon-btn smm-wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp orqali buyurtma berish" data-wa-source="mobile_menu">
+              <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+                <path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/>
+                <path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/>
               </svg>
-              <span class="cart-badge smm-cart-badge" style="display:none"></span>
             </a>
           </div>
         </div>
@@ -1023,20 +1025,6 @@
       if (back) back.onclick = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.classList.remove('drawer-open'); };
     }
 
-    function updateBadge() {
-      try {
-        const raw = localStorage.getItem('livi_cart_v3') || localStorage.getItem('livi_cart_v2') || '[]';
-        const items = JSON.parse(raw);
-        const count = Array.isArray(items) ? items.reduce((s, i) => s + Number(i.qty || 0), 0) : 0;
-        const b = document.getElementById('cartBadge');
-        if (b) {
-          b.textContent = count > 0 ? count : '';
-          b.style.display = count > 0 ? 'inline-block' : 'none';
-        }
-      } catch (e) {}
-    }
-    updateBadge();
-
     document.querySelectorAll('.grid .card').forEach((card, idx) => {
       card.addEventListener('click', function() {
         if (typeof gtag === 'function') {
@@ -1052,38 +1040,8 @@
       });
     });
 
-    // Отслеживание кликов по ссылкам WhatsApp на SEO-хабе
-    document.addEventListener('click', function(e) {
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a) return;
-      try {
-        if (window.fbq) {
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {
-            content_name: document.title,
-            currency: 'KZT'
-          });
-        }
-        if (typeof gtag === 'function') {
-          gtag('event', 'generate_lead', {
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'seo_hub'
-          });
-          gtag('event', 'whatsapp_click', {
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'seo_hub'
-          });
-          gtag('event', 'conversion', { 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' });
-        }
-      } catch (err) {}
-    });
-  </script>
+</script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </body>
 </html>

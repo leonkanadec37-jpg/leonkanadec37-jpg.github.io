@@ -11,23 +11,6 @@
 
     let savedScrollY = 0;
 
-    function updateBadges() {
-      try {
-        const raw = localStorage.getItem('livi_cart_v3') || '[]';
-        const items = JSON.parse(raw);
-        const count = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
-        const badges = document.querySelectorAll('.cart-badge');
-        badges.forEach(b => {
-          if (count > 0) {
-            b.textContent = String(count);
-            b.style.display = 'inline-flex';
-          } else {
-            b.style.display = 'none';
-          }
-        });
-      } catch (e) {}
-    }
-
     function setOpen(open, returnFocus = false, isKeyboard = false) {
       if (!open && returnFocus) {
         try { trigger.focus(); } catch(e) {}
@@ -39,7 +22,6 @@
         savedScrollY = window.scrollY || window.pageYOffset || 0;
         document.documentElement.classList.add('drawer-open');
         document.body.classList.add('drawer-open');
-        updateBadges();
         const materials = menu.querySelector('.storefront-materials');
         if (materials) materials.open = desktop.matches;
         if (isKeyboard) {
@@ -87,8 +69,6 @@
       if (!menu.hidden) setOpen(false, false, false);
     });
 
-    updateBadges();
-    window.addEventListener('storage', updateBadges);
   }
 
   if (document.readyState === 'loading') {

@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """
 Единый оркестратор сборки и проверки сайта Livi Jewelry (livijewelry.kz):
-Последовательно запускает все генераторы кодовой базы и тестовый сьют:
+Последовательно запускает все генераторы кодовой базы и тестовый сьют.
+Корзины на сайте нет: единственный канал заказа — WhatsApp (scripts/wa-order.js).
   1) generate_product_pages.py (RU страницы товаров + пререндеринг витрин)
   2) generate_seo_hubs.py (21 кластерный SEO-хаб на RU, KZ, UZ)
   3) generate_kz_pages.py (витрина KZ + казахские страницы товаров)
@@ -33,10 +34,12 @@ except Exception:
 
 STEPS = [
     ("scripts/generate_mobile_images.py", "0/10 Генерация мобильных 750w WebP изображений"),
+    ("scripts/patch_static_pages.py", "0/10 Единая шапка (WhatsApp вместо корзины) на статичных страницах"),
     ("scripts/generate_product_pages.py", "1/10 Генерация RU страниц товаров и пререндеринг витрин"),
     ("scripts/generate_seo_hubs.py", "2/10 Генерация 21 кластерного SEO-хаба (RU, KZ, UZ)"),
     ("scripts/generate_kz_pages.py", "3/10 Генерация казахской витрины и KZ страниц товаров"),
     ("scripts/generate_uz_pages.py", "4/10 Генерация узбекской витрины и UZ страниц товаров"),
+    ("scripts/generate_cart_pages.py", "4/10 Служебные cart.html (RU/KZ/UZ): корзина отключена, заказ в WhatsApp"),
     ("scripts/generate_feed.py", "5/10 Генерация товарного фида Google Shopping"),
     ("scripts/generate_kaspi_feed.py", "6/10 Генерация товарного фида и каталога Kaspi.kz"),
     ("scripts/generate_2gis_catalog.py", "7/10 Генерация товарного фида и каталога 2ГИС"),

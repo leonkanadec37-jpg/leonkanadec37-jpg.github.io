@@ -23,7 +23,6 @@ from catalog_pricing import catalog_price, price_html
 
 BASE_URL = "https://livijewelry.kz"
 PRODUCTS_FILE = "products.json"
-AW_CONV_LABEL = "AW-16793974126/Xk1CCKDnu7QdEO7q_sc-"
 
 
 def safe_write_text(file_path: str, content: str, retries: int = 5, delay: float = 0.15) -> None:
@@ -1646,20 +1645,6 @@ def generate_hub_page(hub, products):
       if (back) back.onclick = () => {{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.classList.remove('drawer-open'); }};
     }}
 
-    function updateBadge() {{
-      try {{
-        const raw = localStorage.getItem('livi_cart_v3') || localStorage.getItem('livi_cart_v2') || '[]';
-        const items = JSON.parse(raw);
-        const count = Array.isArray(items) ? items.reduce((s, i) => s + Number(i.qty || 0), 0) : 0;
-        const b = document.getElementById('cartBadge');
-        if (b) {{
-          b.textContent = count > 0 ? count : '';
-          b.style.display = count > 0 ? 'inline-block' : 'none';
-        }}
-      }} catch (e) {{}}
-    }}
-    updateBadge();
-
     document.querySelectorAll('.grid .card').forEach((card, idx) => {{
       card.addEventListener('click', function() {{
         if (typeof gtag === 'function') {{
@@ -1675,39 +1660,9 @@ def generate_hub_page(hub, products):
       }});
     }});
 
-    // Отслеживание кликов по ссылкам WhatsApp на SEO-хабе
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a) return;
-      try {{
-        if (window.fbq) {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            content_name: document.title,
-            currency: 'KZT'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'seo_hub'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'seo_hub'
-          }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-        }}
-      }} catch (err) {{}}
-    }});
-  </script>
+</script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </body>
 </html>
 """
@@ -2040,20 +1995,6 @@ def generate_kz_hub_page(slug: str, hub_meta: dict, products: list):
       if (back) back.onclick = () => {{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.classList.remove('drawer-open'); }};
     }}
 
-    function updateBadge() {{
-      try {{
-        const raw = localStorage.getItem('livi_cart_v3') || localStorage.getItem('livi_cart_v2') || '[]';
-        const items = JSON.parse(raw);
-        const count = Array.isArray(items) ? items.reduce((s, i) => s + Number(i.qty || 0), 0) : 0;
-        const b = document.getElementById('cartBadge');
-        if (b) {{
-          b.textContent = count > 0 ? count : '';
-          b.style.display = count > 0 ? 'inline-block' : 'none';
-        }}
-      }} catch (e) {{}}
-    }}
-    updateBadge();
-
     document.querySelectorAll('.grid .card').forEach((card, idx) => {{
       card.addEventListener('click', function() {{
         if (typeof gtag === 'function') {{
@@ -2069,39 +2010,9 @@ def generate_kz_hub_page(slug: str, hub_meta: dict, products: list):
       }});
     }});
 
-    // Отслеживание кликов по ссылкам WhatsApp на SEO-хабе
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a) return;
-      try {{
-        if (window.fbq) {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            content_name: document.title,
-            currency: 'KZT'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'seo_hub'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'seo_hub'
-          }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-        }}
-      }} catch (err) {{}}
-    }});
-  </script>
+</script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </body>
 </html>
 """
@@ -2436,20 +2347,6 @@ def generate_uz_hub_page(slug: str, hub_meta: dict, products: list):
       if (back) back.onclick = () => {{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.classList.remove('drawer-open'); }};
     }}
 
-    function updateBadge() {{
-      try {{
-        const raw = localStorage.getItem('livi_cart_v3') || localStorage.getItem('livi_cart_v2') || '[]';
-        const items = JSON.parse(raw);
-        const count = Array.isArray(items) ? items.reduce((s, i) => s + Number(i.qty || 0), 0) : 0;
-        const b = document.getElementById('cartBadge');
-        if (b) {{
-          b.textContent = count > 0 ? count : '';
-          b.style.display = count > 0 ? 'inline-block' : 'none';
-        }}
-      }} catch (e) {{}}
-    }}
-    updateBadge();
-
     document.querySelectorAll('.grid .card').forEach((card, idx) => {{
       card.addEventListener('click', function() {{
         if (typeof gtag === 'function') {{
@@ -2465,39 +2362,9 @@ def generate_uz_hub_page(slug: str, hub_meta: dict, products: list):
       }});
     }});
 
-    // Отслеживание кликов по ссылкам WhatsApp на SEO-хабе
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a) return;
-      try {{
-        if (window.fbq) {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            content_name: document.title,
-            currency: 'KZT'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'seo_hub'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'seo_hub'
-          }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-        }}
-      }} catch (err) {{}}
-    }});
-  </script>
+</script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </body>
 </html>
 """
@@ -2754,6 +2621,8 @@ def standardize_hub_header_and_drawer(file_path: str, slug: str):
     content = re.sub(r'<a\s+href="[^"]*kz/shop\.html"[^>]*>Қазақша\s+каталог</a>\s*', '', content)
     if '/scripts/storefront-menu.js' not in content:
         content = content.replace('</body>', '  <script src="/scripts/storefront-menu.js" defer></script>\n</body>')
+    if '/scripts/wa-order.js' not in content:
+        content = content.replace('</body>', '  <script src="/scripts/wa-order.js" defer></script>\n</body>')
 
     safe_write_text(file_path, content)
 
