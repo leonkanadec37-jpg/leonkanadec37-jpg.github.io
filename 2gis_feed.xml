@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2026-11-30 10:00">
+<yml_catalog date="2026-12-02 10:00">
   <shop>
     <name>Livi Jewelry</name>
     <company>Livi Jewelry — Авторские украшения ручной работы</company>
@@ -107,16 +107,6 @@
         <picture>https://livijewelry.kz/assets/kole-iz-agata-i-granata-s-koltsom-40000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из агата и граната — 36 000 тг, Кольцо — 12 000 тг. Полная стоимость комплекта — 48 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Драматичное и глубокое сочетание бархатно-черного агата и искристого граненого граната винного оттенка. Комплект подчеркивает статусность и утонченный вкус, превосходно дополняя вечерний наряд, кашемир или деловой костюм. Стойкая фурнитура не темнеет.]]></description>
-      </offer>
-      <offer id="prod_11" available="false">
-        <name>Колье из аметиста и розового кварца, серьги из аметиста</name>
-        <url>https://livijewelry.kz/product/prod_11.html?v=full</url>
-        <price>61000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>4</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-ametista-i-rozovogo-kvartsa-s-sergami-45000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[В комплекте: Колье из аметиста и розового кварца — 45 000 тг, Серьги из аметиста — 16 000 тг. Полная стоимость комплекта — 61 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Утонченная пастельная композиция, соединяющая нежность пудрового розового кварца и прохладное сияние лавандового аметиста. Создает романтичный, женственный образ, идеально освежая тон лица. Серьги из аметиста можно приобрести отдельно.]]></description>
       </offer>
       <offer id="prod_12" available="true">
         <name>Колье из жадеита и тигрового глаза, серьги из тигрового глаза</name>
@@ -518,16 +508,6 @@
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из натурального жемчуга — 75 000 тг, Серьги — 18 000 тг. Полная стоимость комплекта — 93 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
       </offer>
-      <offer id="prod_74" available="false">
-        <name>Колье из черного жемчуга, гематита и ювелирного стекла</name>
-        <url>https://livijewelry.kz/product/prod_74.html</url>
-        <price>30000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>1</categoryId>
-        <picture>https://livijewelry.kz/assets/gematita-i-yuvelirnogo-stekla-30000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Авторское украшение ручной работы: Колье из черного жемчуга, гематита и ювелирного стекла. Выполнено из отборных материалов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
-      </offer>
       <offer id="prod_75" available="true">
         <name>Колье из чешского стекла и серьги</name>
         <url>https://livijewelry.kz/product/prod_75.html?v=full</url>
@@ -577,16 +557,6 @@
         <picture>https://livijewelry.kz/assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из лунного камня и жемчуга Майорка — 35 000 тг, Кольцо — 16 000 тг. Полная стоимость комплекта — 51 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
-      </offer>
-      <offer id="prod_80" available="false">
-        <name>Серьги пусеты</name>
-        <url>https://livijewelry.kz/product/prod_80.html</url>
-        <price>17000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>3</categoryId>
-        <picture>https://livijewelry.kz/assets/sergi-pusety-16000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Дизайнерские серьги ручной работы: Серьги пусеты. Выполнены из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенные ювелирные швензы со стойким защитным покрытием не темнеют и комфортны для чувствительной кожи. Комфортный легкий вес для ежедневной носки и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>
       <offer id="prod_81" available="true">
         <name>Сотуар из чешского стекла</name>
@@ -717,16 +687,6 @@
         <picture>https://livijewelry.kz/assets/kole-iz-yashmy-i-braslet-53000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из яшмы — 38 000 тг, Браслет — 15 000 тг. Полная стоимость комплекта — 53 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
-      </offer>
-      <offer id="prod_94" available="false">
-        <name>Серьги пусеты</name>
-        <url>https://livijewelry.kz/product/prod_94.html</url>
-        <price>17000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>3</categoryId>
-        <picture>https://livijewelry.kz/assets/sergi-pusety-17000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Дизайнерские серьги ручной работы: Серьги пусеты. Выполнены из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенные ювелирные швензы со стойким защитным покрытием не темнеют и комфортны для чувствительной кожи. Комфортный легкий вес для ежедневной носки и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>
       <offer id="prod_98" available="true">
         <name>Сотуар из бирюзы</name>
