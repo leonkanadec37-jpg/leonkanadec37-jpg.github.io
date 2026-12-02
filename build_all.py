@@ -33,6 +33,7 @@ except Exception:
     pass
 
 STEPS = [
+    ("scripts/catalog_pricing.py", "0/10 Встраивание правил цен pricing_rules.json в catalog-pricing.js"),
     ("scripts/generate_mobile_images.py", "0/10 Генерация мобильных 750w WebP изображений"),
     ("scripts/patch_static_pages.py", "0/10 Единая шапка (WhatsApp вместо корзины) на статичных страницах"),
     ("scripts/generate_product_pages.py", "1/10 Генерация RU страниц товаров и пререндеринг витрин"),

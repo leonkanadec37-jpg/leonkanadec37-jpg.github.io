@@ -5,6 +5,9 @@
 - prod_20: Колье из флюорита и цирконов
 - prod_24: Колье из жемчуга и лазурита
 - prod_11: Комплект (колье из аметиста и розового кварца + серьги из аметиста)
+
+ВНИМАНИЕ: скрипт вызывает ПЛАТНЫЙ Gemini (GEMINI_API_KEY). Это не тест: запускайте вручную
+(python scripts/ai_preview_batch.py). Перенесён из tests/, чтобы pytest не тратил токены.
 """
 
 import io
@@ -70,7 +73,7 @@ TEST_ITEMS = [
 
 def generate_item(client, item, root_dir):
     ref_path = root_dir / item["ref"]
-    out_path = pathlib.Path(__file__).resolve().parent / "fixtures" / item["out"]
+    out_path = pathlib.Path(__file__).resolve().parent.parent / "tests" / "fixtures" / item["out"]
 
     if not ref_path.exists():
         print(f"[{item['id']}] Ошибка: файл референса не найден: {ref_path}")

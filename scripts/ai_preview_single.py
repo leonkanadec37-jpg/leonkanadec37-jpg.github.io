@@ -3,6 +3,9 @@
 """
 Тестовая AI-генерация кадра на модели для колье Livi Jewelry
 с использованием модели gemini-2.5-flash-image через библиотеку google.genai.
+
+ВНИМАНИЕ: скрипт вызывает ПЛАТНЫЙ Gemini (GEMINI_API_KEY). Это не тест: запускайте вручную
+(python scripts/ai_preview_single.py). Перенесён из tests/, чтобы pytest не тратил токены.
 """
 
 import io
@@ -17,7 +20,7 @@ API_KEY = os.environ.get("GEMINI_API_KEY", "")
 def main():
     root_dir = pathlib.Path(__file__).resolve().parent.parent
     ref_image_path = root_dir / "assets" / "kole-iz-naturalnogo-zhemchuga-80000.webp"
-    output_path = pathlib.Path(__file__).resolve().parent / "fixtures" / "test_model_preview.webp"
+    output_path = pathlib.Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "test_model_preview.webp"
 
     if not ref_image_path.exists():
         print(f"Ошибка: референс не найден: {ref_image_path}")
