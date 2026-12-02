@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2026-12-02 10:28">
+<yml_catalog date="2026-12-02 20:09">
   <shop>
     <name>Livi Jewelry</name>
     <company>Livi Jewelry — Авторские украшения ручной работы</company>
@@ -528,7 +528,7 @@
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из чешского стекла Бургундия — 50 000 тг, Серьги — 14 000 тг. Полная стоимость комплекта — 64 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
       </offer>
-      <offer id="prod_77" available="true">
+      <offer id="prod_77" available="false">
         <name>Колье из жемчуга Майорка и ювелирного стекла, серьги</name>
         <url>https://livijewelry.kz/product/prod_77.html?v=full</url>
         <price>49000</price>
