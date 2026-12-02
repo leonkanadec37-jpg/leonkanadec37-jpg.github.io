@@ -17,7 +17,6 @@ STATIC_FILES = {
     "index.html": {"ru": "/", "kk": "/kz/", "uz": "/uz/"},
     "shop.html": {"ru": "/shop.html", "kk": "/kz/shop.html", "uz": "/uz/shop.html"},
     "delivery.html": {"ru": "/delivery.html", "kk": "/kz/delivery.html", "uz": "/uz/delivery.html"},
-    "cart.html": {"ru": "/cart.html", "kk": "/kz/cart.html", "uz": "/uz/cart.html"},
     "privacy.html": {"ru": "/privacy.html", "kk": "/kz/privacy.html", "uz": "/uz/privacy.html"},
     "terms.html": {"ru": "/terms.html", "kk": "/kz/terms.html", "uz": "/uz/terms.html"},
     "404.html": {"ru": "/", "kk": "/kz/", "uz": "/uz/"},
@@ -44,6 +43,8 @@ def patch_files():
         patched = pat.sub(new_header, content, count=1)
         if "/scripts/storefront-menu.js" not in patched:
             patched = patched.replace("</body>", '  <script src="/scripts/storefront-menu.js" defer></script>\n</body>')
+        if "/scripts/wa-order.js" not in patched:
+            patched = patched.replace("</body>", '  <script src="/scripts/wa-order.js" defer></script>\n</body>')
 
         with open(filepath, "w", encoding="utf-8") as f:
             f.write(patched)

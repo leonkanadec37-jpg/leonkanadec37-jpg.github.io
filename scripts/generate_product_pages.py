@@ -43,7 +43,6 @@ from catalog_pricing import (
 SITE_URL = "https://livijewelry.kz"
 GA_ID = "G-YFF2TR0N36"
 AW_ID = "AW-16793974126"
-AW_CONV_LABEL = "AW-16793974126/Xk1CCKDnu7QdEO7q_sc-"
 FB_PIXEL_1 = "199604456030882"
 GOOGLE_VERIFICATION = "qvEv0YmsvczSUOBETXFI8aaUjGutqAYqzEWuZ2f0Zz0"
 
@@ -714,7 +713,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
     }
 
     wa_text = (
-        f"Здравствуйте! Хочу уточнить наличие и заказать: {default_active_title} (Артикул: {livi_sku}) за {price_fmt} ₸ ✨\n"
+        f"Здравствуйте! Хочу уточнить наличие и заказать: {default_active_title} (Артикул: {livi_sku}) за {price_fmt} ₸\n"
         f"Ссылка: {page_url}"
     )
     wa_href = f"https://wa.me/77054510584?text={html.escape(re.sub(r' ', '%20', wa_text.replace(chr(10), '%0A')))}"
@@ -759,11 +758,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
     for pr in pairs:
         pr_id = pr["id"]
         pr_title = html.escape(pr["title"].strip())
-        pr_price_num = catalog_price(pr)
         pr_price_markup = price_html(pr, "ru")
-        pr_main = main_bundle_option(pr)
-        pr_cart_id = f"{pr_id}-{pr_main[0]}" if pr_main else pr_id
-        pr_bundle_attr = f' data-bundle="{html.escape(pr_main[1]["name"])}"' if pr_main else ""
         pr_img = "/" + pr["image"].lstrip("/")
         pr_base, _ = os.path.splitext(pr_img)
         pr_thumb = f"{pr_base}-400w.webp"
@@ -775,7 +770,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
             </a>
             <a href="/product/{pr_id}.html" class="pair-title">{pr_title}</a>
             <div class="pair-price">{pr_price_markup}</div>
-            <button type="button" class="pair-add-btn" data-id="{pr_id}" data-cart-id="{pr_cart_id}"{pr_bundle_attr} data-title="{pr_title}" data-price="{pr_price_num}" data-image="{pr_img}" data-url="/product/{pr_id}.html">+ Добавить</button>
+            <a class="pair-more-link" href="/product/{pr_id}.html">Подробнее →</a>
           </article>""")
     pairs_block_html = f"""        <section class="product-pairs-with" aria-label="С этим носят">
           <h2 class="product-pairs-title">С этим носят</h2>
@@ -783,30 +778,6 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
 {"\n".join(pairs_cards)}
           </div>
         </section>\n""" if pairs_cards else ""
-
-    # D5. Рекомендации для мини-корзины (R4: до 4 кандидатов, исключая текущий и уже добавленный товар)
-    mini_recs = find_pairs_with_products(product, all_products, limit=4)
-    mini_rec_items = []
-    for mr in mini_recs:
-        mr_id = mr["id"]
-        mr_title = html.escape(mr["title"].strip())
-        mr_price_num = catalog_price(mr)
-        mr_price_markup = price_html(mr, "ru")
-        mr_main = main_bundle_option(mr)
-        mr_cart_id = f"{mr_id}-{mr_main[0]}" if mr_main else mr_id
-        mr_bundle_attr = f' data-bundle="{html.escape(mr_main[1]["name"])}"' if mr_main else ""
-        mr_img = "/" + mr["image"].lstrip("/")
-        mr_base, _ = os.path.splitext(mr_img)
-        mr_thumb = f"{mr_base}-400w.webp"
-        mini_rec_items.append(f"""          <div class="mini-rec-card">
-            <img src="{mr_thumb}" alt="{mr_title}" width="48" height="64" class="mini-rec-img" loading="lazy">
-            <div class="mini-rec-info">
-              <div class="mini-rec-title">{mr_title}</div>
-              <div class="mini-rec-price">{mr_price_markup}</div>
-            </div>
-            <button type="button" class="mini-rec-add" data-id="{mr_id}" data-cart-id="{mr_cart_id}"{mr_bundle_attr} data-title="{mr_title}" data-price="{mr_price_num}" data-image="{mr_img}" data-url="/product/{mr_id}.html">+ Добавить</button>
-          </div>""")
-    mini_rec_html = "\n".join(mini_rec_items)
 
     # Воздушный абзац описания (без сырых ценников комплекта в начале)
     about_text = description
@@ -910,6 +881,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=4">
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 
   <!-- Schema.org JSON-LD: Product (Merchant Listing) -->
   <script type="application/ld+json">
@@ -963,17 +935,14 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
 {customizer_html}
 
         <div class="product-cta-group">
-          <button type="button" class="btn primary" id="addToCartBtn">В корзину — {price_fmt} ₸</button>
-          <a class="btn outline" id="waOrderBtn" href="{wa_href}" target="_blank" rel="noopener">
+          <a class="btn primary btn-wa-order" id="waOrderBtn" href="{wa_href}" target="_blank" rel="noopener" data-wa-source="product_cta">
             <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
               <path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/>
               <path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/>
             </svg>
-            <span>Заказать в 1 клик в WhatsApp</span>
+            <span>Заказать в WhatsApp</span>
           </a>
-        </div>
-        <div id="addedToast" class="added-toast" role="status" aria-live="polite" style="display:none;">
-          ✓ Украшение добавлено в корзину! <a href="/cart.html" style="text-decoration:underline;font-weight:600;margin-left:6px;">Перейти к оформлению →</a>
+          <p class="wa-order-note">Менеджер подтвердит наличие, размер и доставку по Казахстану · ежедневно 11:00–17:00</p>
         </div>
 
 {bundle_badge_html}{pairs_block_html}        <!-- Блок «Об украшении» -->
@@ -1039,15 +1008,12 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
           <span class="sticky-bar-price">{price_fmt} ₸</span>
         </div>
         <div class="sticky-bar-actions">
-          <button type="button" class="btn-sticky-cart" id="stickyCartBtn">
-            <span>В корзину</span>
-          </button>
-          <a class="btn-sticky-wa" id="stickyWaBtn" href="{wa_href}" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp">
+          <a class="btn-sticky-wa" id="stickyWaBtn" href="{wa_href}" target="_blank" rel="noopener" aria-label="Заказать в WhatsApp" data-wa-source="product_sticky">
             <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
               <path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/>
               <path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/>
             </svg>
-            <span>WhatsApp</span>
+            <span>Заказать в WhatsApp</span>
           </a>
         </div>
       </div>
@@ -1154,7 +1120,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
   </footer>
 
   <!-- Floating WhatsApp Widget -->
-  <a class="floating-wa" href="https://wa.me/77054510584?text=Здравствуйте!%20Подскажите,%20пожалуйста,%20по%20украшениям%20Livi%20Jewelry%20—%20хочу%20уточнить%20наличие%20и%20проконсультироваться%20✨" target="_blank" rel="noopener" aria-label="Консультация мастера в WhatsApp">
+  <a class="floating-wa" href="https://wa.me/77054510584?text=Здравствуйте!%20Подскажите,%20пожалуйста,%20по%20украшениям%20Livi%20Jewelry%20—%20хочу%20уточнить%20наличие%20и%20проконсультироваться" target="_blank" rel="noopener" aria-label="Консультация мастера в WhatsApp">
     <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
       <path fill="currentColor" d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/>
       <path fill="currentColor" d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/>
@@ -1166,6 +1132,10 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
     const PRODUCT = {product_js_obj};
     let currentActivePrice = PRODUCT.defaultPrice || PRODUCT.price;
     let currentActiveTitle = PRODUCT.defaultTitle || PRODUCT.title;
+    window.LIVI_WA_CONTEXT = {{
+      getValue: function () {{ return currentActivePrice; }},
+      getItem: function () {{ return {{ id: PRODUCT.id, name: currentActiveTitle, sku: PRODUCT.sku, category: PRODUCT.category }}; }}
+    }};
 
     /* ===== Сквозная атрибуция (UTM / GCLID / FBCLID) ===== */
     (function captureAttribution(){{
@@ -1217,41 +1187,11 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
       }}
     }} catch (e) {{}}
 
-    function readCart() {{
-      try {{
-        const raw = localStorage.getItem('livi_cart_v3') || localStorage.getItem('livi_cart_v2') || '[]';
-        const arr = JSON.parse(raw);
-        return Array.isArray(arr) ? arr.filter(it => it && typeof it === 'object' && (it.id || it.title)) : [];
-      }} catch (e) {{ return []; }}
-    }}
-
-    function writeCart(items) {{
-      try {{
-        localStorage.setItem('livi_cart_v3', JSON.stringify(items));
-        updateBadge();
-      }} catch (e) {{}}
-    }}
-
-    function updateBadge() {{
-      const count = readCart().reduce((s, i) => s + Number(i.qty || 0), 0);
-      const b = document.getElementById('cartBadge');
-      if (!b) return;
-      if (count > 0) {{
-        b.textContent = count;
-        b.style.display = 'inline-block';
-      }} else {{
-        b.textContent = '';
-        b.style.display = 'none';
-      }}
-    }}
-
     // Динамическое обновление WhatsApp и цены при выборе комплектации (bundle_options)
     const customBundleGroup = document.getElementById('customBundle');
     const bundleOptionEls = customBundleGroup ? Array.from(customBundleGroup.querySelectorAll('[role="radio"]')) : [];
     const waBtn = document.getElementById('waOrderBtn');
     const stickyWaBtn = document.getElementById('stickyWaBtn');
-    const addToCartBtn = document.getElementById('addToCartBtn');
-    const stickyCartBtn = document.getElementById('stickyCartBtn');
     const priceDisplayEl = document.querySelector('.product-price-val');
     const stickyPriceEl = document.querySelector('.sticky-bar-price');
 
@@ -1271,9 +1211,6 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
         }}
         if (stickyPriceEl) {{
           stickyPriceEl.textContent = currentActivePrice.toLocaleString('ru-RU') + ' ₸';
-        }}
-        if (addToCartBtn) {{
-          addToCartBtn.textContent = 'В корзину — ' + currentActivePrice.toLocaleString('ru-RU') + ' ₸';
         }}
       }}
       syncWhatsAppLink();
@@ -1300,7 +1237,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
       const opt = getSelectedBundleOption();
       const bundleVal = opt ? (opt.getAttribute('data-name') || currentActiveTitle) : currentActiveTitle;
       const priceFormatted = currentActivePrice.toLocaleString('ru-RU');
-      const msg = `Здравствуйте! Хочу уточнить наличие и заказать: ${{bundleVal}} (Артикул: ${{PRODUCT.sku}}) за ${{priceFormatted}} ₸ ✨\\nСсылка: ${{PRODUCT.url}}`;
+      const msg = `Здравствуйте! Хочу уточнить наличие и заказать: ${{bundleVal}} (Артикул: ${{PRODUCT.sku}}) за ${{priceFormatted}} ₸\\nСсылка: ${{PRODUCT.url}}`;
       return 'https://wa.me/77054510584?text=' + encodeURIComponent(msg);
     }}
 
@@ -1350,185 +1287,6 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
     }}
     syncBundleSelection();
 
-    function handleAddToCart() {{
-      const opt = getSelectedBundleOption();
-      const bundleVal = opt ? (opt.getAttribute('data-name') || currentActiveTitle) : currentActiveTitle;
-      const origIdx = opt ? opt.getAttribute('data-idx') : '';
-      const items = readCart();
-      const itemUniqueId = PRODUCT.id + (opt ? '-' + origIdx : '');
-      const idx = items.findIndex(x => x.id === itemUniqueId && !(x.customSize || x.size));
-      if (idx >= 0) {{
-        items[idx].qty = Number(items[idx].qty || 1) + 1;
-      }} else {{
-        items.push({{
-          id: itemUniqueId,
-          sku: PRODUCT.sku,
-          title: bundleVal,
-          price: currentActivePrice,
-          unit: currentActivePrice,
-          image: PRODUCT.image,
-          qty: 1,
-          customBundle: opt ? bundleVal : '',
-          url: PRODUCT.url
-        }});
-      }}
-      writeCart(items);
-      const toast = document.getElementById('addedToast');
-      if (toast) toast.style.display = 'block';
-
-      try {{
-        if (typeof gtag === 'function') {{
-          gtag('event', 'add_to_cart', {{
-            currency: 'KZT',
-            value: currentActivePrice,
-            items: [{{
-              item_id: PRODUCT.id,
-              item_name: bundleVal,
-              item_category: PRODUCT.category,
-              price: currentActivePrice,
-              quantity: 1
-            }}],
-            transport_type: 'beacon'
-          }});
-        }}
-        if (window.fbq) {{
-          fbq('track', 'AddToCart', {{
-            content_ids: [PRODUCT.id],
-            content_name: bundleVal,
-            content_type: 'product',
-            value: Math.max(1, Number(currentActivePrice || PRODUCT.price || 40000)),
-            currency: 'KZT'
-          }});
-        }}
-      }} catch (e) {{}}
-
-      // D5. Открываем мини-корзину без принудительного перехода
-      openMiniCart({{
-        title: bundleVal,
-        price: currentActivePrice,
-        image: PRODUCT.image
-      }});
-    }}
-
-    function openMiniCart(item) {{
-      const modal = document.getElementById('miniCartModal');
-      if (!modal) return;
-      const titleEl = document.getElementById('miniCartItemTitle');
-      const priceEl = document.getElementById('miniCartItemPrice');
-      const imgEl = document.getElementById('miniCartItemImg');
-      if (titleEl) titleEl.textContent = item.title;
-      if (priceEl) priceEl.textContent = Number(item.price).toLocaleString('ru-RU') + ' ₸';
-      if (imgEl && item.image) {{
-        const thumb = item.image.replace('.webp', '-400w.webp');
-        imgEl.src = thumb;
-      }}
-      // R4: Filter out items already in cart from recommendations
-      try {{
-        const currentCart = readCart();
-        const cartIds = new Set(currentCart.map(function(c) {{ return c.id; }}));
-        const recCards = modal.querySelectorAll('.mini-rec-card');
-        let shownCount = 0;
-        recCards.forEach(function(card) {{
-          const addBtn = card.querySelector('.mini-rec-add');
-          const recId = addBtn ? addBtn.getAttribute('data-id') : null;
-          const recCartId = addBtn ? (addBtn.getAttribute('data-cart-id') || recId) : null;
-          if ((recId && cartIds.has(recId)) || (recCartId && cartIds.has(recCartId))) {{
-            card.style.display = 'none';
-          }} else if (shownCount < 2) {{
-            card.style.display = 'flex';
-            shownCount++;
-          }} else {{
-            card.style.display = 'none';
-          }}
-        }});
-        const recsContainer = modal.querySelector('.mini-cart-recs');
-        if (recsContainer) {{
-          recsContainer.style.display = shownCount > 0 ? 'block' : 'none';
-        }}
-      }} catch (e) {{}}
-      modal.style.display = 'flex';
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }}
-
-    function closeMiniCart() {{
-      const modal = document.getElementById('miniCartModal');
-      if (!modal) return;
-      modal.style.display = 'none';
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }}
-
-    const miniClose = document.getElementById('miniCartClose');
-    const miniCont = document.getElementById('miniCartContinue');
-    const miniModal = document.getElementById('miniCartModal');
-    if (miniClose) miniClose.addEventListener('click', closeMiniCart);
-    if (miniCont) miniCont.addEventListener('click', closeMiniCart);
-    if (miniModal) {{
-      miniModal.addEventListener('click', function(e) {{
-        if (e.target === miniModal) closeMiniCart();
-      }});
-    }}
-    document.addEventListener('keydown', function(e) {{
-      if (e.key === 'Escape') closeMiniCart();
-    }});
-
-    // Быстрое добавление из «С этим носят» и рекомендаций мини-корзины
-    function attachQuickAdd(btn) {{
-      btn.addEventListener('click', function(e) {{
-        e.preventDefault();
-        e.stopPropagation();
-        const pId = btn.getAttribute('data-id');
-        const cartId = btn.getAttribute('data-cart-id') || pId;
-        const bundleName = btn.getAttribute('data-bundle') || '';
-        const pTitle = bundleName || btn.getAttribute('data-title');
-        const pPrice = Number(btn.getAttribute('data-price') || 0);
-        const pImage = btn.getAttribute('data-image');
-        const pUrl = btn.getAttribute('data-url');
-        const items = readCart();
-        const idx = items.findIndex(x => x.id === cartId && !(x.customSize || x.size));
-        if (idx >= 0) {{
-          items[idx].qty = Number(items[idx].qty || 1) + 1;
-        }} else {{
-          const newItem = {{
-            id: cartId,
-            sku: pId.replace('prod_', 'LIVI-'),
-            title: pTitle,
-            price: pPrice,
-            unit: pPrice,
-            image: pImage,
-            qty: 1,
-            url: pUrl
-          }};
-          if (bundleName) newItem.customBundle = bundleName;
-          items.push(newItem);
-        }}
-        writeCart(items);
-        btn.textContent = '✓ В корзине';
-        btn.classList.add('added');
-        try {{
-          if (typeof gtag === 'function') {{
-            gtag('event', 'add_to_cart', {{
-              currency: 'KZT',
-              value: pPrice,
-              items: [{{ item_id: pId, item_name: pTitle, price: pPrice, quantity: 1 }}],
-              transport_type: 'beacon'
-            }});
-          }}
-          if (window.fbq) {{
-            fbq('track', 'AddToCart', {{
-              content_ids: [pId],
-              content_name: pTitle,
-              content_type: 'product',
-              value: pPrice,
-              currency: 'KZT'
-            }});
-          }}
-        }} catch(err) {{}}
-      }});
-    }}
-    document.querySelectorAll('.pair-add-btn, .mini-rec-add').forEach(attachQuickAdd);
-
     // D3. Трекинг клика по кнопке Instagram на модели
     const igBtn = document.getElementById('igModelBtn');
     if (igBtn) {{
@@ -1545,9 +1303,6 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
       }});
     }}
 
-    if (addToCartBtn) addToCartBtn.addEventListener('click', handleAddToCart);
-    if (stickyCartBtn) stickyCartBtn.addEventListener('click', handleAddToCart);
-
     const stickyBar = document.querySelector('.mobile-sticky-bar');
     const mainCtaGroup = document.querySelector('.product-cta-group');
     if (stickyBar && mainCtaGroup && 'IntersectionObserver' in window) {{
@@ -1558,100 +1313,6 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
       }}, {{ threshold: 0.1 }});
       stickyObs.observe(mainCtaGroup);
     }}
-
-    function handleWhatsAppClick(e) {{
-      const txId = 'LIVI-WA-' + PRODUCT.id + '-' + Date.now();
-      const targetUrl = buildWhatsAppHref(txId);
-      if (waBtn) waBtn.setAttribute('href', targetUrl);
-      if (stickyWaBtn) stickyWaBtn.setAttribute('href', targetUrl);
-      try {{
-        const orderTotal = Math.max(1, Number(currentActivePrice || PRODUCT.price || 40000));
-        if (window.fbq) {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            content_name: PRODUCT.title,
-            content_ids: [PRODUCT.id],
-            content_type: 'product',
-            value: orderTotal,
-            currency: 'KZT'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: orderTotal,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            item_id: PRODUCT.id,
-            lead_source: 'product_page_' + PRODUCT.id,
-            transport_type: 'beacon'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: currentActivePrice,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'product_page_' + PRODUCT.id,
-            transport_type: 'beacon'
-          }});
-          gtag('event', 'conversion', {{
-            'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-',
-            'value': Number(currentActivePrice) || 40000,
-            'currency': 'KZT',
-            'transport_type': 'beacon'
-          }});
-        }}
-      }} catch (err) {{}}
-      // Нативный синхронный переход: БЕЗ e.preventDefault() и БЕЗ setTimeout!
-    }}
-
-    if (waBtn) waBtn.addEventListener('click', handleWhatsAppClick);
-    if (stickyWaBtn) stickyWaBtn.addEventListener('click', handleWhatsAppClick);
-
-    // Сквозное отслеживание любых кликов по ссылкам WhatsApp на карточке товара (плавающая кнопка и др.)
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a || a.id === 'waOrderBtn' || a.id === 'stickyWaBtn') return;
-      try {{
-        const orderTotal = Math.max(1, Number(typeof currentActivePrice !== 'undefined' ? currentActivePrice : (PRODUCT.price || 40000)));
-        if (window.fbq) {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            content_name: PRODUCT.title,
-            content_ids: [PRODUCT.id],
-            content_type: 'product',
-            value: orderTotal,
-            currency: 'KZT'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: orderTotal,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            item_id: PRODUCT.id,
-            lead_source: 'product_page_wa_link',
-            transport_type: 'beacon'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: (typeof currentActivePrice !== 'undefined' ? currentActivePrice : 40000),
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'product_page_wa_link',
-            transport_type: 'beacon'
-          }});
-          gtag('event', 'conversion', {{
-            'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-',
-            'value': Number((typeof currentActivePrice !== 'undefined' ? currentActivePrice : 40000)) || 40000,
-            'currency': 'KZT',
-            'transport_type': 'beacon'
-          }});
-        }}
-      }} catch (err) {{}}
-      // Нативный переход: БЕЗ e.preventDefault() и БЕЗ setTimeout!
-    }});
 
     // Событие select_item при клике на похожие товары
     document.querySelectorAll('.related-section .card').forEach((card, idx) => {{
@@ -1675,37 +1336,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
 
     const yrEl = document.getElementById('year');
     if (yrEl) yrEl.textContent = new Date().getFullYear();
-    updateBadge();
-  </script>
-  <!-- Mini-Cart Modal (D5 / R3) -->
-  <div id="miniCartModal" class="mini-cart-backdrop mini-cart-modal" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="miniCartTitle">
-    <div class="mini-cart-dialog">
-      <div class="mini-cart-header">
-        <h3 class="mini-cart-title" id="miniCartTitle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="color:var(--gold-text);"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>Добавлено в корзину</span>
-        </h3>
-        <button type="button" class="mini-cart-close" id="miniCartClose" aria-label="Закрыть">✕</button>
-      </div>
-      <div class="mini-cart-added-item">
-        <img id="miniCartItemImg" src="/{thumb_img_rel}" alt="" width="56" height="74" class="mini-cart-item-img">
-        <div class="mini-cart-item-info">
-          <div id="miniCartItemTitle" class="mini-cart-item-title">{html.escape(title)}</div>
-          <div id="miniCartItemPrice" class="mini-cart-item-price">{price_fmt} ₸</div>
-        </div>
-      </div>
-      <div class="mini-cart-actions">
-        <a href="/cart.html" class="btn primary mini-cart-btn-checkout">Оформить заказ →</a>
-        <button type="button" class="btn outline mini-cart-btn-continue" id="miniCartContinue">Продолжить покупки</button>
-      </div>
-      <div class="mini-cart-recs">
-        <h3 class="mini-cart-recs-title">С этим украшением рекомендуем:</h3>
-        <div class="mini-rec-list">
-{mini_rec_html}
-        </div>
-      </div>
-    </div>
-  </div>
+</script>
 </body>
 </html>
 """

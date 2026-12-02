@@ -10,7 +10,8 @@
 5. Отсутствие фантомных ошибок каталога (#catalogError пуст в исходном HTML)
 6. Товарный фид Google Shopping (28 товаров, KZT, in_stock, shipping 0 KZT, раскладка цен комплектов)
 7. XML-карта сайта sitemap.xml (все 21 хаб, 28 RU + 28 KZ страниц товаров, Image Sitemap, отсутствие мусорных страниц)
-8. Аналитика и модульная синхронизация (GA4, Google Ads, Meta Pixels, GSC, livi_attribution, customBundle в cart.html, sync_drive schema v2)
+8. Аналитика и модульная синхронизация (GA4, Google Ads, Meta Pixels, GSC, livi_attribution, единый трекинг WhatsApp wa-order.js, sync_drive schema v2)
+9. Модель продаж «только WhatsApp»: корзины и чекаута нет ни на одной странице (тесты 55–57)
 """
 
 import json
@@ -38,7 +39,7 @@ except Exception:
 SITE_URL = "https://livijewelry.kz"
 GA_ID = "G-YFF2TR0N36"
 AW_ID = "AW-16793974126"
-AW_CONV_LABEL = "AW-16793974126/Xk1CCKDnu7QdEO7q_sc-"
+AW_CONV_LABEL = "AW-16793974126/dLz3CKyagbAdEO7q_sc-"  # Primary: «WhatsApp — клик»
 FB_PIXEL_1 = "199604456030882"
 # FB_PIXEL_2 removed
 GOOGLE_VERIFICATION = "qvEv0YmsvczSUOBETXFI8aaUjGutqAYqzEWuZ2f0Zz0"
@@ -654,7 +655,7 @@ def run_audit():
         and 'content="noindex' in cart_head_txt
     )
     if robots_ok:
-        ok("33. Служебные файлы: robots.txt открыт для проверки чекаута Google Shopping, cart.html и 404.html защищены noindex")
+        ok("33. Служебные файлы: robots.txt не блокирует служебные URL, cart.html (переадресация в WhatsApp) и 404.html закрыты noindex")
     else:
         fail("33. Ошибки в robots.txt, cart.html или 404.html")
 
@@ -669,20 +670,23 @@ def run_audit():
         fail("34. Ошибки в цепочке сбора livi_attribution или микро-воронке событий")
 
     # ---------------------------------------------------------
-    # 8. Синхронизация модулей, корзина customBundle и sync_drive
+    # 8. Синхронизация модулей: единый трекинг WhatsApp и sync_drive
     # ---------------------------------------------------------
     with open("cart.html", "r", encoding="utf-8") as f:
         cart_code = f.read()
 
-    with open("scripts/cart-core.js", "r", encoding="utf-8") as f:
-        cart_core = f.read()
+    with open("scripts/wa-order.js", "r", encoding="utf-8") as f:
+        wa_core = f.read()
 
     cart_bundle_ok = (
-        'src="/scripts/cart-core.js"' in cart_code
-        and "item.customBundle" in cart_core
-        and "function unitPrice(item)" in cart_core
-        and "unitPrice(i)" in cart_code
-        and "Комплектация:" in cart_code
+        not os.path.exists("scripts/cart-core.js")
+        and AW_CONV_LABEL in wa_core
+        and "transport_type: 'beacon'" in wa_core
+        and "data-wa-value" in wa_core
+        and "LIVI_WA_CONTEXT" in wa_core
+        and "ensureNewTab" in wa_core
+        and 'data-wa-source="legacy_cart"' in cart_code
+        and 'src="/scripts/wa-order.js"' in cart_code
     )
 
     with open("sync_drive.py", "r", encoding="utf-8") as f:
@@ -706,9 +710,9 @@ def run_audit():
     )
 
     if cart_bundle_ok and sync_drive_ok and add_prod_ok:
-        ok("35. Интеграция модулей: cart.html сохраняет цену customBundle, sync_drive.py и add_product.py защищают и обогащают Schema v2")
+        ok("35. Интеграция модулей: wa-order.js (Primary-конверсия WhatsApp, beacon, ценность товара), cart.html переводит старую корзину в WhatsApp, sync_drive.py и add_product.py обогащают Schema v2")
     else:
-        fail(f"35. Ошибка синхронизации: cart_bundle_ok={cart_bundle_ok}, sync_drive_ok={sync_drive_ok}, add_prod_ok={add_prod_ok}")
+        fail(f"35. Ошибка синхронизации: wa_tracking_ok={cart_bundle_ok}, sync_drive_ok={sync_drive_ok}, add_prod_ok={add_prod_ok}")
 
     # ---------------------------------------------------------
     # 9. Инварианты узбекской локализации (/uz/)
@@ -891,21 +895,21 @@ def run_audit():
     else:
         fail(f"43. uz/delivery.html: отсутствуют условия для Узбекистана или найден KoronaPay (cdek={cdek_ok}, geo={geo_ok}, korona_banned={korona_banned})")
 
-    # 44. Корзина uz/cart.html: чекаут, маска, шаги заказа и шаблон WhatsApp
+    # 44. Служебная uz/cart.html: корзины нет, сохранённые товары уходят в WhatsApp
     with open("uz/cart.html", "r", encoding="utf-8") as f:
         cart_uz = f.read()
     cart_uz_ok = (
         'content="noindex' in cart_uz
-        and f'<link rel="canonical" href="{SITE_URL}/uz/cart.html">' in cart_uz
-        and 'src="/scripts/cart-core.js"' in cart_uz
-        and 'custPhone' in cart_uz
-        and 'WhatsApp' in cart_uz
-        and 'Savatcha' in cart_uz
+        and '<html lang="uz">' in cart_uz
+        and 'src="/scripts/wa-order.js"' in cart_uz
+        and 'data-wa-source="legacy_cart"' in cart_uz
+        and "window.location.replace('/uz/shop.html')" in cart_uz
+        and 'cart-core.js' not in cart_uz
     )
     if cart_uz_ok:
-        ok("44. Корзина uz/cart.html: Закрыта noindex, canonical на /uz/cart.html, форма чекаута и шаблон WhatsApp переведены на узбекский")
+        ok("44. Служебная uz/cart.html: noindex, корзины нет — сохранённые товары отправляются списком в WhatsApp, пустая корзина ведёт в /uz/shop.html")
     else:
-        fail("44. uz/cart.html: ошибки в мета-тегах, форме заказа или шаблоне WhatsApp")
+        fail("44. uz/cart.html: ошибки в служебной странице перехода в WhatsApp")
 
     # 45. Sitemap.xml содержит все UZ URL с взаимными xhtml:link
     with open("sitemap.xml", "r", encoding="utf-8") as f:
@@ -1230,21 +1234,11 @@ def run_audit():
                 fail(f"51. {fpath}: основной блок цены не показывает цену главного предмета {exp_main_fmt} ₸")
                 t51_ok = False
                 break
-            if prefix == "":
-                if f'id="addToCartBtn">В корзину — {exp_main_fmt} ₸<' not in ptxt:
-                    fail(f"51. {fpath}: кнопка #addToCartBtn не содержит 'В корзину — {exp_main_fmt} ₸'")
-                    t51_ok = False
-                    break
-            elif prefix == "kz":
-                if f'id="addToCartBtn">Себетке қосу — {exp_main_fmt} ₸<' not in ptxt:
-                    fail(f"51. {fpath}: кнопка #addToCartBtn не содержит 'Себетке қосу — {exp_main_fmt} ₸'")
-                    t51_ok = False
-                    break
-            elif prefix == "uz":
-                if f'WhatsApp orqali buyurtma berish ({exp_main_fmt} ₸)' not in ptxt:
-                    fail(f"51. {fpath}: кнопка #buyWaBtn не содержит '({exp_main_fmt} ₸)'")
-                    t51_ok = False
-                    break
+            m_wa = re.search(r'<a [^>]*id="waOrderBtn"[^>]*href="([^"]+)"', ptxt) or re.search(r'<a [^>]*href="([^"]+)"[^>]*id="waOrderBtn"', ptxt)
+            if not m_wa or exp_main_fmt.replace(" ", "%20") not in m_wa.group(1):
+                fail(f"51. {fpath}: ссылка #waOrderBtn не содержит цену главного предмета {exp_main_fmt} ₸")
+                t51_ok = False
+                break
             if f'<meta property="product:price:amount" content="{int(p["price"])}"' not in ptxt:
                 fail(f"51. {fpath}: meta product:price:amount изменён (ожидалась полная цена {int(p['price'])})")
                 t51_ok = False
@@ -1404,7 +1398,79 @@ def run_audit():
     if t54_ok:
         ok("54. Задача 008 (Kaspi фид): Все цены в kaspi_feed.xml точно совпадают с calculate_kaspi_price(full_price)")
 
-    EXPECTED_TESTS = 54
+    # ---------------------------------------------------------
+    # 11. Модель продаж «только WhatsApp» (55, 56, 57)
+    # ---------------------------------------------------------
+    html_pages = []
+    for s_dir in [".", "kz", "uz", "product", "kz/product", "uz/product"]:
+        if not os.path.isdir(s_dir):
+            continue
+        for fname in sorted(os.listdir(s_dir)):
+            if fname.endswith(".html") and not fname.startswith("pinterest-"):
+                html_pages.append(os.path.join(s_dir, fname).replace("./", "", 1) if s_dir == "." else os.path.join(s_dir, fname))
+
+    # 55. Корзины и чекаута нет нигде, кроме служебных cart.html
+    cart_markers = re.compile(r'cart\.html|addToCartBtn|stickyCartBtn|miniCartModal|cartBadge|livi_cart|pair-add-btn|mini-rec-add|cart-core\.js|begin_checkout|add_to_cart|В корзину|Себетке|Savatchaga')
+    t55_bad = []
+    for hp in html_pages:
+        if os.path.basename(hp) == "cart.html":
+            continue
+        with open(hp, "r", encoding="utf-8") as f_c:
+            m_c = cart_markers.search(f_c.read())
+        if m_c:
+            t55_bad.append(f"{hp}: {m_c.group(0)}")
+    if not t55_bad and not os.path.exists("scripts/cart-core.js") and not os.path.exists("scripts/google_apps_script_order_backend.js"):
+        ok(f"55. Без корзины: на {len(html_pages)} страницах нет кнопок/иконки корзины, мини-корзины, чекаута и событий add_to_cart/begin_checkout")
+    else:
+        fail(f"55. Остатки корзины: {t55_bad[:5]}")
+
+    # 56. Единственная Primary-конверсия: все ссылки WhatsApp трекаются одним wa-order.js
+    t56_bad = []
+    wa_link_re = re.compile(r'<a\b[^>]*href="(?:https://wa\.me/|https://api\.whatsapp\.com/)[^"]*"[^>]*>')
+    for hp in html_pages:
+        with open(hp, "r", encoding="utf-8") as f_w:
+            w_txt = f_w.read()
+        links = wa_link_re.findall(w_txt)
+        if not links:
+            continue
+        if 'src="/scripts/wa-order.js"' not in w_txt:
+            t56_bad.append(f"{hp}: нет wa-order.js")
+        if "dLz3CKyagbAdEO7q_sc-" in w_txt or "Xk1CCKDnu7QdEO7q_sc-" in w_txt or "whatsapp_click" in w_txt:
+            t56_bad.append(f"{hp}: inline-конверсия (дубль)")
+        for ln in links:
+            if 'target="_blank"' not in ln:
+                t56_bad.append(f"{hp}: ссылка без target=_blank")
+                break
+    if not t56_bad:
+        ok("56. Конверсия WhatsApp: все страницы со ссылками wa.me подключают wa-order.js, inline-дублей конверсий нет, переход в мессенджер в новой вкладке (без потери хита)")
+    else:
+        fail(f"56. Трекинг WhatsApp: {t56_bad[:6]}")
+
+    # 57. Карточки товаров RU/KZ/UZ: CTA «Заказать в WhatsApp» с названием, артикулом и ценой + контекст ценности
+    t57_bad = []
+    for p in active_prods:
+        for prefix in ("", "kz", "uz"):
+            fpath = os.path.join(prefix, "product", f"{p['id']}.html") if prefix else os.path.join("product", f"{p['id']}.html")
+            with open(fpath, "r", encoding="utf-8") as f_p:
+                ptxt = f_p.read()
+            m_wa = re.search(r'<a [^>]*id="waOrderBtn"[^>]*href="([^"]+)"', ptxt)
+            sku = str(p.get("sku") or "")
+            if not m_wa:
+                t57_bad.append(f"{fpath}: нет #waOrderBtn")
+                continue
+            href = m_wa.group(1)
+            if sku and sku not in href:
+                t57_bad.append(f"{fpath}: в сообщении нет артикула {sku}")
+            if f"{p['id']}.html" not in href:
+                t57_bad.append(f"{fpath}: в сообщении нет ссылки на товар")
+            if "window.LIVI_WA_CONTEXT" not in ptxt or 'id="stickyWaBtn"' not in ptxt:
+                t57_bad.append(f"{fpath}: нет LIVI_WA_CONTEXT или sticky-кнопки WhatsApp")
+    if not t57_bad:
+        ok(f"57. Карточки RU/KZ/UZ ({len(active_prods)}×3): кнопка «Заказать в WhatsApp» с названием, артикулом, ценой и ссылкой; ценность конверсии = цена выбранной комплектации")
+    else:
+        fail(f"57. Карточки: {t57_bad[:6]}")
+
+    EXPECTED_TESTS = 57
     if not errors and len(passed) != EXPECTED_TESTS:
         fail(f"Ожидалось {EXPECTED_TESTS} пройденных проверок, фактически PASS: {len(passed)}")
 

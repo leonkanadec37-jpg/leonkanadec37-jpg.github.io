@@ -5,7 +5,7 @@ Livi Jewelry — O‘zbekcha statik vitrina generatori (generate_uz_pages.py):
   - uz/index.html (Canonical: https://livijewelry.kz/uz/)
   - uz/shop.html  (Canonical: https://livijewelry.kz/uz/shop.html)
   - uz/product/prod_01.html ... uz/product/prod_58.html
-  - uz/cart.html, uz/delivery.html, uz/terms.html, uz/privacy.html
+  - uz/delivery.html, uz/terms.html, uz/privacy.html (uz/cart.html — scripts/generate_cart_pages.py)
 
 O‘z ichiga oladi:
 - O‘zbekiston (Toshkent, Samarqand, Buxoro va barcha hududlar) va xalqaro auditoriya uchun to‘liq SEO-lokalizatsiya
@@ -18,6 +18,7 @@ O‘z ichiga oladi:
 
 import html
 import json
+import urllib.parse
 import os
 import re
 import sys
@@ -56,7 +57,6 @@ def safe_write_text(file_path: str, content: str, retries: int = 5, delay: float
 
 GA_ID = "G-YFF2TR0N36"
 AW_ID = "AW-16793974126"
-AW_CONV_LABEL = "AW-16793974126/Xk1CCKDnu7QdEO7q_sc-"
 FB_PIXEL_1 = "199604456030882"
 # FB_PIXEL_2 removed
 GOOGLE_VERIFICATION = "qvEv0YmsvczSUOBETXFI8aaUjGutqAYqzEWuZ2f0Zz0"
@@ -887,8 +887,6 @@ def generate_uz_index(products_uz: list) -> str:
     )
     uz_storefront_header = render_full_storefront_header("uz", {"ru": "/", "kk": "/kz/", "uz": "/uz/"})
 
-    uz_storefront_header = render_full_storefront_header("uz", {"ru": "/cart.html", "kk": "/kz/cart.html", "uz": "/uz/cart.html"})
-
     return f"""<!doctype html>
 <html lang="uz">
 <head>
@@ -1136,20 +1134,6 @@ def generate_uz_index(products_uz: list) -> str:
       drawer.querySelector('.drawer-back').onclick = () => {{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.body.classList.remove('drawer-open'); }};
     }}
 
-    function updateBadge(){{
-      try {{
-        const raw = localStorage.getItem('livi_cart_v3') || '[]';
-        const items = JSON.parse(raw);
-        const count = Array.isArray(items) ? items.reduce((s,i)=>s+Number(i.qty||0),0) : 0;
-        const b = document.getElementById('cartBadge');
-        if(b) {{
-          b.textContent = count > 0 ? count : '';
-          b.style.display = count > 0 ? 'inline-block' : 'none';
-        }}
-      }} catch(e){{}}
-    }}
-    updateBadge();
-
     const uzSearch = document.getElementById('uzHomeSearch');
     const uzFilters = document.getElementById('uzHomeFilters');
     let uzActiveCat = 'All';
@@ -1196,39 +1180,9 @@ def generate_uz_index(products_uz: list) -> str:
       }});
     }});
 
-    // WhatsApp кликларини Meta Pixel ва GA4-га узатиш
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a) return;
-      try {{
-        if (typeof fbq === 'function') {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            value: 40000,
-            currency: 'KZT',
-            content_name: 'WhatsApp контакт'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'uz_index_wa'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'uz_index_wa'
-          }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-        }}
-      }} catch (err) {{}}
-    }});
-  </script>
+</script>
+  <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </body>
 </html>
 """
@@ -1375,6 +1329,7 @@ def generate_uz_shop(products_uz: list) -> str:
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={FB_PIXEL_1}&ev=PageView&noscript=1" /></noscript>
@@ -1484,20 +1439,6 @@ def generate_uz_shop(products_uz: list) -> str:
       drawer.querySelector('.drawer-back').onclick = () => {{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.body.classList.remove('drawer-open'); }};
     }}
 
-    function updateBadge(){{
-      try {{
-        const raw = localStorage.getItem('livi_cart_v3') || '[]';
-        const items = JSON.parse(raw);
-        const count = Array.isArray(items) ? items.reduce((s,i)=>s+Number(i.qty||0),0) : 0;
-        const b = document.getElementById('cartBadge');
-        if(b) {{
-          b.textContent = count > 0 ? count : '';
-          b.style.display = count > 0 ? 'inline-block' : 'none';
-        }}
-      }} catch(e){{}}
-    }}
-    updateBadge();
-
     const searchInput = document.getElementById('searchInput');
     const searchClear = document.getElementById('searchClear');
     const grid = document.getElementById('grid');
@@ -1584,39 +1525,7 @@ def generate_uz_shop(products_uz: list) -> str:
       }});
     }}
 
-    // WhatsApp кликларини Meta Pixel ва GA4-га узатиш
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a) return;
-      try {{
-        if (typeof fbq === 'function') {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            value: 40000,
-            currency: 'KZT',
-            content_name: 'WhatsApp каталог'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'uz_shop_wa'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'uz_shop_wa'
-          }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-        }}
-      }} catch (err) {{}}
-    }});
-  </script>
+</script>
 </body>
 </html>
 """
@@ -1784,6 +1693,11 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
     ru_page_url = f"{SITE_URL}/product/{pid}.html"
     kz_page_url = f"{SITE_URL}/kz/product/{pid}.html"
     page_url = f"{SITE_URL}/uz/product/{pid}.html"
+    wa_text_uz = (
+        f"Salom, Livi Jewelry! Menga «{default_title}» (artikul: {livi_sku}) taqinchog‘i yoqdi. "
+        f"Narxi: {price_fmt} ₸. Buyurtma berishda yordam bera olasizmi?\nHavola: {page_url}"
+    )
+    wa_href = "https://wa.me/77054510584?text=" + html.escape(urllib.parse.quote(wa_text_uz, safe=""))
 
     description = (pk.get("description") or "").strip()
     materials_uz = pk.get("materials") or ["Tabiiy marvarid"]
@@ -2082,12 +1996,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
     for pr in pairs_uz:
         pr_id = pr["id"]
         pr_title = html.escape(pr["title"].strip())
-        pr_price_num = catalog_price(pr)
         pr_price_markup = price_html(pr, "uz")
-        pr_main = main_bundle_option(pr)
-        pr_cart_id = f"{pr_id}-{pr_main[0]}" if pr_main else pr_id
-        pr_cart_title = html.escape(pr_main[1]["name"] if pr_main else pr["title"].strip())
-        pr_bundle_attr = html.escape(pr_main[1]["name"]) if pr_main else ""
         pr_img = "/" + pr["image"].lstrip("/")
         pr_base, _ = os.path.splitext(pr_img)
         pr_thumb = f"{pr_base}-400w.webp"
@@ -2099,7 +2008,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
             </a>
             <a href="/uz/product/{pr_id}.html" class="pair-title">{pr_title}</a>
             <div class="pair-price">{pr_price_markup}</div>
-            <button type="button" class="pair-add-btn" data-id="{pr_id}" data-cart-id="{pr_cart_id}" data-title="{pr_cart_title}" data-price="{pr_price_num}" data-bundle="{pr_bundle_attr}" data-image="{pr_img}" data-url="/uz/product/{pr_id}.html">+ Qo‘shish</button>
+            <a class="pair-more-link" href="/uz/product/{pr_id}.html">Batafsil →</a>
           </article>""")
     pairs_block_uz_html = f"""        <section class="product-pairs-with" aria-label="Buning bilan taqishadi">
           <h2 class="product-pairs-title">Buning bilan taqishadi</h2>
@@ -2108,33 +2017,10 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
           </div>
         </section>\n""" if pairs_cards_uz else ""
 
-    # D5. Рекомендации для UZ мини-корзины (R4: до 4 кандидатов, исключая текущий и уже добавленный товар)
-    mini_recs_uz = find_pairs_with_products(pk, all_products_uz, limit=4)
-    mini_rec_items_uz = []
-    for mr in mini_recs_uz:
-        mr_id = mr["id"]
-        mr_title = html.escape(mr["title"].strip())
-        mr_price_num = catalog_price(mr)
-        mr_price_markup = price_html(mr, "uz")
-        mr_main = main_bundle_option(mr)
-        mr_cart_id = f"{mr_id}-{mr_main[0]}" if mr_main else mr_id
-        mr_cart_title = html.escape(mr_main[1]["name"] if mr_main else mr["title"].strip())
-        mr_bundle_attr = html.escape(mr_main[1]["name"]) if mr_main else ""
-        mr_img = "/" + mr["image"].lstrip("/")
-        mr_base, _ = os.path.splitext(mr_img)
-        mr_thumb = f"{mr_base}-400w.webp"
-        mini_rec_items_uz.append(f"""          <div class="mini-rec-card">
-            <img src="{mr_thumb}" alt="{mr_title}" width="48" height="64" class="mini-rec-img" loading="lazy">
-            <div class="mini-rec-info">
-              <div class="mini-rec-title">{mr_title}</div>
-              <div class="mini-rec-price">{mr_price_markup}</div>
-            </div>
-            <button type="button" class="mini-rec-add" data-id="{mr_id}" data-cart-id="{mr_cart_id}" data-title="{mr_cart_title}" data-price="{mr_price_num}" data-bundle="{mr_bundle_attr}" data-image="{mr_img}" data-url="/uz/product/{mr_id}.html">+ Qo‘shish</button>
-          </div>""")
-    mini_rec_uz_html = "\n".join(mini_rec_items_uz)
-
     product_js_obj = json.dumps({
         "id": pid,
+        "sku": livi_sku,
+        "url": page_url,
         "title": title,
         "price": full_price,
         "full_price": full_price,
@@ -2257,6 +2143,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={FB_PIXEL_1}&ev=PageView&noscript=1" /></noscript>
@@ -2335,18 +2222,16 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
         {bundle_block_html}
 {pairs_block_uz_html}
 
-        <!-- Buyurtma berish tugmalari -->
-        <div class="product-actions-box">
-          <button type="button" class="btn primary btn-buy-wa" id="buyWaBtn" style="width:100%;margin-bottom:10px;">
-            WhatsApp orqali buyurtma berish ({price_fmt} ₸)
-          </button>
-          <button type="button" class="btn secondary btn-add-cart" id="addToCartBtn" style="width:100%;">
-            Savatchaga qo‘shish
-          </button>
-        </div>
-
-        <div id="addedToast" class="cart-toast" style="display:none;background:#2e7d32;color:#fff;padding:10px 14px;border-radius:6px;font-size:13px;margin-top:10px;text-align:center;">
-          ✓ Mahsulot savatchaga muvaffaqiyatli qo‘shildi!
+        <!-- Buyurtma berish: faqat WhatsApp -->
+        <div class="product-cta-group">
+          <a class="btn primary btn-wa-order" id="waOrderBtn" href="{wa_href}" target="_blank" rel="noopener" data-wa-source="product_cta">
+            <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+              <path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/>
+              <path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/>
+            </svg>
+            <span>WhatsApp orqali buyurtma berish</span>
+          </a>
+          <p class="wa-order-note">Menejer mavjudlik, o‘lcham va yetkazib berishni tasdiqlaydi · har kuni 11:00–17:00</p>
         </div>
 
         <!-- Tavsif -->
@@ -2431,8 +2316,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
   <aside class="mobile-sticky-bar" aria-label="Buyurtma berish">
     <div class="mobile-sticky-price">{price_fmt} ₸</div>
     <div class="mobile-sticky-actions">
-      <button type="button" id="stickyCartBtn" class="btn btn-sticky-cart">Savatchaga</button>
-      <a id="stickyWaBtn" href="https://wa.me/77054510584?text=Salom!%20Livi%20Jewelry%20taqinchoqlari%20bo‘yicha%20maslahat%20olmoqchiman." class="btn btn-sticky-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="stickyWaBtn" href="{wa_href}" class="btn btn-sticky-wa" target="_blank" rel="noopener" data-wa-source="product_sticky">WhatsApp orqali buyurtma</a>
     </div>
   </aside>
 
@@ -2449,6 +2333,10 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
     const PRODUCT = {product_js_obj};
     let currentActivePrice = PRODUCT.default_price || PRODUCT.price;
     let currentActiveTitle = PRODUCT.default_title || PRODUCT.title;
+    window.LIVI_WA_CONTEXT = {{
+      getValue: function () {{ return currentActivePrice; }},
+      getItem: function () {{ return {{ id: PRODUCT.id, name: currentActiveTitle, sku: PRODUCT.sku, category: PRODUCT.category }}; }}
+    }};
     let currentActiveBundle = PRODUCT.has_from ? (PRODUCT.default_title || '') : '';
     let currentActiveIdx = PRODUCT.default_idx;
     let currentActiveV = PRODUCT.default_v || '';
@@ -2478,30 +2366,18 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
       drawer.querySelector('.drawer-back').onclick = () => {{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.body.classList.remove('drawer-open'); }};
     }}
 
-    function updateBadge(){{
-      try {{
-        const raw = localStorage.getItem('livi_cart_v3') || '[]';
-        const items = JSON.parse(raw);
-        const count = Array.isArray(items) ? items.reduce((s,i)=>s+Number(i.qty||0),0) : 0;
-        const b = document.getElementById('cartBadge');
-        if(b) {{
-          b.textContent = count > 0 ? count : '';
-          b.style.display = count > 0 ? 'inline-block' : 'none';
-        }}
-      }} catch(e){{}}
-    }}
-    updateBadge();
-
     const bundleOptionsWrap = document.getElementById('bundleOptions');
     const bundleRadios = bundleOptionsWrap ? Array.from(bundleOptionsWrap.querySelectorAll('.bundle-option[role="radio"]')) : [];
     const priceDisplay = document.getElementById('activePriceDisplay');
-    const buyWaBtn = document.getElementById('buyWaBtn');
+    const buyWaBtn = document.getElementById('waOrderBtn');
+    const stickyWaBtnUz = document.getElementById('stickyWaBtn');
     const stickyPriceDisplay = document.querySelector('.mobile-sticky-price');
 
     function updateWaLink(){{
-      const text = `Salom, Livi Jewelry! Menga «${{currentActiveTitle}}» (artikul: ${{PRODUCT.id}}) taqinchog‘i yoqdi. Narxi: ${{currentActivePrice.toLocaleString('ru-RU').replace(/,/g, ' ')}} ₸. Buyurtma berishda yordam bera olasizmi?`;
+      const text = `Salom, Livi Jewelry! Menga «${{currentActiveTitle}}» (artikul: ${{PRODUCT.sku}}) taqinchog‘i yoqdi. Narxi: ${{currentActivePrice.toLocaleString('ru-RU').replace(/,/g, ' ')}} ₸. Buyurtma berishda yordam bera olasizmi?\nHavola: ${{PRODUCT.url}}`;
       const url = 'https://wa.me/77054510584?text=' + encodeURIComponent(text);
-      if(buyWaBtn) buyWaBtn.onclick = () => {{ window.open(url, '_blank'); }};
+      if(buyWaBtn) buyWaBtn.setAttribute('href', url);
+      if(stickyWaBtnUz) stickyWaBtnUz.setAttribute('href', url);
     }}
 
     function selectBundleOption(btn, syncUrl){{
@@ -2523,7 +2399,6 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
       const fmtP = p.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
       if(priceDisplay) priceDisplay.textContent = fmtP;
       if(stickyPriceDisplay) stickyPriceDisplay.textContent = fmtP;
-      if(buyWaBtn) buyWaBtn.textContent = `WhatsApp orqali buyurtma berish (${{fmtP}})`;
       updateWaLink();
       if(syncUrl && vParam && window.history && window.history.replaceState){{
         try {{
@@ -2566,193 +2441,6 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
 
     updateWaLink();
 
-    function handleAddToCart() {{
-      let cart = [];
-      try {{ cart = JSON.parse(localStorage.getItem('livi_cart_v3') || '[]'); }} catch(e){{}}
-      const bundleOpt = PRODUCT.has_from ? currentActiveBundle : '';
-      const cartItemId = (PRODUCT.has_from && currentActiveIdx !== null && currentActiveIdx !== undefined && !Number.isNaN(currentActiveIdx))
-        ? `${{PRODUCT.id}}-${{currentActiveIdx}}`
-        : PRODUCT.id;
-      const itemIdx = cart.findIndex(i => i.id === cartItemId && (i.customBundle || '') === bundleOpt);
-      if(itemIdx > -1){{
-        cart[itemIdx].qty = (cart[itemIdx].qty || 1) + 1;
-      }} else {{
-        cart.push({{
-          id: cartItemId,
-          productId: PRODUCT.id,
-          title: currentActiveTitle,
-          price: currentActivePrice,
-          image: PRODUCT.image,
-          category: PRODUCT.category,
-          qty: 1,
-          customBundle: bundleOpt,
-          bundleOption: bundleOpt,
-          unitPrice: currentActivePrice
-        }});
-      }}
-      try {{
-        localStorage.setItem('livi_cart_v3', JSON.stringify(cart));
-        updateBadge();
-      }} catch(e){{}}
-
-      try {{
-        if (typeof gtag === 'function') {{
-          gtag('event', 'add_to_cart', {{
-            currency: 'KZT',
-            value: currentActivePrice,
-            items: [{{
-              item_id: PRODUCT.id,
-              item_name: currentActiveTitle,
-              item_category: PRODUCT.category,
-              price: currentActivePrice,
-              quantity: 1
-            }}]
-          }});
-        }}
-        if (window.fbq) {{
-          fbq('track', 'AddToCart', {{
-            content_ids: [PRODUCT.id],
-            content_name: currentActiveTitle,
-            content_type: 'product',
-            value: Math.max(1, Number(currentActivePrice || PRODUCT.default_price || PRODUCT.price || 40000)),
-            currency: 'KZT'
-          }});
-        }}
-      }} catch(e){{}}
-
-      openMiniCart({{
-        title: currentActiveTitle,
-        price: currentActivePrice,
-        image: PRODUCT.image
-      }});
-    }}
-
-    function openMiniCart(item) {{
-      const modal = document.getElementById('miniCartModal');
-      if (!modal) return;
-      const titleEl = document.getElementById('miniCartItemTitle');
-      const priceEl = document.getElementById('miniCartItemPrice');
-      const imgEl = document.getElementById('miniCartItemImg');
-      if (titleEl) titleEl.textContent = item.title;
-      if (priceEl) priceEl.textContent = Number(item.price).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₸';
-      if (imgEl && item.image) {{
-        const thumb = item.image.replace('.webp', '-400w.webp');
-        imgEl.src = thumb;
-      }}
-      // R4: Filter out items already in cart from recommendations
-      try {{
-        const currentCart = readCart();
-        const cartIds = new Set(currentCart.map(function(c) {{ return c.productId || c.id; }}));
-        const recCards = modal.querySelectorAll('.mini-rec-card');
-        let shownCount = 0;
-        recCards.forEach(function(card) {{
-          const addBtn = card.querySelector('.mini-rec-add');
-          const recId = addBtn ? addBtn.getAttribute('data-id') : null;
-          if (recId && cartIds.has(recId)) {{
-            card.style.display = 'none';
-          }} else if (shownCount < 2) {{
-            card.style.display = 'flex';
-            shownCount++;
-          }} else {{
-            card.style.display = 'none';
-          }}
-        }});
-        const recsContainer = modal.querySelector('.mini-cart-recs');
-        if (recsContainer) {{
-          recsContainer.style.display = shownCount > 0 ? 'block' : 'none';
-        }}
-      }} catch (e) {{}}
-      modal.style.display = 'flex';
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }}
-
-    function closeMiniCart() {{
-      const modal = document.getElementById('miniCartModal');
-      if (!modal) return;
-      modal.style.display = 'none';
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }}
-
-    const miniClose = document.getElementById('miniCartClose');
-    const miniCont = document.getElementById('miniCartContinue');
-    const miniModal = document.getElementById('miniCartModal');
-    if (miniClose) miniClose.addEventListener('click', closeMiniCart);
-    if (miniCont) miniCont.addEventListener('click', closeMiniCart);
-    if (miniModal) {{
-      miniModal.addEventListener('click', function(e) {{
-        if (e.target === miniModal) closeMiniCart();
-      }});
-    }}
-    document.addEventListener('keydown', function(e) {{
-      if (e.key === 'Escape') closeMiniCart();
-    }});
-
-    // UZ Tezkor qo‘shish (1-klik)
-    function attachQuickAddUz(btn) {{
-      btn.addEventListener('click', function(e) {{
-        e.preventDefault();
-        e.stopPropagation();
-        const pId = btn.getAttribute('data-id');
-        const pCartId = btn.getAttribute('data-cart-id') || pId;
-        const pTitle = btn.getAttribute('data-title');
-        const pPrice = Number(btn.getAttribute('data-price') || 0);
-        const pBundle = btn.getAttribute('data-bundle') || '';
-        const pImage = btn.getAttribute('data-image');
-        const pUrl = btn.getAttribute('data-url');
-        let cart = [];
-        try {{ cart = JSON.parse(localStorage.getItem('livi_cart_v3') || '[]'); }} catch(e){{}}
-        const idx = cart.findIndex(x => x.id === pCartId);
-        if (idx >= 0) {{
-          cart[idx].qty = Number(cart[idx].qty || 1) + 1;
-        }} else {{
-          const itemObj = {{
-            id: pCartId,
-            productId: pId,
-            sku: pId.replace('prod_', 'LIVI-'),
-            title: pTitle,
-            price: pPrice,
-            unitPrice: pPrice,
-            image: pImage,
-            qty: 1,
-            url: pUrl
-          }};
-          if (pBundle) {{
-            itemObj.customBundle = pBundle;
-            itemObj.bundleOption = pBundle;
-          }}
-          cart.push(itemObj);
-        }}
-        try {{
-          localStorage.setItem('livi_cart_v3', JSON.stringify(cart));
-          updateBadge();
-        }} catch(e){{}}
-        btn.textContent = '✓ Savatchada';
-        btn.classList.add('added');
-        try {{
-          if (typeof gtag === 'function') {{
-            gtag('event', 'add_to_cart', {{
-              currency: 'KZT',
-              value: pPrice,
-              items: [{{ item_id: pId, item_name: pTitle, price: pPrice, quantity: 1 }}],
-              transport_type: 'beacon'
-            }});
-          }}
-          if (window.fbq) {{
-            fbq('track', 'AddToCart', {{
-              content_ids: [pId],
-              content_name: pTitle,
-              content_type: 'product',
-              value: pPrice,
-              currency: 'KZT'
-            }});
-          }}
-        }} catch(err) {{}}
-      }});
-    }}
-    document.querySelectorAll('.pair-add-btn, .mini-rec-add').forEach(attachQuickAddUz);
-
     // D3. Instagram tracking UZ
     const igBtn = document.getElementById('igModelBtn');
     if (igBtn) {{
@@ -2769,11 +2457,6 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
       }});
     }}
 
-    const addBtn = document.getElementById('addToCartBtn');
-    if(addBtn) addBtn.onclick = handleAddToCart;
-    const stickyCartBtn = document.getElementById('stickyCartBtn');
-    if(stickyCartBtn) stickyCartBtn.onclick = handleAddToCart;
-
     const mainCtaGroup = document.querySelector('.product-actions-box, .product-cta-group');
     const mobileStickyBar = document.querySelector('.mobile-sticky-bar');
     if (mainCtaGroup && mobileStickyBar && 'IntersectionObserver' in window) {{
@@ -2785,111 +2468,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
       ctaObserver.observe(mainCtaGroup);
     }}
 
-    // WhatsApp Order Button and Global WhatsApp tracking
-    const waOrderBtnEl = document.getElementById('waOrderBtn') || document.getElementById('buyWaBtn');
-    if (waOrderBtnEl) {{
-      waOrderBtnEl.addEventListener('click', function() {{
-        try {{
-          const orderTotal = Number(currentActivePrice || PRODUCT.price || 0);
-          if (window.fbq) {{
-            fbq('track', 'Contact');
-            fbq('track', 'Lead', {{
-              content_name: PRODUCT.title,
-              content_ids: [PRODUCT.id],
-              content_type: 'product',
-              value: orderTotal,
-              currency: 'KZT'
-            }});
-          }}
-          if (typeof gtag === 'function') {{
-            gtag('event', 'generate_lead', {{
-              currency: 'KZT',
-              value: orderTotal,
-              method: 'WhatsApp',
-              page_location: window.location.href,
-              item_id: PRODUCT.id,
-              lead_source: 'uz_product_' + PRODUCT.id,
-              transport_type: 'beacon'
-            }});
-            gtag('event', 'whatsapp_click', {{
-              currency: 'KZT',
-              value: currentActivePrice,
-              method: 'WhatsApp',
-              page_location: window.location.href,
-              lead_source: 'uz_product_' + PRODUCT.id
-            }});
-            gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': Number(currentActivePrice) || 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-          }}
-        }} catch(e){{}}
-      }});
-    }}
-
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a || a.id === 'waOrderBtn' || a.id === 'buyWaBtn') return;
-      try {{
-        const orderTotal = Number(typeof currentActivePrice !== 'undefined' ? currentActivePrice : 40000);
-        if (window.fbq) {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            content_name: PRODUCT.title,
-            content_ids: [PRODUCT.id],
-            content_type: 'product',
-            value: orderTotal,
-            currency: 'KZT'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: orderTotal,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            item_id: PRODUCT.id,
-            lead_source: 'uz_wa_link',
-            transport_type: 'beacon'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: (typeof currentActivePrice !== 'undefined' ? currentActivePrice : 40000),
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'uz_wa_link'
-          }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': Number((typeof currentActivePrice !== 'undefined' ? currentActivePrice : 40000)) || 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-        }}
-      }} catch(err){{}}
-    }});
-  </script>
-  <!-- Mini-Cart Modal UZ (D5 / R3) -->
-  <div id="miniCartModal" class="mini-cart-backdrop mini-cart-modal" style="display:none;" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="miniCartTitle">
-    <div class="mini-cart-dialog">
-      <div class="mini-cart-header">
-        <h3 class="mini-cart-title" id="miniCartTitle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="color:var(--gold-text);"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span>Savatchaga qo‘shildi</span>
-        </h3>
-        <button type="button" class="mini-cart-close" id="miniCartClose" aria-label="Yopish">✕</button>
-      </div>
-      <div class="mini-cart-added-item">
-        <img id="miniCartItemImg" src="/{thumb_img_rel}" alt="" width="56" height="74" class="mini-cart-item-img">
-        <div class="mini-cart-item-info">
-          <div id="miniCartItemTitle" class="mini-cart-item-title">{html.escape(default_title)}</div>
-          <div id="miniCartItemPrice" class="mini-cart-item-price">{price_fmt} ₸</div>
-        </div>
-      </div>
-      <div class="mini-cart-actions">
-        <a href="/uz/cart.html" class="btn primary mini-cart-btn-checkout">Buyurtmani rasmiylashtirish →</a>
-        <button type="button" class="btn outline mini-cart-btn-continue" id="miniCartContinue">Xaridni davom ettirish</button>
-      </div>
-      <div class="mini-cart-recs">
-        <h3 class="mini-cart-recs-title">Ushbu taqinchoq bilan tavsiya qilamiz:</h3>
-        <div class="mini-rec-list">
-{mini_rec_uz_html}
-        </div>
-      </div>
-    </div>
-  </div>
+</script>
 </body>
 </html>
 """
@@ -2897,382 +2476,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
 
 def generate_uz_service_pages():
     os.makedirs("uz", exist_ok=True)
-    uz_cart_header = render_full_storefront_header("uz", {"ru": "/cart.html", "kk": "/kz/cart.html", "uz": "/uz/cart.html"})
     uz_delivery_header = render_full_storefront_header("uz", {"ru": "/delivery.html", "kk": "/kz/delivery.html", "uz": "/uz/delivery.html"})
-
-    # 1. uz/cart.html
-    cart_html = f"""<!doctype html>
-<html lang="uz">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Livi Jewelry — Savatcha</title>
-
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="{SITE_URL}/uz/cart.html">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
-
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){{ dataLayer.push(arguments); }}
-    gtag('consent', 'default', {{
-      'ad_storage': 'granted',
-      'analytics_storage': 'granted',
-      'ad_user_data': 'granted',
-      'ad_personalization': 'granted',
-      'wait_for_update': 500
-    }});
-    gtag('set', 'url_passthrough', true);
-    gtag('set', 'ads_data_redaction', false);
-    gtag('js', new Date());
-    gtag('config', '{GA_ID}', {{ 'linker': {{ 'domains': ['livijewelry.kz'] }} }});
-    gtag('config', '{AW_ID}', {{ 'allow_enhanced_conversions': true, 'linker': {{ 'domains': ['livijewelry.kz'] }} }});
-  </script>
-
-  <!-- Meta Pixel Code -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '{FB_PIXEL_1}');
-    fbq('track', 'PageView');
-  </script>
-  <script src="/scripts/catalog-pricing.js"></script>
-  <script src="/scripts/storefront-menu.js" defer></script>
-</head>
-<body>
-  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={FB_PIXEL_1}&ev=PageView&noscript=1" /></noscript>
-  <!-- Сквозная атрибуция (UTM / GCLID / GBRAID / WBRAID / FBCLID) -->
-
-{uz_cart_header}
-
-  <main class="wrap cart-wrap">
-    <h1>Savatcha</h1>
-    <div id="root"></div>
-  </main>
-
-  <!-- Success Modal -->
-  <div id="successModal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true">
-      <div class="modal-badge">✓</div>
-      <h2 class="modal-title">Buyurtma shakllantirildi!</h2>
-      <div id="modalOrderNo" class="modal-order-no">Buyurtma № LV-2410-UZ</div>
-      
-      <div class="modal-steps">
-        <ul>
-          <li>
-            <span class="step-num">1</span>
-            <div><strong>WhatsApp orqali to‘g‘ridan-to‘g‘ri yuborish</strong><br>Hozir tayyor buyurtma ma’lumotlari bilan WhatsApp ochiladi — buyurtmani tasdiqlash uchun «Yuborish» tugmasini bosing.</div>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <div><strong>To‘lov va rekvizitlar</strong><br>O‘zbekiston uchun to‘lov xalqaro o‘tkazmalar yoki karta rekvizitlari orqali menejer bilan tasdiqlanadi. Qozog‘istondan esa Kaspi Pay orqali hisob yuboriladi.</div>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <div><strong>CDEK / Qazpost orqali jo‘natish</strong><br>To‘lovdan so‘ng taqinchoq ehtiyotkorlik bilan qadoqlanib, kuryerlik xizmatiga topshiriladi va treking-raqami ushbu WhatsApp chatiga yuboriladi.</div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="modal-actions">
-        <a id="modalKaspiPayBtn" href="https://pay.kaspi.kz/pay/7cch2qn1" target="_blank" rel="noopener" class="btn-modal-kaspi">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
-          <span id="modalKaspiPayText">Kaspi.kz ilovasida to‘lash</span>
-        </a>
-        <a id="modalWaBtn" class="btn-alt-wa" target="_blank" rel="noopener">WhatsApp orqali chekni yuborish</a>
-        <button id="modalCloseBtn" class="btn-modal-close">Katalogga qaytish</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="/scripts/cart-core.js"></script>
-  <script>
-    const {{ readCart, writeCart, unitPrice, totalPrice, captureAttribution, bindPhone, escapeHtml }} = LiviCart;
-    captureAttribution();
-    const WA_PHONE = '77054510584';
-    let validatePhone;
-
-    function renderCart(){{
-      const root = document.getElementById('root');
-      const cart = readCart();
-      const badge = document.getElementById('cartBadge');
-      const totalCount = cart.reduce((s, i) => s + Number(i.qty || 0), 0);
-      if(badge){{
-        badge.textContent = totalCount > 0 ? totalCount : '';
-        badge.style.display = totalCount > 0 ? 'inline-block' : 'none';
-      }}
-
-      if(cart.length === 0){{
-        root.innerHTML = `
-          <div class="cart-empty-box" style="text-align:center;padding:48px 16px;">
-            <p style="font-size:18px;color:#777;margin-bottom:20px;">Savatchangiz hozircha bo‘sh.</p>
-            <a href="/uz/shop.html" class="btn primary">Katalogga o‘tish</a>
-          </div>
-        `;
-        return;
-      }}
-
-      const totalSum = totalPrice(cart);
-      const totalSumFmt = totalSum.toLocaleString('ru-RU').replace(/,/g, ' ');
-
-      const itemsHtml = cart.map((item, idx) => {{
-        const uPrice = unitPrice(item);
-        const bundle = item.customBundle || item.bundleOption;
-        const bundleInfo = bundle ? `<div style="font-size:12px;color:var(--muted);margin-top:2px;">Komplektatsiya: <strong>${{escapeHtml(bundle)}}</strong></div>` : '';
-        return `
-          <div class="cart-item" style="display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(0,0,0,0.06);">
-            <img src="${{escapeHtml(String(item.image || item.img || '').replace(/^(?:[.]{1,2}[/]|[/])?assets[/]/, '/assets/'))}}" alt="${{escapeHtml(item.title)}}" width="64" height="80" loading="lazy" decoding="async" style="object-fit:cover;border-radius:4px;">
-            <div style="flex:1;min-width:0;">
-              <h3 style="font-size:15px;margin:0 0 4px;"><a href="/uz/product/${{encodeURIComponent(String(item.productId || item.id || '').match(/prod_\\d+/i)?.[0] || '')}}.html">${{escapeHtml(item.title)}}</a></h3>
-              ${{bundleInfo}}
-              <div style="font-size:14px;color:var(--accent);font-weight:600;margin-top:4px;">${{uPrice.toLocaleString('ru-RU').replace(/,/g, ' ')}} ₸</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button type="button" class="btn-qty" onclick="changeQty(${{idx}}, -1)" style="width:28px;height:28px;border:1px solid #ddd;background:#fff;border-radius:4px;cursor:pointer;">-</button>
-              <span style="font-weight:600;min-width:20px;text-align:center;">${{item.qty}}</span>
-              <button type="button" class="btn-qty" onclick="changeQty(${{idx}}, 1)" style="width:28px;height:28px;border:1px solid #ddd;background:#fff;border-radius:4px;cursor:pointer;">+</button>
-            </div>
-            <button type="button" onclick="removeItem(${{idx}})" style="background:none;border:none;color:#999;font-size:18px;cursor:pointer;padding:6px;" title="O‘chirish">✕</button>
-          </div>
-        `;
-      }}).join('');
-
-      root.innerHTML = `
-        <div class="cart-layout" style="display:grid;grid-template-columns:1fr;gap:32px;">
-          <div class="cart-items-col">
-            ${{itemsHtml}}
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:16px;">
-              <button type="button" onclick="clearCart()" style="background:none;border:none;color:#888;text-decoration:underline;cursor:pointer;padding-bottom:2px;">Savatchani tozalash</button>
-              <div style="text-align:right;">
-                <div style="font-size:18px;font-weight:700;">Jami to‘lov: <span style="color:var(--accent);">${{totalSumFmt}} ₸</span></div>
-                <div class="total-delivery-note" style="margin-top:4px;">+ yetkazib berish SDEK tarifi bo‘yicha</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cart-checkout-card" style="background:#FAF8F5;border:1px solid rgba(0,0,0,0.06);border-radius:8px;padding:24px;">
-            <h2 style="font-size:20px;margin-bottom:16px;">Buyurtmani rasmiylashtirish</h2>
-            <form id="checkoutForm" onsubmit="handleCheckout(event)">
-              <div style="margin-bottom:14px;">
-                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Ism va familiyangiz *</label>
-                <input type="text" id="custName" required placeholder="Masalan: Dilnoza Karimova" autocomplete="name" enterkeyhint="next" autocapitalize="words" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
-                <span style="font-size:11px;color:#777;">CDEK yoki pochtada qabul qilib olish uchun</span>
-              </div>
-              <div style="margin-bottom:14px;">
-                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Telefon raqamingiz (WhatsApp) *</label>
-                <input type="tel" id="custPhone" required placeholder="+998 90 123 45 67 yoki +7 ..." autocomplete="tel" inputmode="tel" enterkeyhint="next" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
-                <span style="font-size:11px;color:#777;">Buyurtmani tasdiqlash va treking-raqamni yuborish uchun</span>
-              </div>
-              <div style="margin-bottom:14px;">
-                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Yetkazib berish shahri va hududi *</label>
-                <input type="text" id="custCity" required placeholder="Masalan: Toshkent shahri / Samarqand / Ostona" autocomplete="address-level2" enterkeyhint="next" autocapitalize="words" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
-              </div>
-              <div style="margin-bottom:14px;">
-                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Yetkazib berish usuli:</label>
-                <select id="deliveryType" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
-                  <option value="CDEK (O‘zbekiston / Toshkent / PVZ)">CDEK (Toshkent / O‘zbekiston / Tarqatish punkti)</option>
-                  <option value="CDEK (Eshikkacha kuryer)">CDEK (Kuryer orqali eshikkacha)</option>
-                  <option value="Qazpost / EMS (Xalqaro pochta)">Qazpost / EMS (Xalqaro pochta)</option>
-                  <option value="Ostona kuryer (kun davomida)">Ostona bo‘yicha tezkor kuryer</option>
-                </select>
-              </div>
-              <div style="margin-bottom:14px;">
-                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Yetkazib berish manzili *</label>
-                <input type="text" id="custAddr" required placeholder="Ko‘cha, uy, xonadon yoki CDEK PVZ manzili" autocomplete="street-address" enterkeyhint="next" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;">
-              </div>
-              <div style="margin-bottom:18px;">
-                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Buyurtmaga izoh (ixtiyoriy)</label>
-                <textarea id="custComment" rows="2" placeholder="Bo‘yin o‘lchami, sovg‘a qutisi bo‘yicha tilaklar..." enterkeyhint="done" style="width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;"></textarea>
-              </div>
-
-              <div style="background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:6px;padding:12px;margin-bottom:16px;">
-                <strong style="font-size:13px;display:block;margin-bottom:4px;">To‘lov usuli:</strong>
-                <p style="font-size:12px;color:#555;margin:0;">O‘zbekistondan: xalqaro o‘tkazmalar yoki karta rekvizitlari orqali. Qozog‘istondan: Kaspi Pay orqali masofaviy hisob.</p>
-              </div>
-
-              <button type="submit" class="btn primary" style="width:100%;padding:14px;font-size:16px;">
-                Buyurtmani WhatsApp orqali tasdiqlash
-              </button>
-            </form>
-          </div>
-        </div>
-      `;
-      validatePhone = bindPhone(document.getElementById('custPhone'), 'uz');
-    }}
-
-    window.changeQty = function(idx, delta){{
-      const cart = readCart();
-      if(cart[idx]){{
-        cart[idx].qty = Math.max(1, Number(cart[idx].qty || 1) + delta);
-        writeCart(cart);
-        renderCart();
-      }}
-    }};
-
-    window.removeItem = function(idx){{
-      const cart = readCart();
-      cart.splice(idx, 1);
-      writeCart(cart);
-      renderCart();
-    }};
-
-    window.clearCart = function(){{
-      writeCart([]);
-      renderCart();
-    }};
-
-    window.handleCheckout = function(e){{
-      e.preventDefault();
-      const cart = readCart();
-      if(cart.length === 0) return;
-
-      if (!validatePhone()) return;
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const city = document.getElementById('custCity').value.trim();
-      const delType = document.getElementById('deliveryType').value;
-      const addr = document.getElementById('custAddr').value.trim();
-      const comment = document.getElementById('custComment').value.trim();
-
-      const orderNo = 'LV-' + Math.floor(1000 + Math.random() * 9000);
-      const totalSum = totalPrice(cart);
-
-      const itemsText = cart.map(i => `• ${{i.title}} ${{i.sku ? '[' + i.sku + ']' : ''}} ${{i.customBundle || i.bundleOption ? '(' + (i.customBundle || i.bundleOption) + ')' : ''}} — ${{i.qty}} dona x ${{unitPrice(i).toLocaleString('ru-RU').replace(/,/g, ' ')}} ₸`).join('\\n');
-
-      const waMsg = `Salom, Livi Jewelry! Men buyurtma bermoqchiman:\n` +
-        `• Buyurtma №: ${{orderNo}}\n` +
-        `• Mahsulotlar:\n${{itemsText}}\n` +
-        `• Jami to‘lov: ${{totalSum.toLocaleString('ru-RU').replace(/,/g, ' ')}} ₸\n` +
-        `• Xaridor: ${{name}}\n` +
-        `• Telefon: ${{phone}}\n` +
-        `• Shahar: ${{city}}\n` +
-        `• Yetkazib berish: ${{delType}}\n` +
-        `• Manzil: ${{addr}}` +
-        (comment ? `\n• Izoh: ${{comment}}` : '');
-
-      const waUrl = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(waMsg);
-
-      // Meta Pixel & GA4 track
-      try {{
-        const orderTotal = Number(totalSum);
-        if (window.fbq) {{
-          const prodIds = cart.map(i => i.id).filter(Boolean);
-          fbq('track', 'Purchase', {{
-            content_ids: prodIds,
-            value: orderTotal,
-            currency: 'KZT',
-            content_type: 'product'
-          }});
-        }}
-        if (typeof gtag === 'function') {{
-          gtag('event', 'conversion', {{
-            'send_to': 'AW-16793974126/Xk1CCKDnu7QdEO7q_sc-',
-            'value': totalSum,
-            'currency': 'KZT',
-            'transaction_id': orderNo
-          }});
-          gtag('event', 'purchase', {{
-            transaction_id: orderNo,
-            value: totalSum,
-            currency: 'KZT'
-          }});
-        }}
-      }} catch(err){{}}
-
-      const modal = document.getElementById('successModal');
-      const modalNo = document.getElementById('modalOrderNo');
-      const modalWa = document.getElementById('modalWaBtn');
-      if(modalNo) modalNo.textContent = `Buyurtma № ${{orderNo}}`;
-      if(modalWa) {{
-        modalWa.href = waUrl;
-        modalWa.onclick = () => {{
-          try {{
-            if (typeof gtag === 'function') {{
-              gtag('event', 'whatsapp_click', {{
-                currency: 'KZT',
-                value: totalSum,
-                method: 'WhatsApp',
-                page_location: window.location.href,
-                lead_source: 'uz_cart_modal_wa'
-              }});
-            }}
-          }} catch(e){{}}
-        }};
-      }}
-      if(modal){{
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-      }}
-
-      // Clear cart
-      writeCart([]);
-      renderCart();
-
-      const closeBtn = document.getElementById('modalCloseBtn');
-      if(closeBtn){{
-        closeBtn.onclick = () => {{ window.location.href = '/uz/shop.html'; }};
-      }}
-    }};
-
-    renderCart();
-
-    // WhatsApp кликларини кузатиш
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a || a.id === 'modalWaBtn') return;
-      try {{
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'uz_cart_global_wa'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: 40000,
-            method: 'WhatsApp',
-            page_location: window.location.href
-          }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 40000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-        }}
-        if (typeof fbq === 'function') {{
-          fbq('track', 'Contact');
-          fbq('track', 'Lead', {{
-            value: 40000,
-            currency: 'KZT',
-            content_name: 'WhatsApp savatcha'
-          }});
-        }}
-      }} catch (err) {{}}
-    }});
-
-    const drawer = document.getElementById('drawer'), burger = document.getElementById('burger');
-    if(burger && drawer){{
-      burger.onclick = () => {{ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); document.body.classList.add('drawer-open'); }};
-      drawer.querySelector('.drawer-back').onclick = () => {{ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.body.classList.remove('drawer-open'); }};
-    }}
-  </script>
-</body>
-</html>
-"""
-    safe_write_text(os.path.join("uz", "cart.html"), cart_html)
 
     # 2. uz/delivery.html
     delivery_html = f"""<!doctype html>
@@ -3418,30 +2622,8 @@ def generate_uz_service_pages():
   </main>
 
 {UZ_FOOTER_HTML}
-  <script>
-    document.addEventListener('click', function(e) {{
-      const a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
-      if (!a) return;
-      try {{
-        if (typeof gtag === 'function') {{
-          gtag('event', 'generate_lead', {{
-            currency: 'KZT',
-            value: 30000,
-            method: 'WhatsApp',
-            page_location: window.location.href,
-            lead_source: 'uz_delivery_wa'
-          }});
-          gtag('event', 'whatsapp_click', {{
-            currency: 'KZT',
-            value: 30000,
-            method: 'WhatsApp',
-            page_location: window.location.href
-          }});
-          gtag('event', 'conversion', {{ 'send_to': 'AW-16793974126/dLz3CKyagbAdEO7q_sc-', 'value': 30000, 'currency': 'KZT', 'transport_type': 'beacon' }});
-        }}
-      }} catch (err) {{}}
-    }});
-  </script>
+  <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </body>
 </html>
 """
@@ -3472,6 +2654,7 @@ def generate_uz_service_pages():
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
   <header>
@@ -3531,6 +2714,7 @@ def generate_uz_service_pages():
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
 {render_full_storefront_header("uz", {"ru": "/privacy.html", "kk": "/kz/privacy.html", "uz": "/uz/privacy.html"})}
