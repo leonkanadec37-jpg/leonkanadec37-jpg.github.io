@@ -1,0 +1,16 @@
+{
+  "_comment": "Единый источник правил цен каталога Livi Jewelry. Читают scripts/catalog_pricing.py (генераторы страниц и фидов) и scripts/catalog-pricing.js (браузер; блок встраивается командой `python scripts/catalog_pricing.py`, шаг 0 в build_all.py). Не правьте копию в JS руками.",
+  "placeholder_option_names": [
+    "Основное украшение комплекта",
+    "Дополнительный элемент сета"
+  ],
+  "currency_symbol": "₸",
+  "thousands_separator": " ",
+  "from_price_labels": {
+    "ru": { "word": "от", "position": "prefix" },
+    "kz": { "word": "бастап", "position": "suffix" },
+    "kk": { "word": "бастап", "position": "suffix" },
+    "uz": { "word": "dan", "position": "suffix" }
+  },
+  "default_lang": "ru"
+}

@@ -86,6 +86,6 @@
    - Публичные XML-фиды и карты сайта, запрашиваемые роботами по URL (`kaspi_feed.xml`, `feed.xml`, `google_merchant_feed.xml`, `2gis_feed.xml`, `pinterest_feed.xml`, `sitemap.xml`, `robots.txt`).
    - Базу данных каталога (`products.json`, `excluded_products.json`).
    - Главные пульты запуска (`build_all.py`, `sync_drive.py`).
-   - Конфигурационные файлы веб-сервера и PWA (`CNAME`, `.nojekyll`, `_headers`, `site.webmanifest`, `service-worker.js`, `styles.css`, `favicon.ico`).
+   - Конфигурационные файлы веб-сервера и PWA (`CNAME`, `.nojekyll`, `site.webmanifest`, `service-worker.js`, `styles.css`, `favicon.ico`).
 
 

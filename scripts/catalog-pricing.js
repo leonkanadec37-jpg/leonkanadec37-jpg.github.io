@@ -1,10 +1,42 @@
 window.LiviPricing = (() => {
   'use strict';
 
-  const PLACEHOLDER_OPTION_NAMES = new Set([
-    'Основное украшение комплекта',
-    'Дополнительный элемент сета'
-  ]);
+  // Правила цен — копия scripts/pricing_rules.json, встраивается командой `python scripts/catalog_pricing.py`
+  // (шаг 0 в build_all.py). Не правьте блок руками: меняйте pricing_rules.json.
+  const RULES = /* pricing_rules.json:begin */ {
+  "placeholder_option_names": [
+    "Основное украшение комплекта",
+    "Дополнительный элемент сета"
+  ],
+  "currency_symbol": "₸",
+  "thousands_separator": " ",
+  "from_price_labels": {
+    "ru": {
+      "word": "от",
+      "position": "prefix"
+    },
+    "kz": {
+      "word": "бастап",
+      "position": "suffix"
+    },
+    "kk": {
+      "word": "бастап",
+      "position": "suffix"
+    },
+    "uz": {
+      "word": "dan",
+      "position": "suffix"
+    }
+  },
+  "default_lang": "ru"
+} /* pricing_rules.json:end */;
+
+  const PLACEHOLDER_OPTION_NAMES = new Set(RULES.placeholder_option_names);
+  const CURRENCY = RULES.currency_symbol;
+
+  function fromLabel(lang) {
+    return RULES.from_price_labels[lang] || RULES.from_price_labels[RULES.default_lang];
+  }
 
   function validIntPrice(value) {
     if (typeof value !== 'number' || !Number.isFinite(value)) return null;
@@ -60,25 +92,25 @@ window.LiviPricing = (() => {
 
   function formatPriceNum(amount) {
     const num = Math.round(Number(amount) || 0);
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, RULES.thousands_separator);
   }
 
   function formatFromPrice(amount, lang) {
-    const amt = formatPriceNum(amount);
-    if (lang === 'kz' || lang === 'kk') return `${amt} ₸ бастап`;
-    if (lang === 'uz') return `${amt} ₸ dan`;
-    return `от ${amt} ₸`;
+    const amt = `${formatPriceNum(amount)} ${CURRENCY}`;
+    const label = fromLabel(lang);
+    return label.position === 'prefix' ? `${label.word} ${amt}` : `${amt} ${label.word}`;
   }
 
   function priceHtml(product, lang) {
-    const amt = formatPriceNum(catalogPrice(product));
-    if (!hasFromPrice(product)) return `${amt} ₸`;
-    if (lang === 'kz' || lang === 'kk') return `${amt} ₸ <span class="price-from">бастап</span>`;
-    if (lang === 'uz') return `${amt} ₸ <span class="price-from">dan</span>`;
-    return `<span class="price-from">от</span> ${amt} ₸`;
+    const amt = `${formatPriceNum(catalogPrice(product))} ${CURRENCY}`;
+    if (!hasFromPrice(product)) return amt;
+    const label = fromLabel(lang);
+    const word = `<span class="price-from">${label.word}</span>`;
+    return label.position === 'prefix' ? `${word} ${amt}` : `${amt} ${word}`;
   }
 
   return Object.freeze({
+    RULES,
     PLACEHOLDER_OPTION_NAMES,
     realBundleOptions,
     hasFromPrice,

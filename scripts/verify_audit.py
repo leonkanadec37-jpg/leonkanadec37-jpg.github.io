@@ -22,6 +22,8 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from catalog_pricing import (
+    RULES as PRICING_RULES,
+    embedded_js_rules,
     PLACEHOLDER_OPTION_NAMES,
     catalog_price,
     has_from_price,
@@ -1078,6 +1080,13 @@ def run_audit():
         t49_ok = False
     if has_from_price(syn_single) or catalog_price(syn_single) != 25000:
         fail("49. Обычный товар без bundle_options дал неверный результат в catalog_pricing")
+        t49_ok = False
+    try:
+        if embedded_js_rules() != PRICING_RULES:
+            fail("49. scripts/catalog-pricing.js расходится с scripts/pricing_rules.json — запустите python scripts/catalog_pricing.py")
+            t49_ok = False
+    except ValueError as e:
+        fail(f"49. {e}")
         t49_ok = False
     if t49_ok:
         ok("49. Задача 008 (catalog_pricing): Эталонные комплекты (prod_11/21/18/04/73), заглушки 70/30 и одиночные товары рассчитываются корректно")
