@@ -199,11 +199,9 @@
       "clasp": "Ювелирный карабин с удлинительной цепочкой",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1bgzq1fwdRGOoq5UnH_OoSfyZdAnmIzRX",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1bgzq1fwdRGOoq5UnH_OoSfyZdAnmIzRX"
   },
   {
     "id": "prod_07",
@@ -259,11 +257,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1fiVlszp56E6N6JnUU23q6Aw8Jt-8F_X0",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1fiVlszp56E6N6JnUU23q6Aw8Jt-8F_X0"
   },
   {
     "id": "prod_08",
@@ -294,11 +290,9 @@
       "clasp": "Ювелирный замок-карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "151D_L3zU4tJO4_QJY-cE01pW7s0_5WEc",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "151D_L3zU4tJO4_QJY-cE01pW7s0_5WEc"
   },
   {
     "id": "prod_09",
@@ -351,7 +345,7 @@
     ],
     "inStock": true,
     "featured": true,
-    "drive_id": "1Mv5mh-wzI_gx-_gQshEC_48Ohficcr3v"
+    "drive_id": "1772GDZIQSrlhpTidmgJy3OBOW9xcZc75"
   },
   {
     "id": "prod_10",
@@ -402,11 +396,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1T_iWd8Hr-GuiPwGHMnLsqE-_EHaCQVgj",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1T_iWd8Hr-GuiPwGHMnLsqE-_EHaCQVgj"
   },
   {
     "id": "prod_12",
@@ -457,11 +449,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1GBJ6B53ekHFOJyF6AYxB0EHDAfOyDo4Q",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1GBJ6B53ekHFOJyF6AYxB0EHDAfOyDo4Q"
   },
   {
     "id": "prod_13",
@@ -512,11 +502,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1vM7FaGduur6xXkAMDt3Uz3FW7euaVJWJ",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1vM7FaGduur6xXkAMDt3Uz3FW7euaVJWJ"
   },
   {
     "id": "prod_14",
@@ -574,7 +562,7 @@
     ],
     "inStock": true,
     "featured": true,
-    "drive_id": "1CKotWU5y_JSTM7qGY0x0rju6hqG64EPh"
+    "drive_id": "1ONbi6fvOVnjW5oQTbA0wAphbEPTRK2zo"
   },
   {
     "id": "prod_15",
@@ -625,11 +613,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1jMIMPb9m25gjJZEALuTp-JyJauWZw2UQ",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1jMIMPb9m25gjJZEALuTp-JyJauWZw2UQ"
   },
   {
     "id": "prod_16",
@@ -680,11 +666,10 @@
         "is_full": false
       }
     ],
-    "inStock": false,
+    "inStock": true,
     "featured": false,
     "drive_id": "15rL3L5QdsyicAuVoN4vrglHjQBvxXsVI",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "archived": false
   },
   {
     "id": "prod_17",
@@ -715,11 +700,9 @@
       "clasp": "Разъемный замок-карабин трансформер",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1KwWcZIEwUjyHCHdVxyupE8cmEf6Kyrxq",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1KwWcZIEwUjyHCHdVxyupE8cmEf6Kyrxq"
   },
   {
     "id": "prod_18",
@@ -780,11 +763,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1BFP7hb27jnzJrzWNQu6lqGoxnck8jJ4N",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1BFP7hb27jnzJrzWNQu6lqGoxnck8jJ4N"
   },
   {
     "id": "prod_19",
@@ -815,11 +796,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1ND7C-2K3SoTjAGI-YmAK9Rd3rK7Ipyxm",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1ND7C-2K3SoTjAGI-YmAK9Rd3rK7Ipyxm"
   },
   {
     "id": "prod_20",
@@ -850,11 +829,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1AGMaRF4ZNXa36h8hWiHtQB7vc4zXm2vN",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1AGMaRF4ZNXa36h8hWiHtQB7vc4zXm2vN"
   },
   {
     "id": "prod_21",
@@ -905,11 +882,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1H8q7ZQ0cFAFvbt-9h5qrh9Xco8UH41al",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1H8q7ZQ0cFAFvbt-9h5qrh9Xco8UH41al"
   },
   {
     "id": "prod_22",
@@ -941,7 +916,7 @@
     },
     "inStock": true,
     "featured": true,
-    "drive_id": "1yBZUOdgCtxSy1WKnQh3HxgLUjq3ZHgEc"
+    "drive_id": "1bwwVBwnP5VAlZo9DLrofxbPpvSe0tZeC"
   },
   {
     "id": "prod_23",
@@ -973,7 +948,7 @@
     },
     "inStock": true,
     "featured": true,
-    "drive_id": "1yloLZWdYsyWpCUhWCwK1dJSosBFuYSnb"
+    "drive_id": "18A8ecAJ-v23BVh1JNwTYe1GGAqSTfOJN"
   },
   {
     "id": "prod_24",
@@ -1004,11 +979,9 @@
       "clasp": "Ювелирный замок-карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1apTfs2aTk2Pt4zb9tkXf18i6Qi_NvYlQ",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1apTfs2aTk2Pt4zb9tkXf18i6Qi_NvYlQ"
   },
   {
     "id": "prod_25",
@@ -1039,11 +1012,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1CxNmtBruzVC8yRpKl800PeKjl7DaTOL3",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1CxNmtBruzVC8yRpKl800PeKjl7DaTOL3"
   },
   {
     "id": "prod_26",
@@ -1093,11 +1064,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1XWQdyfXbAwg618uvJXD1hxSwTCJEIAr1",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1XWQdyfXbAwg618uvJXD1hxSwTCJEIAr1"
   },
   {
     "id": "prod_27",
@@ -1148,11 +1117,9 @@
         "is_full": false
       }
     ],
-    "inStock": false,
-    "featured": false,
-    "drive_id": "10I9LrZQs4ZbFhG3I7WyaTmM5vNsuUoOW",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "10I9LrZQs4ZbFhG3I7WyaTmM5vNsuUoOW"
   },
   {
     "id": "prod_28",
@@ -1212,11 +1179,10 @@
         "is_full": false
       }
     ],
-    "inStock": false,
+    "inStock": true,
     "featured": false,
     "drive_id": "1LiBlhCjXe9XR2d5iBc6Y2Hfk8_gzLjD2",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "archived": false
   },
   {
     "id": "prod_29",
@@ -1248,11 +1214,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1d6rqSZYVSOR313n4XPylvxWd5sjIzJBu",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1d6rqSZYVSOR313n4XPylvxWd5sjIzJBu"
   },
   {
     "id": "prod_30",
@@ -1283,8 +1247,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из натуральных камней + браслет)",
@@ -1302,9 +1266,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1h2cJ-0y8eSZBHTiG_1t6K1xok55gCBCE",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1h2cJ-0y8eSZBHTiG_1t6K1xok55gCBCE"
   },
   {
     "id": "prod_31",
@@ -1337,8 +1299,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из яшмы + браслет)",
@@ -1356,9 +1318,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "14SPOIsBj9I2xp0RHcUVWTVpPNemqgnYb",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "14SPOIsBj9I2xp0RHcUVWTVpPNemqgnYb"
   },
   {
     "id": "prod_33",
@@ -1389,7 +1349,7 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
+    "inStock": true,
     "featured": false,
     "bundle_options": [
       {
@@ -1414,8 +1374,7 @@
       }
     ],
     "drive_id": "1Un5J4e91pfRatSPlauauF8Y4pvH-Sd9K",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "archived": false
   },
   {
     "id": "prod_50",
@@ -1448,8 +1407,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из тигрового глаза + Браслет)",
@@ -1467,9 +1426,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1b19vPSub2ldu-3-yPZHd-rs6kkYOFJVw",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1b19vPSub2ldu-3-yPZHd-rs6kkYOFJVw"
   },
   {
     "id": "prod_52",
@@ -1502,11 +1459,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "19omn7vJFSwO5XN9A_JflPStKB4q_H5O9",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "19omn7vJFSwO5XN9A_JflPStKB4q_H5O9"
   },
   {
     "id": "prod_53",
@@ -1540,8 +1495,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из гематита и цирконов + Браслет)",
@@ -1559,9 +1514,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1UuPBZHRkaRRLlYhfnXyBFWpU377QXvah",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1UuPBZHRkaRRLlYhfnXyBFWpU377QXvah"
   },
   {
     "id": "prod_54",
@@ -1591,11 +1544,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1di3KLMnEGQk0lJ_KPQIj4sC9ZTy20Ebe",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1di3KLMnEGQk0lJ_KPQIj4sC9ZTy20Ebe"
   },
   {
     "id": "prod_58",
@@ -1627,11 +1578,10 @@
       "clasp": "Гипоаллергенный ювелирный замок / швензы со стойким покрытием",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
+    "inStock": true,
     "featured": false,
     "drive_id": "19HAO2bw9wVTV4mZBR1i5BOBD_iiOLPg5",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "archived": false
   },
   {
     "id": "prod_60",
@@ -1664,11 +1614,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1SUwsd774nIqmFVauGd-LsFCehl-Rp7Zj",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1SUwsd774nIqmFVauGd-LsFCehl-Rp7Zj"
   },
   {
     "id": "prod_61",
@@ -1701,8 +1649,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из горного хрусталя и жемчуга + Серьги)",
@@ -1720,9 +1668,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1PxZEZdYjsGYr7hmqPnyKQyoFgDgyB3oz",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1PxZEZdYjsGYr7hmqPnyKQyoFgDgyB3oz"
   },
   {
     "id": "prod_62",
@@ -1755,11 +1701,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1OEy_NzZKmr9wfrlwsUiQfV-b-GfzFdmf",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1OEy_NzZKmr9wfrlwsUiQfV-b-GfzFdmf"
   },
   {
     "id": "prod_63",
@@ -1792,8 +1736,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из жемчуга и горного хрусталя + Серьги)",
@@ -1811,9 +1755,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1lWitUqgLNUEYKNv7Hy37FhcRzMkRS95k",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1lWitUqgLNUEYKNv7Hy37FhcRzMkRS95k"
   },
   {
     "id": "prod_64",
@@ -1865,7 +1807,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1W49EMVVN8PyPnKJJWZ8GuE6WQin4fJCf"
+    "drive_id": "1bY7r7kTIvKLsRN-r-E8pwWwyUvU1jfPD"
   },
   {
     "id": "prod_65",
@@ -1897,11 +1839,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1naLycc6jwso9GtA_YRY1J9FwCOU2aN7M",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1naLycc6jwso9GtA_YRY1J9FwCOU2aN7M"
   },
   {
     "id": "prod_66",
@@ -1934,11 +1874,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1b4OSDPKwT5XIopotJbqjO6Bi1_QTcPqB",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1b4OSDPKwT5XIopotJbqjO6Bi1_QTcPqB"
   },
   {
     "id": "prod_67",
@@ -1970,8 +1908,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Булавка из горного хрусталя + Серьги + Кольцо)",
@@ -1994,9 +1932,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1I3TaF3H_yQm_LeKmqiZx4F-EEDQ6Jlos",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1I3TaF3H_yQm_LeKmqiZx4F-EEDQ6Jlos"
   },
   {
     "id": "prod_68",
@@ -2030,8 +1966,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из тигрового глаза и граната + Серьги)",
@@ -2049,9 +1985,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1sWpnoVoag0byrBE_OEhtB19HO0B9RQU0",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1sWpnoVoag0byrBE_OEhtB19HO0B9RQU0"
   },
   {
     "id": "prod_69",
@@ -2083,11 +2017,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1BdwuyeqVCT8zkbSwTVp72VEcE6vHAgpa",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1BdwuyeqVCT8zkbSwTVp72VEcE6vHAgpa"
   },
   {
     "id": "prod_70",
@@ -2120,11 +2052,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1BUKOCawbUfz1XnY1pusdpjE5ziqbYN-x",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1BUKOCawbUfz1XnY1pusdpjE5ziqbYN-x"
   },
   {
     "id": "prod_71",
@@ -2157,11 +2087,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1to6yyB4OoCNRznFt_njCZWi7mbLYluuf",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1to6yyB4OoCNRznFt_njCZWi7mbLYluuf"
   },
   {
     "id": "prod_72",
@@ -2195,8 +2123,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из жемчуга Майорка и ювелирного стекла + Серьги)",
@@ -2214,9 +2142,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1nMLTU5EobdcVO8CXIJtNjvEMveT3WNZn",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1nMLTU5EobdcVO8CXIJtNjvEMveT3WNZn"
   },
   {
     "id": "prod_73",
@@ -2249,8 +2175,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из натурального жемчуга + Серьги)",
@@ -2268,9 +2194,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "19lXEbx1slzWtaK1MHUI5ZGpfl059XSrW",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "19lXEbx1slzWtaK1MHUI5ZGpfl059XSrW"
   },
   {
     "id": "prod_75",
@@ -2303,8 +2227,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из чешского стекла + Серьги)",
@@ -2322,9 +2246,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1vd4RZjxCqAth9XVfi6zAXn3ozzpivHUa",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1vd4RZjxCqAth9XVfi6zAXn3ozzpivHUa"
   },
   {
     "id": "prod_76",
@@ -2357,8 +2279,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из чешского стекла Бургундия + Серьги)",
@@ -2376,9 +2298,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1KHTNKf_nN-NHpX0ShzriNvxNWPltHuMs",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1KHTNKf_nN-NHpX0ShzriNvxNWPltHuMs"
   },
   {
     "id": "prod_77",
@@ -2412,8 +2332,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из жемчуга Майорка и ювелирного стекла + Серьги)",
@@ -2431,9 +2351,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "16uUSZG3bL77SwV6eUiMbCRenOhI-2fiO",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "16uUSZG3bL77SwV6eUiMbCRenOhI-2fiO"
   },
   {
     "id": "prod_78",
@@ -2466,11 +2384,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "17eZyANkhzPW9rjLHuG0dNUUtaNaW5Yey",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "17eZyANkhzPW9rjLHuG0dNUUtaNaW5Yey"
   },
   {
     "id": "prod_79",
@@ -2503,8 +2419,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из лунного камня и жемчуга Майорка + Кольцо)",
@@ -2522,9 +2438,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1l741Aoyisf6l03bXVQ-TnMDUuscq2rzm",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1l741Aoyisf6l03bXVQ-TnMDUuscq2rzm"
   },
   {
     "id": "prod_81",
@@ -2556,11 +2470,9 @@
       "clasp": "Разъемный замок-карабин трансформер",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1zBAZZ0PSKFFSNXBk4D9Lj5ghdQ-bYVeg",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1zBAZZ0PSKFFSNXBk4D9Lj5ghdQ-bYVeg"
   },
   {
     "id": "prod_82",
@@ -2592,11 +2504,9 @@
       "clasp": "Разъемный замок-карабин трансформер",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1IDCRpJwat8L-F2jW2lpoiHQEiP8HLEYc",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1IDCRpJwat8L-F2jW2lpoiHQEiP8HLEYc"
   },
   {
     "id": "prod_83",
@@ -2629,11 +2539,9 @@
       "clasp": "Анатомическая открытая или замкнутая шинка",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1b2kTwBx0gGI3vu8vZvcYkhg8ujURpTeB",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1b2kTwBx0gGI3vu8vZvcYkhg8ujURpTeB"
   },
   {
     "id": "prod_84",
@@ -2668,11 +2576,9 @@
       "clasp": "Анатомическая открытая или замкнутая шинка",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1oxSzh1NjzwAIPxDQ6od0RXcr8vLkl2kf",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1oxSzh1NjzwAIPxDQ6od0RXcr8vLkl2kf"
   },
   {
     "id": "prod_85",
@@ -2707,11 +2613,9 @@
       "clasp": "Анатомическая открытая или замкнутая шинка",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1I71htvuffIDm06HbVnZKBrW7BRjMrxtF",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1I71htvuffIDm06HbVnZKBrW7BRjMrxtF"
   },
   {
     "id": "prod_86",
@@ -2746,11 +2650,9 @@
       "clasp": "Анатомическая открытая или замкнутая шинка",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1KFc-CPByiGDpWN7eIszM5OXViLiKSpsP",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1KFc-CPByiGDpWN7eIszM5OXViLiKSpsP"
   },
   {
     "id": "prod_87",
@@ -2785,11 +2687,9 @@
       "clasp": "Анатомическая открытая или замкнутая шинка",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1TSUnab-KuJWz4jx9CiRDqrxpnIqnpR7E",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1TSUnab-KuJWz4jx9CiRDqrxpnIqnpR7E"
   },
   {
     "id": "prod_88",
@@ -2821,11 +2721,9 @@
       "clasp": "Гипоаллергенный ювелирный замок / швензы со стойким покрытием",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1uLJtWlRQJYhSUhmUom87r39pL7PUpuPe",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1uLJtWlRQJYhSUhmUom87r39pL7PUpuPe"
   },
   {
     "id": "prod_89",
@@ -2858,11 +2756,9 @@
       "clasp": "Разъемный замок-карабин трансформер",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1rKtoHFmBTapetzKDhl4VYoSS2flZsGP7",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1rKtoHFmBTapetzKDhl4VYoSS2flZsGP7"
   },
   {
     "id": "prod_90",
@@ -2894,11 +2790,9 @@
       "clasp": "Разъемный замок-карабин трансформер",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1AkYKWqBO6fXb8GLDuG2yiBb5-rOMWJ-o",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1AkYKWqBO6fXb8GLDuG2yiBb5-rOMWJ-o"
   },
   {
     "id": "prod_91",
@@ -2931,11 +2825,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1yQ7BZUX10f9XRbkNv4Cve_-qXrgxzHYw",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1yQ7BZUX10f9XRbkNv4Cve_-qXrgxzHYw"
   },
   {
     "id": "prod_92",
@@ -2969,8 +2861,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из яшмы и граната + Браслет)",
@@ -2988,9 +2880,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "19TuyqNaJT0-VxijHxIhHpXOH8hCRSJlk",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "19TuyqNaJT0-VxijHxIhHpXOH8hCRSJlk"
   },
   {
     "id": "prod_93",
@@ -3023,8 +2913,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из яшмы + Браслет)",
@@ -3042,9 +2932,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1gOqVQUXFzOf1XdFwApr9FpIyx85AWRlE",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1gOqVQUXFzOf1XdFwApr9FpIyx85AWRlE"
   },
   {
     "id": "prod_98",
@@ -3076,11 +2964,9 @@
       "clasp": "Разъемный замок-карабин трансформер",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1UDO0q2eXHhSPb94hQmW8GCbhB16q3A69",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1UDO0q2eXHhSPb94hQmW8GCbhB16q3A69"
   },
   {
     "id": "prod_99",
@@ -3113,8 +2999,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье Цветная Яшма + Браслет)",
@@ -3132,9 +3018,7 @@
         "is_full": false
       }
     ],
-    "drive_id": "1b_-owX0-pLk4NU_qEOsir0dkdLCpsZci",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "drive_id": "1b_-owX0-pLk4NU_qEOsir0dkdLCpsZci"
   },
   {
     "id": "prod_100",
@@ -3167,11 +3051,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1099rIqdU3dqkJgOT8c9d1aCSN-Ly9sOn",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1099rIqdU3dqkJgOT8c9d1aCSN-Ly9sOn"
   },
   {
     "id": "prod_101",
@@ -3203,7 +3085,7 @@
     },
     "inStock": true,
     "featured": true,
-    "drive_id": "1TA-BMNca_i9ssUx7f3BEwS-xLBmt4xqH"
+    "drive_id": "1aCTl1E4S30KycdYeTPg6L49UkbqfNHUg"
   },
   {
     "id": "prod_102",
@@ -3236,11 +3118,9 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1mxm0asj26n1CL65E8Wo8WfiPYfdb79y1",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1mxm0asj26n1CL65E8Wo8WfiPYfdb79y1"
   },
   {
     "id": "prod_103",
@@ -3270,11 +3150,9 @@
       "clasp": "Разъемный замок-карабин трансформер",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "13m6EQoUt2LTSDGMOP6xJ1LmVde3xImiN",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "13m6EQoUt2LTSDGMOP6xJ1LmVde3xImiN"
   },
   {
     "id": "prod_104",
@@ -3304,11 +3182,9 @@
       "clasp": "Разъемный замок-карабин трансформер",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
-    "drive_id": "1TnhoQfQlzxFFsXFcQ2JSqu8bV5fFwq02",
-    "archived": true,
-    "archived_at": "2026-12-02"
+    "inStock": true,
+    "featured": true,
+    "drive_id": "1TnhoQfQlzxFFsXFcQ2JSqu8bV5fFwq02"
   },
   {
     "id": "prod_105",
@@ -3341,8 +3217,8 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": false,
-    "featured": false,
+    "inStock": true,
+    "featured": true,
     "bundle_options": [
       {
         "name": "Полный комплект (Колье из Агата + Серьги)",
@@ -3360,2755 +3236,6 @@
         "is_full": false
       }
     ],
-    "drive_id": "151YFMSQ7AOXwWzvblXUPQcOKpfPMZhaF",
-    "archived": true,
-    "archived_at": "2026-12-02"
-  },
-  {
-    "id": "prod_106",
-    "sku": "LIVI-106",
-    "title": "Браслет из малахита",
-    "seo_slug": "braslet-iz-malakhita",
-    "category": "Bracelets",
-    "price": 25000,
-    "image": "assets/braslet-iz-malakhita-25000-1.webp",
-    "materials": [
-      "Натуральный малахит",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Браслет из малахита. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "браслет из малахита купить",
-      "браслет из малахита Астана",
-      "браслет из малахита Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный малахит купить Казахстан",
-      "браслет из натуральных камней купить Алматы"
-    ],
-    "specs": {
-      "type_ru": "Многорядный браслет из натуральных камней",
-      "stones_detail": "Отборные природные минералы (Натуральный малахит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "16–19 см (регулируемая застежка)",
-      "clasp": "Ювелирный карабин с удлинительной цепочкой",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "18EYUHl-EP-qVKxIdj7A5CzieEALu0To5"
-  },
-  {
-    "id": "prod_107",
-    "sku": "LIVI-107",
-    "title": "Булавка, браслет, серьги, кольцо jpg (под заказ)",
-    "seo_slug": "bulavka-braslet-sergi-koltso-jpg-pod-zakaz",
-    "category": "Sets",
-    "price": 74000,
-    "image": "assets/bulavka-braslet-sergi-koltso-jpg-pod-zakaz-74000.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Булавка — 30 000 тг, Браслет — 16 000 тг, Серьги — 14 000 тг, Кольцо jpg — 14 000 тг. Полная стоимость комплекта — 74 000 тг (под заказ). Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "булавка, браслет, серьги, кольцо jpg купить",
-      "булавка, браслет, серьги, кольцо jpg Астана",
-      "булавка, браслет, серьги, кольцо jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Булавка + Браслет + Серьги + Кольцо jpg)",
-        "price": 74000,
-        "is_full": true
-      },
-      {
-        "name": "Булавка",
-        "price": 30000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет",
-        "price": 16000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги",
-        "price": 14000,
-        "is_full": false
-      },
-      {
-        "name": "Кольцо jpg",
-        "price": 14000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1a7p0IaWcm8Gf8OxyV-ove1xa1ydj7plx"
-  },
-  {
-    "id": "prod_108",
-    "sku": "LIVI-108",
-    "title": "Булавка из аметиста и жемчуга, браслет, кольцо _",
-    "seo_slug": "bulavka-iz-ametista-i-zhemchuga-braslet-koltso",
-    "category": "Sets",
-    "price": 74000,
-    "image": "assets/bulavka-iz-ametista-i-zhemchuga-braslet-koltso-74000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Натуральный аметист",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Булавка из аметиста и жемчуга — 40 000 тг, Браслет — 20 000 тг, Кольцо _ — 14 000 тг. Полная стоимость комплекта — 74 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "булавка из аметиста и жемчуга, браслет, кольцо _ купить",
-      "булавка из аметиста и жемчуга, браслет, кольцо _ Астана",
-      "булавка из аметиста и жемчуга, браслет, кольцо _ Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Натуральный аметист, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Булавка из аметиста и жемчуга + Браслет + Кольцо _)",
-        "price": 74000,
-        "is_full": true
-      },
-      {
-        "name": "Булавка из аметиста и жемчуга",
-        "price": 40000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет",
-        "price": 20000,
-        "is_full": false
-      },
-      {
-        "name": "Кольцо _",
-        "price": 14000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1OwVOZl-zEWOq0P2f6YRBv2lGdPTQRUTI"
-  },
-  {
-    "id": "prod_109",
-    "sku": "LIVI-109",
-    "title": "Булавка из горного хрусталя, серьги, кольцо",
-    "seo_slug": "bulavka-iz-gornogo-khrustalya-sergi-koltso",
-    "category": "Sets",
-    "price": 62500,
-    "image": "assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500-1.webp",
-    "materials": [
-      "Горный хрусталь",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Булавка из горного хрусталя — 35 000 тг, Серьги — 15 000 тг, Кольцо — 12 500 тг. Полная стоимость комплекта — 62 500 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "булавка из горного хрусталя, серьги, кольцо купить",
-      "булавка из горного хрусталя, серьги, кольцо Астана",
-      "булавка из горного хрусталя, серьги, кольцо Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из горный хрусталь купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Горный хрусталь, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Булавка из горного хрусталя + Серьги + Кольцо)",
-        "price": 62500,
-        "is_full": true
-      },
-      {
-        "name": "Булавка из горного хрусталя",
-        "price": 35000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги",
-        "price": 15000,
-        "is_full": false
-      },
-      {
-        "name": "Кольцо",
-        "price": 12500,
-        "is_full": false
-      }
-    ],
-    "drive_id": "119aQPybp8qFz0m2lqNCjUi1FxqcjmifP"
-  },
-  {
-    "id": "prod_110",
-    "sku": "LIVI-110",
-    "title": "Колье «Лапы» в черном цвете",
-    "seo_slug": "kole-lapy-v-chernom-tsvete",
-    "category": "Necklaces",
-    "price": 40000,
-    "image": "assets/kole-lapy-v-chernom-tsvete-40000-1.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье «Лапы» в черном цвете. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье «лапы» в черном цвете купить",
-      "колье «лапы» в черном цвете Астана",
-      "колье «лапы» в черном цвете Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1Z5RoDHCegIV6DomNe95ucxabw1bG3c8_"
-  },
-  {
-    "id": "prod_111",
-    "sku": "LIVI-111",
-    "title": "Колье «Лапы» из чешского ювелирного стекла _ jpg",
-    "seo_slug": "kole-lapy-iz-cheshskogo-yuvelirnogo-stekla-jpg",
-    "category": "Necklaces",
-    "price": 40000,
-    "image": "assets/kole-lapy-iz-cheshskogo-yuvelirnogo-stekla-jpg-40000.webp",
-    "materials": [
-      "Чешское стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье «Лапы» из чешского ювелирного стекла _ jpg. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье «лапы» из чешского ювелирного стекла _ jpg купить",
-      "колье «лапы» из чешского ювелирного стекла _ jpg Астана",
-      "колье «лапы» из чешского ювелирного стекла _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из чешское стекло купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Чешское стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "19V5XCIHihZBzbNnGFe18JTQH6hmVxR9H"
-  },
-  {
-    "id": "prod_112",
-    "sku": "LIVI-112",
-    "title": "Колье «Лапы» из ювелирного чешского стекла _",
-    "seo_slug": "kole-lapy-iz-yuvelirnogo-cheshskogo-stekla",
-    "category": "Necklaces",
-    "price": 40000,
-    "image": "assets/kole-lapy-iz-yuvelirnogo-cheshskogo-stekla-40000-1.webp",
-    "materials": [
-      "Чешское стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье «Лапы» из ювелирного чешского стекла _. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье «лапы» из ювелирного чешского стекла _ купить",
-      "колье «лапы» из ювелирного чешского стекла _ Астана",
-      "колье «лапы» из ювелирного чешского стекла _ Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из чешское стекло купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Чешское стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1cq-ibMTNN723coKeem5swAn0ESAVcWow"
-  },
-  {
-    "id": "prod_113",
-    "sku": "LIVI-113",
-    "title": "Колье Цветная Яшма и браслет _ png",
-    "seo_slug": "kole-tsvetnaya-yashma-i-braslet-png",
-    "category": "Sets",
-    "price": 51000,
-    "image": "assets/kole-tsvetnaya-yashma-i-braslet-png-51000.webp",
-    "materials": [
-      "Яшма",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье Цветная Яшма — 35 000 тг, Браслет _ png — 16 000 тг. Полная стоимость комплекта — 51 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье цветная яшма и браслет _ png купить",
-      "колье цветная яшма и браслет _ png Астана",
-      "колье цветная яшма и браслет _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из яшма купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Яшма, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье Цветная Яшма + Браслет _ png)",
-        "price": 51000,
-        "is_full": true
-      },
-      {
-        "name": "Колье Цветная Яшма",
-        "price": 35000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет _ png",
-        "price": 16000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "13f2lvuf6DgEcpMezF5VFi9PuIgN8fhnX"
-  },
-  {
-    "id": "prod_114",
-    "sku": "LIVI-114",
-    "title": "Колье из Агата и серьги _ png",
-    "seo_slug": "kole-iz-agata-i-sergi-png",
-    "category": "Sets",
-    "price": 44000,
-    "image": "assets/kole-iz-agata-i-sergi-png-44000.webp",
-    "materials": [
-      "Натуральный агат",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из Агата — 34 000 тг, Серьги _ png — 10 000 тг. Полная стоимость комплекта — 44 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из агата и серьги _ png купить",
-      "колье из агата и серьги _ png Астана",
-      "колье из агата и серьги _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный агат купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный агат, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из Агата + Серьги _ png)",
-        "price": 44000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из Агата",
-        "price": 34000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ png",
-        "price": 10000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "15COnIkMKhu_-EXnNBrVKXuYgk7t080gW"
-  },
-  {
-    "id": "prod_115",
-    "sku": "LIVI-115",
-    "title": "Колье из Агата и граната, кольцо _ jpg",
-    "seo_slug": "kole-iz-agata-i-granata-koltso-jpg",
-    "category": "Sets",
-    "price": 48000,
-    "image": "assets/kole-iz-agata-i-granata-koltso-jpg-48000.webp",
-    "materials": [
-      "Натуральный агат",
-      "Натуральный гранат",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из Агата и граната — 36 000 тг, Кольцо _ jpg — 12 000 тг. Полная стоимость комплекта — 48 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из агата и граната, кольцо _ jpg купить",
-      "колье из агата и граната, кольцо _ jpg Астана",
-      "колье из агата и граната, кольцо _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный агат купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный агат, Натуральный гранат, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из Агата и граната + Кольцо _ jpg)",
-        "price": 48000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из Агата и граната",
-        "price": 36000,
-        "is_full": false
-      },
-      {
-        "name": "Кольцо _ jpg",
-        "price": 12000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "16GJozXXq1jhRF0X9_EaXKQg812BGUnsW"
-  },
-  {
-    "id": "prod_116",
-    "sku": "LIVI-116",
-    "title": "Колье из Агата и ювелирного стекла _ png",
-    "seo_slug": "kole-iz-agata-i-yuvelirnogo-stekla-png",
-    "category": "Necklaces",
-    "price": 30000,
-    "image": "assets/kole-iz-agata-i-yuvelirnogo-stekla-png-30000.webp",
-    "materials": [
-      "Натуральный агат",
-      "Ювелирное стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из Агата и ювелирного стекла _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из агата и ювелирного стекла _ png купить",
-      "колье из агата и ювелирного стекла _ png Астана",
-      "колье из агата и ювелирного стекла _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный агат купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный агат, Ювелирное стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1mpKpgG-I0nj2LRdWbyXGKBTs39Z_4j_w"
-  },
-  {
-    "id": "prod_117",
-    "sku": "LIVI-117",
-    "title": "Колье из Жадеита и Тигрового глаза, серьги из Тигрового глаза jpg",
-    "seo_slug": "kole-iz-zhadeita-i-tigrovogo-glaza-sergi-iz-tigrovogo-glaza-jpg",
-    "category": "Sets",
-    "price": 52000,
-    "image": "assets/kole-iz-zhadeita-i-tigrovogo-glaza-sergi-iz-tigrovogo-glaza-jpg-52000.webp",
-    "materials": [
-      "Натуральный жадеит",
-      "Тигровый глаз",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из Жадеита и Тигрового глаза — 36 000 тг, Серьги из Тигрового глаза jpg — 16 000 тг. Полная стоимость комплекта — 52 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из жадеита и тигрового глаза, серьги из тигрового глаза jpg купить",
-      "колье из жадеита и тигрового глаза, серьги из тигрового глаза jpg Астана",
-      "колье из жадеита и тигрового глаза, серьги из тигрового глаза jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жадеит купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жадеит, Тигровый глаз, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из Жадеита и Тигрового глаза + Серьги из Тигрового глаза jpg)",
-        "price": 52000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из Жадеита и Тигрового глаза",
-        "price": 36000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги из Тигрового глаза jpg",
-        "price": 16000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "17vHSj1El_xHVDGyMzp4QG5riLrc96qrf"
-  },
-  {
-    "id": "prod_118",
-    "sku": "LIVI-118",
-    "title": "Колье из аква кварца и жемчуга _",
-    "seo_slug": "kole-iz-akva-kvartsa-i-zhemchuga",
-    "category": "Necklaces",
-    "price": 40000,
-    "image": "assets/kole-iz-akva-kvartsa-i-zhemchuga-40000-1.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Розовый кварц",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из аква кварца и жемчуга _. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из аква кварца и жемчуга _ купить",
-      "колье из аква кварца и жемчуга _ Астана",
-      "колье из аква кварца и жемчуга _ Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Розовый кварц, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1bUgEeSSEZnEmBPlsXcjj7oVbrXSUC0V8"
-  },
-  {
-    "id": "prod_119",
-    "sku": "LIVI-119",
-    "title": "Колье из гематита _ jpg",
-    "seo_slug": "kole-iz-gematita-jpg",
-    "category": "Necklaces",
-    "price": 32000,
-    "image": "assets/kole-iz-gematita-jpg-32000.webp",
-    "materials": [
-      "Гематит",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из гематита _ jpg. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из гематита _ jpg купить",
-      "колье из гематита _ jpg Астана",
-      "колье из гематита _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из гематит купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Гематит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "18f2h965cRUxuHXfR4ZMkGlsOpfaQP9OA"
-  },
-  {
-    "id": "prod_120",
-    "sku": "LIVI-120",
-    "title": "Колье из горного хрусталя и жемчуга, серьги _ png",
-    "seo_slug": "kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-png",
-    "category": "Sets",
-    "price": 70000,
-    "image": "assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-png-70000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Горный хрусталь",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из горного хрусталя и жемчуга — 50 000 тг, Серьги _ png — 20 000 тг. Полная стоимость комплекта — 70 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из горного хрусталя и жемчуга, серьги _ png купить",
-      "колье из горного хрусталя и жемчуга, серьги _ png Астана",
-      "колье из горного хрусталя и жемчуга, серьги _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Горный хрусталь, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из горного хрусталя и жемчуга + Серьги _ png)",
-        "price": 70000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из горного хрусталя и жемчуга",
-        "price": 50000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ png",
-        "price": 20000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1d3YDgfJY62t31QXbCB9Jt44IVojTempj"
-  },
-  {
-    "id": "prod_121",
-    "sku": "LIVI-121",
-    "title": "Колье из граната и Агата _ jpg",
-    "seo_slug": "kole-iz-granata-i-agata-jpg",
-    "category": "Necklaces",
-    "price": 36000,
-    "image": "assets/kole-iz-granata-i-agata-jpg-36000.webp",
-    "materials": [
-      "Натуральный агат",
-      "Натуральный гранат",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из граната и Агата _ jpg. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из граната и агата _ jpg купить",
-      "колье из граната и агата _ jpg Астана",
-      "колье из граната и агата _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный агат купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный агат, Натуральный гранат, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1N8ypvM0U3s4r7zamH7SetK7iMdKEDnQQ"
-  },
-  {
-    "id": "prod_122",
-    "sku": "LIVI-122",
-    "title": "Колье из граната и чешского стекла",
-    "seo_slug": "kole-iz-granata-i-cheshskogo-stekla",
-    "category": "Necklaces",
-    "price": 36000,
-    "image": "assets/kole-iz-granata-i-cheshskogo-stekla-36000-1.webp",
-    "materials": [
-      "Натуральный гранат",
-      "Чешское стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из граната и чешского стекла. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из граната и чешского стекла купить",
-      "колье из граната и чешского стекла Астана",
-      "колье из граната и чешского стекла Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный гранат купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный гранат, Чешское стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "11s46TQ_kUze73WgA58EAlWGRmxykXxZs"
-  },
-  {
-    "id": "prod_123",
-    "sku": "LIVI-123",
-    "title": "Колье из тигрового глаза и граната, серьги _ jpg",
-    "seo_slug": "kole-iz-tigrovogo-glaza-i-granata-sergi-jpg",
-    "category": "Sets",
-    "price": 51000,
-    "image": "assets/kole-iz-tigrovogo-glaza-i-granata-sergi-jpg-51000.webp",
-    "materials": [
-      "Натуральный гранат",
-      "Тигровый глаз",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из тигрового глаза и граната — 35 000 тг, Серьги _ jpg — 16 000 тг. Полная стоимость комплекта — 51 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из тигрового глаза и граната, серьги _ jpg купить",
-      "колье из тигрового глаза и граната, серьги _ jpg Астана",
-      "колье из тигрового глаза и граната, серьги _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный гранат купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный гранат, Тигровый глаз, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из тигрового глаза и граната + Серьги _ jpg)",
-        "price": 51000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из тигрового глаза и граната",
-        "price": 35000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ jpg",
-        "price": 16000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1hNkK65jnQq9NL7RHPSoDwaxqyMhobtXo"
-  },
-  {
-    "id": "prod_124",
-    "sku": "LIVI-124",
-    "title": "Колье из жемчуга Майорка и серьги _ jpg",
-    "seo_slug": "kole-iz-zhemchuga-mayorka-i-sergi-jpg",
-    "category": "Sets",
-    "price": 45000,
-    "image": "assets/kole-iz-zhemchuga-mayorka-i-sergi-jpg-45000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из жемчуга Майорка — 35 000 тг, Серьги _ jpg — 10 000 тг. Полная стоимость комплекта — 45 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из жемчуга майорка и серьги _ jpg купить",
-      "колье из жемчуга майорка и серьги _ jpg Астана",
-      "колье из жемчуга майорка и серьги _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из жемчуга Майорка + Серьги _ jpg)",
-        "price": 45000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из жемчуга Майорка",
-        "price": 35000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ jpg",
-        "price": 10000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "13aiKqczYii-upb-5Vq0hWNNODX2Z1QIj"
-  },
-  {
-    "id": "prod_125",
-    "sku": "LIVI-125",
-    "title": "Колье из жемчуга Майорка и ювелирного стекла _ heif",
-    "seo_slug": "kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-heif",
-    "category": "Necklaces",
-    "price": 34000,
-    "image": "assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-heif-34000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Ювелирное стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из жемчуга Майорка и ювелирного стекла _ heif. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из жемчуга майорка и ювелирного стекла _ heif купить",
-      "колье из жемчуга майорка и ювелирного стекла _ heif Астана",
-      "колье из жемчуга майорка и ювелирного стекла _ heif Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Ювелирное стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1KyZl6DEyxO9HmUntaTVrvypOkAPSqIfY"
-  },
-  {
-    "id": "prod_126",
-    "sku": "LIVI-126",
-    "title": "Колье из жемчуга Майорка и ювелирного стекла, серьги",
-    "seo_slug": "kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi",
-    "category": "Sets",
-    "price": 49000,
-    "image": "assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000-2.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Ювелирное стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из жемчуга Майорка и ювелирного стекла — 35 000 тг, Серьги — 14 000 тг. Полная стоимость комплекта — 49 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из жемчуга майорка и ювелирного стекла, серьги купить",
-      "колье из жемчуга майорка и ювелирного стекла, серьги Астана",
-      "колье из жемчуга майорка и ювелирного стекла, серьги Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Ювелирное стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из жемчуга Майорка и ювелирного стекла + Серьги)",
-        "price": 49000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из жемчуга Майорка и ювелирного стекла",
-        "price": 35000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги",
-        "price": 14000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1VzRApEwqrXiKyLt4n8Rg9lknbSYH1ECm"
-  },
-  {
-    "id": "prod_127",
-    "sku": "LIVI-127",
-    "title": "Колье из жемчуга Майорка и ювелирного стекла _ png",
-    "seo_slug": "kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-png",
-    "category": "Necklaces",
-    "price": 35000,
-    "image": "assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-png-35000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Ювелирное стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из жемчуга Майорка и ювелирного стекла _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из жемчуга майорка и ювелирного стекла _ png купить",
-      "колье из жемчуга майорка и ювелирного стекла _ png Астана",
-      "колье из жемчуга майорка и ювелирного стекла _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Ювелирное стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1ued2_q5ZHZvZMyvFF_x8IJe_ytIzpXWf"
-  },
-  {
-    "id": "prod_128",
-    "sku": "LIVI-128",
-    "title": "Колье из жемчуга и аметиста _",
-    "seo_slug": "kole-iz-zhemchuga-i-ametista",
-    "category": "Necklaces",
-    "price": 50000,
-    "image": "assets/kole-iz-zhemchuga-i-ametista-50000-1.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Натуральный аметист",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из жемчуга и аметиста _. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из жемчуга и аметиста _ купить",
-      "колье из жемчуга и аметиста _ Астана",
-      "колье из жемчуга и аметиста _ Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Натуральный аметист, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1yAtIiOK7-ieTlB6_q9Sz1WT74hWI2xwI"
-  },
-  {
-    "id": "prod_129",
-    "sku": "LIVI-129",
-    "title": "Колье из жемчуга и горного хрусталя, серьги",
-    "seo_slug": "kole-iz-zhemchuga-i-gornogo-khrustalya-sergi",
-    "category": "Sets",
-    "price": 69000,
-    "image": "assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000-1.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Горный хрусталь",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из жемчуга и горного хрусталя — 53 000 тг, Серьги — 16 000 тг. Полная стоимость комплекта — 69 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из жемчуга и горного хрусталя, серьги купить",
-      "колье из жемчуга и горного хрусталя, серьги Астана",
-      "колье из жемчуга и горного хрусталя, серьги Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Горный хрусталь, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из жемчуга и горного хрусталя + Серьги)",
-        "price": 69000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из жемчуга и горного хрусталя",
-        "price": 53000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги",
-        "price": 16000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1nvawqRfYMznInXZZMSBVRrdqMbBOXn4h"
-  },
-  {
-    "id": "prod_130",
-    "sku": "LIVI-130",
-    "title": "Колье из жемчуга и лазурита _ png",
-    "seo_slug": "kole-iz-zhemchuga-i-lazurita-png",
-    "category": "Necklaces",
-    "price": 40000,
-    "image": "assets/kole-iz-zhemchuga-i-lazurita-png-40000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Лазурит",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из жемчуга и лазурита _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из жемчуга и лазурита _ png купить",
-      "колье из жемчуга и лазурита _ png Астана",
-      "колье из жемчуга и лазурита _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Лазурит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1tDtSxf_7-6ea-INYJith7e5iBsTWDkmD"
-  },
-  {
-    "id": "prod_131",
-    "sku": "LIVI-131",
-    "title": "Колье из лабрадорита, граната, гематита и жемчуга Майорка",
-    "seo_slug": "kole-iz-labradorita-granata-gematita-i-zhemchuga-mayorka",
-    "category": "Necklaces",
-    "price": 40000,
-    "image": "assets/kole-iz-labradorita-granata-gematita-i-zhemchuga-mayorka-40000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Натуральный гранат",
-      "Гематит",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из лабрадорита, граната, гематита и жемчуга Майорка. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из лабрадорита, граната, гематита и жемчуга майорка купить",
-      "колье из лабрадорита, граната, гематита и жемчуга майорка Астана",
-      "колье из лабрадорита, граната, гематита и жемчуга майорка Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Натуральный гранат, Гематит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1DoW04TD0hQZCxU6jHjI_ie5VSpCdRWyK"
-  },
-  {
-    "id": "prod_132",
-    "sku": "LIVI-132",
-    "title": "Колье из лунного камня и жемчуга _ png",
-    "seo_slug": "kole-iz-lunnogo-kamnya-i-zhemchuga-png",
-    "category": "Necklaces",
-    "price": 36000,
-    "image": "assets/kole-iz-lunnogo-kamnya-i-zhemchuga-png-36000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Лунный камень",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из лунного камня и жемчуга _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из лунного камня и жемчуга _ png купить",
-      "колье из лунного камня и жемчуга _ png Астана",
-      "колье из лунного камня и жемчуга _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Лунный камень, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1LpzGL_b5l0ZdYIFkKkIQom1qR8tsOXcW"
-  },
-  {
-    "id": "prod_133",
-    "sku": "LIVI-133",
-    "title": "Колье из лунного камня и жемчуга Майорка, кольцо _ png",
-    "seo_slug": "kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-png",
-    "category": "Sets",
-    "price": 51000,
-    "image": "assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-png-51000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Лунный камень",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из лунного камня и жемчуга Майорка — 35 000 тг, Кольцо _ png — 16 000 тг. Полная стоимость комплекта — 51 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из лунного камня и жемчуга майорка, кольцо _ png купить",
-      "колье из лунного камня и жемчуга майорка, кольцо _ png Астана",
-      "колье из лунного камня и жемчуга майорка, кольцо _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Лунный камень, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из лунного камня и жемчуга Майорка + Кольцо _ png)",
-        "price": 51000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из лунного камня и жемчуга Майорка",
-        "price": 35000,
-        "is_full": false
-      },
-      {
-        "name": "Кольцо _ png",
-        "price": 16000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1kSou45oUepNq1O5amCPPaVLdqdlbjh52"
-  },
-  {
-    "id": "prod_134",
-    "sku": "LIVI-134",
-    "title": "Колье из натурального жемчуга и серьги _ png",
-    "seo_slug": "kole-iz-naturalnogo-zhemchuga-i-sergi-png",
-    "category": "Sets",
-    "price": 93000,
-    "image": "assets/kole-iz-naturalnogo-zhemchuga-i-sergi-png-93000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из натурального жемчуга — 75 000 тг, Серьги _ png — 18 000 тг. Полная стоимость комплекта — 93 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из натурального жемчуга и серьги _ png купить",
-      "колье из натурального жемчуга и серьги _ png Астана",
-      "колье из натурального жемчуга и серьги _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из натурального жемчуга + Серьги _ png)",
-        "price": 93000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из натурального жемчуга",
-        "price": 75000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ png",
-        "price": 18000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "16x8XCZFFgoTIdHl6pzmC1-zaNhTgyfLM"
-  },
-  {
-    "id": "prod_135",
-    "sku": "LIVI-135",
-    "title": "Колье из натурального жемчуга _",
-    "seo_slug": "kole-iz-naturalnogo-zhemchuga",
-    "category": "Necklaces",
-    "price": 75000,
-    "image": "assets/kole-iz-naturalnogo-zhemchuga-75000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из натурального жемчуга _. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из натурального жемчуга _ купить",
-      "колье из натурального жемчуга _ Астана",
-      "колье из натурального жемчуга _ Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1NU3rHGjUN_mLomxJHOxjEdYL2LdCR9U3"
-  },
-  {
-    "id": "prod_136",
-    "sku": "LIVI-136",
-    "title": "Колье из натуральных камней и браслет",
-    "seo_slug": "kole-iz-naturalnykh-kamney-i-braslet",
-    "category": "Sets",
-    "price": 38000,
-    "image": "assets/kole-iz-naturalnykh-kamney-i-braslet-38000.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из натуральных камней — 26 000 тг, Браслет — 12 000 тг. Полная стоимость комплекта — 38 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из натуральных камней и браслет купить",
-      "колье из натуральных камней и браслет Астана",
-      "колье из натуральных камней и браслет Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из натуральных камней + Браслет)",
-        "price": 38000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из натуральных камней",
-        "price": 26000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет",
-        "price": 12000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1r3gfZHzEixCATl8cBv7UpQn8gSynyeUm"
-  },
-  {
-    "id": "prod_137",
-    "sku": "LIVI-137",
-    "title": "Колье из розового кварца и жемчуга, серьги _ png",
-    "seo_slug": "kole-iz-rozovogo-kvartsa-i-zhemchuga-sergi-png",
-    "category": "Sets",
-    "price": 56000,
-    "image": "assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-sergi-png-56000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Розовый кварц",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из розового кварца и жемчуга — 40 000 тг, Серьги _ png — 16 000 тг. Полная стоимость комплекта — 56 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из розового кварца и жемчуга, серьги _ png купить",
-      "колье из розового кварца и жемчуга, серьги _ png Астана",
-      "колье из розового кварца и жемчуга, серьги _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Розовый кварц, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из розового кварца и жемчуга + Серьги _ png)",
-        "price": 56000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из розового кварца и жемчуга",
-        "price": 40000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ png",
-        "price": 16000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1d2TV3QVleutLsRGqdomRp0avU2h_yocL"
-  },
-  {
-    "id": "prod_138",
-    "sku": "LIVI-138",
-    "title": "Колье из тигрового глаза и браслет _ jpg",
-    "seo_slug": "kole-iz-tigrovogo-glaza-i-braslet-jpg",
-    "category": "Sets",
-    "price": 32000,
-    "image": "assets/kole-iz-tigrovogo-glaza-i-braslet-jpg-32000.webp",
-    "materials": [
-      "Тигровый глаз",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из тигрового глаза — 20 000 тг, Браслет _ jpg — 12 000 тг. Полная стоимость комплекта — 32 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из тигрового глаза и браслет _ jpg купить",
-      "колье из тигрового глаза и браслет _ jpg Астана",
-      "колье из тигрового глаза и браслет _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из тигровый глаз купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Тигровый глаз, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из тигрового глаза + Браслет _ jpg)",
-        "price": 32000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из тигрового глаза",
-        "price": 20000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет _ jpg",
-        "price": 12000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1a_38EWL8Zww9btAOXFrbFpmYBBeYfg4y"
-  },
-  {
-    "id": "prod_139",
-    "sku": "LIVI-139",
-    "title": "Колье из тигрового глаза и гематита _ png",
-    "seo_slug": "kole-iz-tigrovogo-glaza-i-gematita-png",
-    "category": "Necklaces",
-    "price": 50000,
-    "image": "assets/kole-iz-tigrovogo-glaza-i-gematita-png-50000.webp",
-    "materials": [
-      "Тигровый глаз",
-      "Гематит",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из тигрового глаза и гематита _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из тигрового глаза и гематита _ png купить",
-      "колье из тигрового глаза и гематита _ png Астана",
-      "колье из тигрового глаза и гематита _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из тигровый глаз купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Тигровый глаз, Гематит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "180oZrAa3iq-V5QTh2ve4KTqOONI0jSYe"
-  },
-  {
-    "id": "prod_140",
-    "sku": "LIVI-140",
-    "title": "Колье из тигрового глаза и жемчуга _ jpg",
-    "seo_slug": "kole-iz-tigrovogo-glaza-i-zhemchuga-jpg",
-    "category": "Necklaces",
-    "price": 34000,
-    "image": "assets/kole-iz-tigrovogo-glaza-i-zhemchuga-jpg-34000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Тигровый глаз",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из тигрового глаза и жемчуга _ jpg. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из тигрового глаза и жемчуга _ jpg купить",
-      "колье из тигрового глаза и жемчуга _ jpg Астана",
-      "колье из тигрового глаза и жемчуга _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Тигровый глаз, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1EsC9G0wg2ySBY5uuWEOoInorbcUEQy7m"
-  },
-  {
-    "id": "prod_141",
-    "sku": "LIVI-141",
-    "title": "Колье из флюорита , граната и жемчуга",
-    "seo_slug": "kole-iz-flyuorita-granata-i-zhemchuga",
-    "category": "Necklaces",
-    "price": 40000,
-    "image": "assets/kole-iz-flyuorita-granata-i-zhemchuga-40000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Натуральный гранат",
-      "Натуральный флюорит",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из флюорита , граната и жемчуга. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из флюорита , граната и жемчуга купить",
-      "колье из флюорита , граната и жемчуга Астана",
-      "колье из флюорита , граната и жемчуга Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Натуральный гранат, Натуральный флюорит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1KG2xMldR9QKyFDSOwYTT0xI_CRDLVMuW"
-  },
-  {
-    "id": "prod_142",
-    "sku": "LIVI-142",
-    "title": "Колье из флюорита и цирконов _",
-    "seo_slug": "kole-iz-flyuorita-i-tsirkonov",
-    "category": "Necklaces",
-    "price": 35000,
-    "image": "assets/kole-iz-flyuorita-i-tsirkonov-35000-1.webp",
-    "materials": [
-      "Натуральный флюорит",
-      "Цирконы",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Колье из флюорита и цирконов _. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "колье из флюорита и цирконов _ купить",
-      "колье из флюорита и цирконов _ Астана",
-      "колье из флюорита и цирконов _ Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный флюорит купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный флюорит, Цирконы, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1oFCuzIx9OtSgb3ZBmFf6VrJ3CZODYdRF"
-  },
-  {
-    "id": "prod_143",
-    "sku": "LIVI-143",
-    "title": "Колье из чешского стекла и серьги _ png",
-    "seo_slug": "kole-iz-cheshskogo-stekla-i-sergi-png",
-    "category": "Sets",
-    "price": 65000,
-    "image": "assets/kole-iz-cheshskogo-stekla-i-sergi-png-65000.webp",
-    "materials": [
-      "Чешское стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из чешского стекла — 50 000 тг, Серьги _ png — 15 000 тг. Полная стоимость комплекта — 65 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из чешского стекла и серьги _ png купить",
-      "колье из чешского стекла и серьги _ png Астана",
-      "колье из чешского стекла и серьги _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из чешское стекло купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Чешское стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из чешского стекла + Серьги _ png)",
-        "price": 65000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из чешского стекла",
-        "price": 50000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ png",
-        "price": 15000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1dTcZCz_aTP3JVJr4KGYV6uKpg4jX71jP"
-  },
-  {
-    "id": "prod_144",
-    "sku": "LIVI-144",
-    "title": "Колье из чешского стекла Бургундия и серьги",
-    "seo_slug": "kole-iz-cheshskogo-stekla-burgundiya-i-sergi",
-    "category": "Sets",
-    "price": 64000,
-    "image": "assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000-1.webp",
-    "materials": [
-      "Чешское стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из чешского стекла Бургундия — 50 000 тг, Серьги — 14 000 тг. Полная стоимость комплекта — 64 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из чешского стекла бургундия и серьги купить",
-      "колье из чешского стекла бургундия и серьги Астана",
-      "колье из чешского стекла бургундия и серьги Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из чешское стекло купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Чешское стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из чешского стекла Бургундия + Серьги)",
-        "price": 64000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из чешского стекла Бургундия",
-        "price": 50000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги",
-        "price": 14000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1_BOjANyuMnqQW5Q9IRumxQiGrDQ3epE4"
-  },
-  {
-    "id": "prod_145",
-    "sku": "LIVI-145",
-    "title": "Колье из гематита и цирконов, браслет _ png",
-    "seo_slug": "kole-iz-gematita-i-tsirkonov-braslet-png",
-    "category": "Sets",
-    "price": 51000,
-    "image": "assets/kole-iz-gematita-i-tsirkonov-braslet-png-51000.webp",
-    "materials": [
-      "Цирконы",
-      "Гематит",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из гематита и цирконов — 36 000 тг, Браслет _ png — 15 000 тг. Полная стоимость комплекта — 51 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из гематита и цирконов, браслет _ png купить",
-      "колье из гематита и цирконов, браслет _ png Астана",
-      "колье из гематита и цирконов, браслет _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из цирконы купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Цирконы, Гематит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из гематита и цирконов + Браслет _ png)",
-        "price": 51000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из гематита и цирконов",
-        "price": 36000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет _ png",
-        "price": 15000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1YLqrOYGahFa6R5DwPz8hR8wN4hUzQNS3"
-  },
-  {
-    "id": "prod_146",
-    "sku": "LIVI-146",
-    "title": "Колье из яшмы и браслет _ jpg",
-    "seo_slug": "kole-iz-yashmy-i-braslet-jpg",
-    "category": "Sets",
-    "price": 46000,
-    "image": "assets/kole-iz-yashmy-i-braslet-jpg-46000.webp",
-    "materials": [
-      "Яшма",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из яшмы — 34 000 тг, Браслет _ jpg — 12 000 тг. Полная стоимость комплекта — 46 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из яшмы и браслет _ jpg купить",
-      "колье из яшмы и браслет _ jpg Астана",
-      "колье из яшмы и браслет _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из яшма купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Яшма, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из яшмы + Браслет _ jpg)",
-        "price": 46000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из яшмы",
-        "price": 34000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет _ jpg",
-        "price": 12000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1MABL9mvEthHWJCiMnmczqqZzEGnflvPW"
-  },
-  {
-    "id": "prod_147",
-    "sku": "LIVI-147",
-    "title": "Колье с бирюзой и серьги _ jpg",
-    "seo_slug": "kole-s-biryuzoy-i-sergi-jpg",
-    "category": "Sets",
-    "price": 50000,
-    "image": "assets/kole-s-biryuzoy-i-sergi-jpg-50000.webp",
-    "materials": [
-      "Натуральная бирюза",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье с бирюзой — 35 000 тг, Серьги _ jpg — 15 000 тг. Полная стоимость комплекта — 50 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье с бирюзой и серьги _ jpg купить",
-      "колье с бирюзой и серьги _ jpg Астана",
-      "колье с бирюзой и серьги _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральная бирюза купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральная бирюза, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье с бирюзой + Серьги _ jpg)",
-        "price": 50000,
-        "is_full": true
-      },
-      {
-        "name": "Колье с бирюзой",
-        "price": 35000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ jpg",
-        "price": 15000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "15xbBE1lfsi4cYYTn3gY4VQ03POctjaxq"
-  },
-  {
-    "id": "prod_148",
-    "sku": "LIVI-148",
-    "title": "Колье «Клубнички» и розовый кварц с жемчугом",
-    "seo_slug": "kole-klubnichki-i-rozovyy-kvarts-s-zhemchugom",
-    "category": "Sets",
-    "price": 74000,
-    "image": "assets/kole-klubnichki-i-rozovyy-kvarts-s-zhemchugom-74000.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Розовый кварц",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье с клубничками — 34 000 тг, Колье из розового кварца и жемчуга _ png — 40 000 тг. Полная стоимость комплекта — 74 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье «клубнички» и розовый кварц с жемчугом купить",
-      "колье «клубнички» и розовый кварц с жемчугом Астана",
-      "колье «клубнички» и розовый кварц с жемчугом Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Розовый кварц, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье с клубничками + Колье из розового кварца и жемчуга _ png)",
-        "price": 74000,
-        "is_full": true
-      },
-      {
-        "name": "Колье с клубничками",
-        "price": 34000,
-        "is_full": false
-      },
-      {
-        "name": "Колье из розового кварца и жемчуга _ png",
-        "price": 40000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1W6VYMMW3d6Ss4G8hc_jl0kHPg9d04gnk"
-  },
-  {
-    "id": "prod_149",
-    "sku": "LIVI-149",
-    "title": "Колье из нефрита и гематита, серьги _ png",
-    "seo_slug": "kole-iz-nefrita-i-gematita-sergi-png",
-    "category": "Sets",
-    "price": 61000,
-    "image": "assets/kole-iz-nefrita-i-gematita-sergi-png-61000.webp",
-    "materials": [
-      "Гематит",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из нефрита и гематита — 45 000 тг, Серьги _ png — 16 000 тг. Полная стоимость комплекта — 61 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из нефрита и гематита, серьги _ png купить",
-      "колье из нефрита и гематита, серьги _ png Астана",
-      "колье из нефрита и гематита, серьги _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из гематит купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Гематит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из нефрита и гематита + Серьги _ png)",
-        "price": 61000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из нефрита и гематита",
-        "price": 45000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ png",
-        "price": 16000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1NHNvZOoW7JvynzEXx-K-LggPopVNdT_j"
-  },
-  {
-    "id": "prod_150",
-    "sku": "LIVI-150",
-    "title": "Кольцо",
-    "seo_slug": "koltso",
-    "category": "Rings",
-    "price": 14000,
-    "image": "assets/koltso-14000-1.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "Дизайнерское кольцо ручной работы: Кольцо. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенный ювелирный сплав со стойким защитным покрытием не темнеет и комфортен для чувствительной кожи. Удобная посадка на пальце и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "кольцо купить",
-      "кольцо Астана",
-      "кольцо Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "кольцо с натуральными камнями купить",
-      "авторское кольцо ручной работы Астана",
-      "кольцо с натуральным камнем Алматы",
-      "кольцо ручной работы Казахстан"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское кольцо ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Универсальный регулируемый размер (16–19) / комфортная посадка",
-      "clasp": "Анатомическая открытая или замкнутая шинка",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "11-phwSeElUE5QdZCrJS3WG8hu1SJgdqv"
-  },
-  {
-    "id": "prod_151",
-    "sku": "LIVI-151",
-    "title": "Кольцо из амазонита",
-    "seo_slug": "koltso-iz-amazonita",
-    "category": "Rings",
-    "price": 16000,
-    "image": "assets/koltso-iz-amazonita-16000-1.webp",
-    "materials": [
-      "Амазонит",
-      "Ювелирный сплав"
-    ],
-    "description": "Дизайнерское кольцо ручной работы: Кольцо из амазонита. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенный ювелирный сплав со стойким защитным покрытием не темнеет и комфортен для чувствительной кожи. Удобная посадка на пальце и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "кольцо из амазонита купить",
-      "кольцо из амазонита Астана",
-      "кольцо из амазонита Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из амазонит купить Казахстан",
-      "кольцо с натуральными камнями купить",
-      "авторское кольцо ручной работы Астана",
-      "кольцо с натуральным камнем Алматы",
-      "кольцо ручной работы Казахстан"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское кольцо ручной работы",
-      "stones_detail": "Отборные природные минералы (Амазонит, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Универсальный регулируемый размер (16–19) / комфортная посадка",
-      "clasp": "Анатомическая открытая или замкнутая шинка",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1nFy-qWLbnPuS6jPQhLUXazYj1GPtMQDe"
-  },
-  {
-    "id": "prod_152",
-    "sku": "LIVI-152",
-    "title": "Кольцо из аметиста",
-    "seo_slug": "koltso-iz-ametista",
-    "category": "Rings",
-    "price": 16000,
-    "image": "assets/koltso-iz-ametista-16000-1.webp",
-    "materials": [
-      "Натуральный аметист",
-      "Ювелирный сплав"
-    ],
-    "description": "Дизайнерское кольцо ручной работы: Кольцо из аметиста. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенный ювелирный сплав со стойким защитным покрытием не темнеет и комфортен для чувствительной кожи. Удобная посадка на пальце и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "кольцо из аметиста купить",
-      "кольцо из аметиста Астана",
-      "кольцо из аметиста Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный аметист купить Казахстан",
-      "кольцо с натуральными камнями купить",
-      "авторское кольцо ручной работы Астана",
-      "кольцо с натуральным камнем Алматы",
-      "кольцо ручной работы Казахстан"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское кольцо ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный аметист, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Универсальный регулируемый размер (16–19) / комфортная посадка",
-      "clasp": "Анатомическая открытая или замкнутая шинка",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1FTxm1hGKl6x9Arh0fovOslxmoNuGWvrL"
-  },
-  {
-    "id": "prod_153",
-    "sku": "LIVI-153",
-    "title": "Кольцо из горного хрусталя _ png",
-    "seo_slug": "koltso-iz-gornogo-khrustalya-png",
-    "category": "Rings",
-    "price": 16000,
-    "image": "assets/koltso-iz-gornogo-khrustalya-png-16000.webp",
-    "materials": [
-      "Горный хрусталь",
-      "Ювелирный сплав"
-    ],
-    "description": "Дизайнерское кольцо ручной работы: Кольцо из горного хрусталя _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенный ювелирный сплав со стойким защитным покрытием не темнеет и комфортен для чувствительной кожи. Удобная посадка на пальце и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "кольцо из горного хрусталя _ png купить",
-      "кольцо из горного хрусталя _ png Астана",
-      "кольцо из горного хрусталя _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из горный хрусталь купить Казахстан",
-      "кольцо с натуральными камнями купить",
-      "авторское кольцо ручной работы Астана",
-      "кольцо с натуральным камнем Алматы",
-      "кольцо ручной работы Казахстан"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское кольцо ручной работы",
-      "stones_detail": "Отборные природные минералы (Горный хрусталь, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Универсальный регулируемый размер (16–19) / комфортная посадка",
-      "clasp": "Анатомическая открытая или замкнутая шинка",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "12Y55BlePlCuCzOmNdIn4J5_5URwGxaRq"
-  },
-  {
-    "id": "prod_154",
-    "sku": "LIVI-154",
-    "title": "Кольцо из розового кварца",
-    "seo_slug": "koltso-iz-rozovogo-kvartsa",
-    "category": "Rings",
-    "price": 16000,
-    "image": "assets/koltso-iz-rozovogo-kvartsa-16000-1.webp",
-    "materials": [
-      "Розовый кварц",
-      "Ювелирный сплав"
-    ],
-    "description": "Дизайнерское кольцо ручной работы: Кольцо из розового кварца. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенный ювелирный сплав со стойким защитным покрытием не темнеет и комфортен для чувствительной кожи. Удобная посадка на пальце и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "кольцо из розового кварца купить",
-      "кольцо из розового кварца Астана",
-      "кольцо из розового кварца Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из розовый кварц купить Казахстан",
-      "кольцо с натуральными камнями купить",
-      "авторское кольцо ручной работы Астана",
-      "кольцо с натуральным камнем Алматы",
-      "кольцо ручной работы Казахстан"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское кольцо ручной работы",
-      "stones_detail": "Отборные природные минералы (Розовый кварц, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Универсальный регулируемый размер (16–19) / комфортная посадка",
-      "clasp": "Анатомическая открытая или замкнутая шинка",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1U0Z-QLqEjy3CuTwjHSncrOBCURMjzvcp"
-  },
-  {
-    "id": "prod_155",
-    "sku": "LIVI-155",
-    "title": "Колье из бирюзы _, браслет, серьги, кольцо",
-    "seo_slug": "kole-iz-biryuzy-braslet-sergi-koltso",
-    "category": "Sets",
-    "price": 91000,
-    "image": "assets/kole-iz-biryuzy-braslet-sergi-koltso-91000.webp",
-    "materials": [
-      "Натуральная бирюза",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из бирюзы _ — 40 000 тг, Браслет — 23 000 тг, Серьги — 14 000 тг, Кольцо — 14 000 тг. Полная стоимость комплекта — 91 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из бирюзы _, браслет, серьги, кольцо купить",
-      "колье из бирюзы _, браслет, серьги, кольцо Астана",
-      "колье из бирюзы _, браслет, серьги, кольцо Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральная бирюза купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральная бирюза, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из бирюзы _ + Браслет + Серьги + Кольцо)",
-        "price": 91000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из бирюзы _",
-        "price": 40000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет",
-        "price": 23000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги",
-        "price": 14000,
-        "is_full": false
-      },
-      {
-        "name": "Кольцо",
-        "price": 14000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1LBdWHTzAGki-IKwTVrKOK9tqSjtcPUuL"
-  },
-  {
-    "id": "prod_156",
-    "sku": "LIVI-156",
-    "title": "Комплект из натуральной бирюзы _ jpg",
-    "seo_slug": "komplekt-iz-naturalnoy-biryuzy-jpg",
-    "category": "Sets",
-    "price": 50000,
-    "image": "assets/komplekt-iz-naturalnoy-biryuzy-jpg-50000.webp",
-    "materials": [
-      "Натуральная бирюза",
-      "Ювелирный сплав"
-    ],
-    "description": "Эксклюзивный авторский сет: Комплект из натуральной бирюзы _ jpg. Полная стоимость — 50 000 тг. Каждое изделие сета можно приобрести по отдельности или полным комплектом. Украшения выполнены из отборных натуральных минералов и жемчуга с выразительным природным блеском. Гипоаллергенная фурнитура со стойким родированием или позолотой не вызывает раздражения. Подарочная шкатулка Livi Jewelry.",
-    "search_keywords": [
-      "комплект из натуральной бирюзы _ jpg купить",
-      "комплект из натуральной бирюзы _ jpg Астана",
-      "комплект из натуральной бирюзы _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральная бирюза купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральная бирюза, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1bo-I4lcSLGrFGJ7YmuU1tlXGMc4yRcs_"
-  },
-  {
-    "id": "prod_157",
-    "sku": "LIVI-157",
-    "title": "Колье из натуральных камней, браслет, серьги _ jpg",
-    "seo_slug": "kole-iz-naturalnykh-kamney-braslet-sergi-jpg",
-    "category": "Sets",
-    "price": 48000,
-    "image": "assets/kole-iz-naturalnykh-kamney-braslet-sergi-jpg-48000.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из натуральных камней — 26 000 тг, Браслет — 12 000 тг, Серьги _ jpg — 10 000 тг. Полная стоимость комплекта — 48 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из натуральных камней, браслет, серьги _ jpg купить",
-      "колье из натуральных камней, браслет, серьги _ jpg Астана",
-      "колье из натуральных камней, браслет, серьги _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из натуральных камней + Браслет + Серьги _ jpg)",
-        "price": 48000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из натуральных камней",
-        "price": 26000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет",
-        "price": 12000,
-        "is_full": false
-      },
-      {
-        "name": "Серьги _ jpg",
-        "price": 10000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1Dm6zNnlfCLgVq8XBUu524_Uic1wxsp8M"
-  },
-  {
-    "id": "prod_158",
-    "sku": "LIVI-158",
-    "title": "Колье из яшмы и граната, браслет",
-    "seo_slug": "kole-iz-yashmy-i-granata-braslet",
-    "category": "Sets",
-    "price": 51000,
-    "image": "assets/kole-iz-yashmy-i-granata-braslet-51000-1.webp",
-    "materials": [
-      "Натуральный гранат",
-      "Яшма",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из яшмы и граната — 35 000 тг, Браслет — 16 000 тг. Полная стоимость комплекта — 51 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из яшмы и граната, браслет купить",
-      "колье из яшмы и граната, браслет Астана",
-      "колье из яшмы и граната, браслет Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный гранат купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный гранат, Яшма, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из яшмы и граната + Браслет)",
-        "price": 51000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из яшмы и граната",
-        "price": 35000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет",
-        "price": 16000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1Gps1h6zyHleOmW31QBtUh4Y6M_5wTExp"
-  },
-  {
-    "id": "prod_159",
-    "sku": "LIVI-159",
-    "title": "Колье из яшмы и браслет _ png",
-    "seo_slug": "kole-iz-yashmy-i-braslet-png",
-    "category": "Sets",
-    "price": 53000,
-    "image": "assets/kole-iz-yashmy-i-braslet-png-53000.webp",
-    "materials": [
-      "Яшма",
-      "Ювелирный сплав"
-    ],
-    "description": "В комплекте: Колье из яшмы — 38 000 тг, Браслет _ png — 15 000 тг. Полная стоимость комплекта — 53 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.",
-    "search_keywords": [
-      "колье из яшмы и браслет _ png купить",
-      "колье из яшмы и браслет _ png Астана",
-      "колье из яшмы и браслет _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из яшма купить Казахстан",
-      "ювелирный комплект с натуральными камнями купить",
-      "авторский комплект украшений ручной работы Астана"
-    ],
-    "specs": {
-      "type_ru": "Комплект украшений ручной работы",
-      "stones_detail": "Отборные природные минералы (Яшма, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Размеры уточняйте у мастера в WhatsApp",
-      "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "bundle_options": [
-      {
-        "name": "Полный комплект (Колье из яшмы + Браслет _ png)",
-        "price": 53000,
-        "is_full": true
-      },
-      {
-        "name": "Колье из яшмы",
-        "price": 38000,
-        "is_full": false
-      },
-      {
-        "name": "Браслет _ png",
-        "price": 15000,
-        "is_full": false
-      }
-    ],
-    "drive_id": "1KvKzOz3xJ2oXy7R-ozYO1f-mj0XWN1t8"
-  },
-  {
-    "id": "prod_160",
-    "sku": "LIVI-160",
-    "title": "Серьги трансформеры со съемными сердцами из натуральных камней",
-    "seo_slug": "sergi-transformery-so-semnymi-serdtsami-iz-naturalnykh-kamney",
-    "category": "Earrings",
-    "price": 16000,
-    "image": "assets/sergi-transformery-so-semnymi-serdtsami-iz-naturalnykh-kamney-16000-1.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "Дизайнерские серьги ручной работы: Серьги трансформеры со съемными сердцами из натуральных камней. Выполнены из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенные ювелирные швензы со стойким защитным покрытием не темнеют и комфортны для чувствительной кожи. Комфортный легкий вес для ежедневной носки и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "серьги трансформеры со съемными сердцами из натуральных камней купить",
-      "серьги трансформеры со съемными сердцами из натуральных камней Астана",
-      "серьги трансформеры со съемными сердцами из натуральных камней Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "серьги ручной работы купить Казахстан",
-      "дизайнерские серьги из натуральных камней",
-      "серьги ручной работы Астана Алматы"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерские серьги ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Комфортная длина 2.5–4.5 см (легкая удобная посадка на мочке уха)",
-      "clasp": "Гипоаллергенный ювелирный замок / швензы со стойким покрытием",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1XFnZUTlA2Yj7S9QW9pfZQnRlFXWo5BJ3"
-  },
-  {
-    "id": "prod_161",
-    "sku": "LIVI-161",
-    "title": "Серьги трансформеры, сердца",
-    "seo_slug": "sergi-transformery-serdtsa",
-    "category": "Earrings",
-    "price": 12000,
-    "image": "assets/sergi-transformery-serdtsa-12000-1.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "Дизайнерские серьги ручной работы: Серьги трансформеры, сердца. Выполнены из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенные ювелирные швензы со стойким защитным покрытием не темнеют и комфортны для чувствительной кожи. Комфортный легкий вес для ежедневной носки и быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "серьги трансформеры, сердца купить",
-      "серьги трансформеры, сердца Астана",
-      "серьги трансформеры, сердца Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "серьги ручной работы купить Казахстан",
-      "дизайнерские серьги из натуральных камней",
-      "серьги ручной работы Астана Алматы"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерские серьги ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "Комфортная длина 2.5–4.5 см (легкая удобная посадка на мочке уха)",
-      "clasp": "Гипоаллергенный ювелирный замок / швензы со стойким покрытием",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1nIOVJfAxJ1AJ2bIDyQRpwV_l4W012y_l"
-  },
-  {
-    "id": "prod_162",
-    "sku": "LIVI-162",
-    "title": "Сотуар из авантюрина _ png",
-    "seo_slug": "sotuar-iz-avantyurina-png",
-    "category": "Lariats",
-    "price": 40000,
-    "image": "assets/sotuar-iz-avantyurina-png-40000.webp",
-    "materials": [
-      "Натуральный авантюрин",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Сотуар из авантюрина _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "сотуар из авантюрина _ png купить",
-      "сотуар из авантюрина _ png Астана",
-      "сотуар из авантюрина _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный авантюрин купить Казахстан",
-      "сотуар из натуральных камней ручной работы"
-    ],
-    "specs": {
-      "type_ru": "Украшение-сотуар ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный авантюрин, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "80–90 см (трансформер, можно носить в 1 или 2 оборота)",
-      "clasp": "Разъемный замок-карабин трансформер",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "10HTDXfYSssiRTvJi1rXLAH-TdC2PVhiV"
-  },
-  {
-    "id": "prod_163",
-    "sku": "LIVI-163",
-    "title": "Сотуар из бирюзы _ jpg",
-    "seo_slug": "sotuar-iz-biryuzy-jpg",
-    "category": "Lariats",
-    "price": 30000,
-    "image": "assets/sotuar-iz-biryuzy-jpg-30000.webp",
-    "materials": [
-      "Натуральная бирюза",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Сотуар из бирюзы _ jpg. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "сотуар из бирюзы _ jpg купить",
-      "сотуар из бирюзы _ jpg Астана",
-      "сотуар из бирюзы _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральная бирюза купить Казахстан",
-      "сотуар из натуральных камней ручной работы"
-    ],
-    "specs": {
-      "type_ru": "Украшение-сотуар ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральная бирюза, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "80–90 см (трансформер, можно носить в 1 или 2 оборота)",
-      "clasp": "Разъемный замок-карабин трансформер",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1H9nSV5K26mrxC_iAZqslzvqtFU0KPQVn"
-  },
-  {
-    "id": "prod_164",
-    "sku": "LIVI-164",
-    "title": "Сотуар из долматиновой яшмы и Агата _ jpg",
-    "seo_slug": "sotuar-iz-dolmatinovoy-yashmy-i-agata-jpg",
-    "category": "Lariats",
-    "price": 26000,
-    "image": "assets/sotuar-iz-dolmatinovoy-yashmy-i-agata-jpg-26000.webp",
-    "materials": [
-      "Натуральный агат",
-      "Яшма",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Сотуар из долматиновой яшмы и Агата _ jpg. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "сотуар из долматиновой яшмы и агата _ jpg купить",
-      "сотуар из долматиновой яшмы и агата _ jpg Астана",
-      "сотуар из долматиновой яшмы и агата _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный агат купить Казахстан",
-      "сотуар из натуральных камней ручной работы"
-    ],
-    "specs": {
-      "type_ru": "Украшение-сотуар ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный агат, Яшма, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "80–90 см (трансформер, можно носить в 1 или 2 оборота)",
-      "clasp": "Разъемный замок-карабин трансформер",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1voCmV4coM6lFEb9oCQb2Od27-ybTswyr"
-  },
-  {
-    "id": "prod_165",
-    "sku": "LIVI-165",
-    "title": "Сотуар из тигрового глаза _ jpg",
-    "seo_slug": "sotuar-iz-tigrovogo-glaza-jpg",
-    "category": "Lariats",
-    "price": 30000,
-    "image": "assets/sotuar-iz-tigrovogo-glaza-jpg-30000.webp",
-    "materials": [
-      "Тигровый глаз",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Сотуар из тигрового глаза _ jpg. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "сотуар из тигрового глаза _ jpg купить",
-      "сотуар из тигрового глаза _ jpg Астана",
-      "сотуар из тигрового глаза _ jpg Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из тигровый глаз купить Казахстан",
-      "сотуар из натуральных камней ручной работы"
-    ],
-    "specs": {
-      "type_ru": "Украшение-сотуар ручной работы",
-      "stones_detail": "Отборные природные минералы (Тигровый глаз, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "80–90 см (трансформер, можно носить в 1 или 2 оборота)",
-      "clasp": "Разъемный замок-карабин трансформер",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1kOXmk-Ly67BWj2GVsLW-06ZHQQnbw-41"
-  },
-  {
-    "id": "prod_166",
-    "sku": "LIVI-166",
-    "title": "Сотуар из чешского стекла _ png",
-    "seo_slug": "sotuar-iz-cheshskogo-stekla-png",
-    "category": "Lariats",
-    "price": 30000,
-    "image": "assets/sotuar-iz-cheshskogo-stekla-png-30000.webp",
-    "materials": [
-      "Чешское стекло",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Сотуар из чешского стекла _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "сотуар из чешского стекла _ png купить",
-      "сотуар из чешского стекла _ png Астана",
-      "сотуар из чешского стекла _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из чешское стекло купить Казахстан",
-      "сотуар из натуральных камней ручной работы"
-    ],
-    "specs": {
-      "type_ru": "Украшение-сотуар ручной работы",
-      "stones_detail": "Отборные природные минералы (Чешское стекло, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "80–90 см (трансформер, можно носить в 1 или 2 оборота)",
-      "clasp": "Разъемный замок-карабин трансформер",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "16n8UZccwt7JWMrddoAjRkXfmHQa1EzSn"
-  },
-  {
-    "id": "prod_167",
-    "sku": "LIVI-167",
-    "title": "Сотуары из натуральных камней _ png",
-    "seo_slug": "sotuary-iz-naturalnykh-kamney-png",
-    "category": "Lariats",
-    "price": 15000,
-    "image": "assets/sotuary-iz-naturalnykh-kamney-png-15000.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Сотуары из натуральных камней _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "сотуары из натуральных камней _ png купить",
-      "сотуары из натуральных камней _ png Астана",
-      "сотуары из натуральных камней _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "сотуар из натуральных камней ручной работы"
-    ],
-    "specs": {
-      "type_ru": "Украшение-сотуар ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "80–90 см (трансформер, можно носить в 1 или 2 оборота)",
-      "clasp": "Разъемный замок-карабин трансформер",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1bidAaHiHuZ5cBBy5sgX4iIaXMYwx3BKX"
-  },
-  {
-    "id": "prod_168",
-    "sku": "LIVI-168",
-    "title": "Сотуары из натуральных камней _ png",
-    "seo_slug": "sotuary-iz-naturalnykh-kamney-png",
-    "category": "Lariats",
-    "price": 18000,
-    "image": "assets/sotuary-iz-naturalnykh-kamney-png-18000.webp",
-    "materials": [
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Сотуары из натуральных камней _ png. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "сотуары из натуральных камней _ png купить",
-      "сотуары из натуральных камней _ png Астана",
-      "сотуары из натуральных камней _ png Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "сотуар из натуральных камней ручной работы"
-    ],
-    "specs": {
-      "type_ru": "Украшение-сотуар ручной работы",
-      "stones_detail": "Отборные природные минералы (Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "80–90 см (трансформер, можно носить в 1 или 2 оборота)",
-      "clasp": "Разъемный замок-карабин трансформер",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1-Sf9wlDrqylp4OVR_BfqwY8TtklEkQ6W"
-  },
-  {
-    "id": "prod_169",
-    "sku": "LIVI-169",
-    "title": "Чокеры из Граната и жемчуга _",
-    "seo_slug": "chokery-iz-granata-i-zhemchuga",
-    "category": "Necklaces",
-    "price": 20000,
-    "image": "assets/chokery-iz-granata-i-zhemchuga-20000-1.webp",
-    "materials": [
-      "Натуральный жемчуг",
-      "Натуральный гранат",
-      "Ювелирный сплав"
-    ],
-    "description": "Авторское украшение ручной работы: Чокеры из Граната и жемчуга _. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.",
-    "search_keywords": [
-      "чокеры из граната и жемчуга _ купить",
-      "чокеры из граната и жемчуга _ Астана",
-      "чокеры из граната и жемчуга _ Алматы",
-      "украшения ручной работы Казахстан",
-      "авторские украшения из натуральных камней",
-      "украшения из натуральный жемчуг купить Казахстан",
-      "авторское колье с натуральным жемчугом Астана"
-    ],
-    "specs": {
-      "type_ru": "Дизайнерское колье ручной работы",
-      "stones_detail": "Отборные природные минералы (Натуральный жемчуг, Натуральный гранат, Ювелирный сплав), авторская селекция камней",
-      "hardware": "Гипоаллергенный ювелирный сплав со стойким покрытием (родий / позолота)",
-      "length_size": "40–45 см (регулируемая удлинительная цепочка)",
-      "clasp": "Ювелирный карабин с удлинителем",
-      "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
-    },
-    "inStock": true,
-    "featured": true,
-    "drive_id": "1qkj3bmJ_X-U3zkvf9towN30IevRL4FwL"
+    "drive_id": "151YFMSQ7AOXwWzvblXUPQcOKpfPMZhaF"
   }
 ]
