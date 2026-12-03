@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2026-12-03 04:30">
+<yml_catalog date="2026-12-03 04:31">
   <shop>
     <name>Livi Jewelry</name>
     <company>Livi Jewelry — Авторские украшения ручной работы</company>
@@ -408,7 +408,7 @@
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из жемчуга и горного хрусталя — 53 000 тг, Серьги — 16 000 тг. Полная стоимость комплекта — 69 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
       </offer>
-      <offer id="prod_64" available="true">
+      <offer id="prod_64" available="false">
         <name>Колье из Агата и браслет</name>
         <url>https://livijewelry.kz/product/prod_64.html?v=full</url>
         <price>47000</price>

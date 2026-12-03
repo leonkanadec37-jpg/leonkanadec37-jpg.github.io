@@ -1788,7 +1788,7 @@
       "clasp": "Надежные ювелирные карабины и гипоаллергенные замки",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": true,
+    "inStock": false,
     "featured": true,
     "bundle_options": [
       {
@@ -1807,7 +1807,9 @@
         "is_full": false
       }
     ],
-    "drive_id": "1W49EMVVN8PyPnKJJWZ8GuE6WQin4fJCf"
+    "drive_id": "1W49EMVVN8PyPnKJJWZ8GuE6WQin4fJCf",
+    "archived": true,
+    "archived_at": "2026-12-03"
   },
   {
     "id": "prod_65",
