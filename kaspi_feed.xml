@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<kaspi_catalog date="2026-12-03T09:41:45" xmlns="kaspiShopping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="kaspiShopping http://kaspi.kz/kaspishopping.xsd">
+<kaspi_catalog date="2026-12-03T04:39:12" xmlns="kaspiShopping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="kaspiShopping http://kaspi.kz/kaspishopping.xsd">
   <company>Livi Jewelry</company>
   <merchantid>30485133</merchantid>
   <offers>
@@ -642,6 +642,14 @@
         <availability available="yes" storeId="PP1" preOrder="0"/>
       </availabilities>
       <price>92000</price>
+    </offer>
+    <offer sku="LIVI-111">
+      <model>Колье из чешского ювелирного стекла</model>
+      <brand>Livi Jewelry</brand>
+      <availabilities>
+        <availability available="yes" storeId="PP1" preOrder="0"/>
+      </availabilities>
+      <price>34500</price>
     </offer>
   </offers>
 </kaspi_catalog>
