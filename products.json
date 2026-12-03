@@ -560,9 +560,11 @@
         "is_full": false
       }
     ],
-    "inStock": true,
+    "inStock": false,
     "featured": true,
-    "drive_id": "1CKotWU5y_JSTM7qGY0x0rju6hqG64EPh"
+    "drive_id": "1CKotWU5y_JSTM7qGY0x0rju6hqG64EPh",
+    "archived": true,
+    "archived_at": "2026-12-03"
   },
   {
     "id": "prod_15",
