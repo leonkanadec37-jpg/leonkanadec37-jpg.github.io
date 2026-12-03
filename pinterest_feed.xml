@@ -966,5 +966,18 @@
       <g:product_type>Комплекты украшений ручной работы</g:product_type>
       <g:google_product_category>196</g:google_product_category>
     </item>
+    <item>
+      <g:id>prod_109</g:id>
+      <g:title>Сотуары с кисточками</g:title>
+      <g:description>Авторское украшение ручной работы: Сотуары с кисточками. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.</g:description>
+      <g:link>https://livijewelry.kz/product/prod_109.html?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=product_pins</g:link>
+      <g:image_link>https://livijewelry.kz/assets/sotuary-s-kistochkami-20000.webp</g:image_link>
+      <g:price>20000.00 KZT</g:price>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>Livi Jewelry</g:brand>
+      <g:product_type>Сотуары и длинные украшения</g:product_type>
+      <g:google_product_category>196</g:google_product_category>
+    </item>
   </channel>
 </rss>
