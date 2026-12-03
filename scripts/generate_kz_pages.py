@@ -1200,7 +1200,7 @@ def generate_kz_shop(products_kz: list) -> str:
   <meta property="og:type" content="website">
   <meta property="og:locale" content="kk_KZ">
   <meta property="og:title" content="Інжу және табиғи тастардан жасалған әшекейлер каталогы | Livi Jewelry">
-  <meta property="og:description" content="Сырғалар, білезіктер, алқалар, сақиналар — табиғи інжу мен тастардан қолдан жасалған бижутерия.">
+  <meta property="og:description" content="Сырғалар, білезіктер, алқалар, сақиналар — табиғи інжу мен асыл тастардан қолдан жасалған авторлық әшекейлер.">
   <meta property="og:url" content="{SITE_URL}/kz/shop.html">
   <meta property="og:image" content="{SITE_URL}/assets/hero-kole-iz-naturalnogo-zhemchuga-80000.webp">
 
