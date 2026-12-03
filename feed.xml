@@ -2468,5 +2468,37 @@
       <g:custom_label_3>Majorica_Pearl</g:custom_label_3>
       <g:custom_label_4>Handmade_KZ</g:custom_label_4>
     </item>
+    <item>
+      <g:id>prod_108</g:id>
+      <g:title>Комплект из авантюрина — ручная работа (натуральный авантюрин) | Livi Jewelry</g:title>
+      <g:description>Эксклюзивный авторский сет: Комплект из авантюрина. Полная стоимость — 45 000 тг. Каждое изделие сета можно приобрести по отдельности или полным комплектом. Украшения выполнены из отборных натуральных минералов и жемчуга с выразительным природным блеском. Гипоаллергенная фурнитура со стойким родированием или позолотой не вызывает раздражения. Подарочная шкатулка Livi Jewelry. Авторское украшение ручной работы от казахстанского бренда Livi Jewelry. Материалы: Натуральный авантюрин, Ювелирный сплав. Фирменная подарочная упаковка в комплекте. Быстрая доставка СДЭК по Астане, Алматы и всему Казахстану.</g:description>
+      <g:link>https://livijewelry.kz/product/prod_108.html</g:link>
+      <g:image_link>https://livijewelry.kz/assets/komplekt-iz-avantyurina-45000.webp</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>45000.00 KZT</g:price>
+      <g:brand>Livi Jewelry</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>6463</g:google_product_category>
+      <g:product_type>Украшения &gt; Ювелирные комплекты и сеты ручной работы</g:product_type>
+      <g:age_group>adult</g:age_group>
+      <g:gender>female</g:gender>
+      <g:color>Зелёный / Серебристый</g:color>
+      <g:material>Натуральный авантюрин / Ювелирный сплав</g:material>
+      <g:product_highlight>Натуральные камни и жемчуг ручной сборки</g:product_highlight>
+      <g:product_highlight>Гипоаллергенная фурнитура со стойким покрытием (родий / позолота)</g:product_highlight>
+      <g:product_highlight>Фирменная подарочная упаковка включена в стоимость</g:product_highlight>
+      <g:product_highlight>Доставка день-в-день по Астане и СДЭК по всему Казахстану</g:product_highlight>
+      <g:shipping>
+        <g:country>KZ</g:country>
+        <g:service>СДЭК / курьер</g:service>
+        <g:price>4000.00 KZT</g:price>
+      </g:shipping>
+      <g:custom_label_0>Tier_2_Core_35k_to_54k</g:custom_label_0>
+      <g:custom_label_1>Catalog_Standard</g:custom_label_1>
+      <g:custom_label_2>Sets</g:custom_label_2>
+      <g:custom_label_3>Lapis_Aventurine</g:custom_label_3>
+      <g:custom_label_4>Handmade_KZ</g:custom_label_4>
+    </item>
   </channel>
 </rss>

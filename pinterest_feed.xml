@@ -992,5 +992,18 @@
       <g:product_type>Колье и чокеры из натурального жемчуга</g:product_type>
       <g:google_product_category>196</g:google_product_category>
     </item>
+    <item>
+      <g:id>prod_108</g:id>
+      <g:title>Комплект из авантюрина</g:title>
+      <g:description>Эксклюзивный авторский сет: Комплект из авантюрина. Полная стоимость — 45 000 тг. Каждое изделие сета можно приобрести по отдельности или полным комплектом. Украшения выполнены из отборных натуральных минералов и жемчуга с выразительным природным блеском. Гипоаллергенная фурнитура со стойким родированием или позолотой не вызывает раздражения. Подарочная шкатулка Livi Jewelry.</g:description>
+      <g:link>https://livijewelry.kz/product/prod_108.html?utm_source=pinterest&amp;utm_medium=social&amp;utm_campaign=product_pins</g:link>
+      <g:image_link>https://livijewelry.kz/assets/komplekt-iz-avantyurina-45000.webp</g:image_link>
+      <g:price>45000.00 KZT</g:price>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>Livi Jewelry</g:brand>
+      <g:product_type>Комплекты украшений ручной работы</g:product_type>
+      <g:google_product_category>196</g:google_product_category>
+    </item>
   </channel>
 </rss>
