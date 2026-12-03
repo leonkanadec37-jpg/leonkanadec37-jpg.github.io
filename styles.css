@@ -858,6 +858,7 @@ h1 {
 }
 
 .card .card-img-wrap {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 3/4;
@@ -5608,5 +5609,181 @@ footer.site-footer,
     font-weight: 700;
     color: var(--fg);
     white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   Мультифото-галерея на странице товара и индикатор на карточке каталога
+   ========================================================================== */
+.card-photo-count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: rgba(20, 19, 18, 0.72);
+  backdrop-filter: blur(6px);
+  color: #FAF9F6;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+.card-photo-count svg {
+  flex-shrink: 0;
+}
+
+.product-gallery.product-gallery--multi,
+.storefront-product .product-gallery.product-gallery--multi {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  aspect-ratio: auto;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+.pg-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: #FAF8F5;
+  border: 1px solid var(--line-light);
+  box-shadow: 0 4px 24px rgba(20, 19, 18, 0.03);
+}
+.pg-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.pg-track::-webkit-scrollbar {
+  display: none;
+}
+.pg-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.product-gallery.product-gallery--multi .pg-slide img,
+.storefront-product .product-gallery.product-gallery--multi .pg-slide img,
+.product-gallery.product-gallery--multi:hover .pg-slide img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3/4;
+  object-fit: contain;
+  background-color: #FAF8F5;
+  display: block;
+  transform: none;
+}
+.pg-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(20, 19, 18, 0.14);
+  background: rgba(250, 249, 246, 0.88);
+  backdrop-filter: blur(6px);
+  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.2s, border-color 0.2s;
+  padding: 0;
+}
+.pg-arrow:hover:not(:disabled) {
+  background: #FFFFFF;
+  border-color: var(--gold);
+}
+.pg-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.pg-prev { left: 10px; }
+.pg-next { right: 10px; }
+
+.pg-counter {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  background: rgba(20, 19, 18, 0.72);
+  backdrop-filter: blur(6px);
+  color: #FAF9F6;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.pg-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.pg-thumbs::-webkit-scrollbar {
+  display: none;
+}
+.pg-thumb {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 85px;
+  padding: 0;
+  border: 1px solid var(--line-light);
+  background: #FAF8F5;
+  cursor: pointer;
+  opacity: 0.68;
+  transition: opacity 0.2s, border-color 0.2s;
+  overflow: hidden;
+}
+.pg-thumb:hover {
+  opacity: 0.92;
+}
+.pg-thumb.is-active {
+  opacity: 1;
+  border: 2px solid var(--gold);
+}
+.product-gallery.product-gallery--multi .pg-thumb img,
+.storefront-product .product-gallery.product-gallery--multi .pg-thumb img,
+.product-gallery.product-gallery--multi:hover .pg-thumb img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  display: block;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .pg-arrow {
+    width: 32px;
+    height: 32px;
+    opacity: 0.82;
+  }
+  .pg-thumb {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 75px;
   }
 }

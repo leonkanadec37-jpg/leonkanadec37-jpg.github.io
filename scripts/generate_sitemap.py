@@ -12,8 +12,15 @@
 
 import json
 import os
+import sys
 from datetime import datetime
 from xml.sax.saxutils import escape
+
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from product_images import get_product_images
 
 SITE_URL = "https://livijewelry.kz"
 
@@ -220,8 +227,18 @@ def generate_sitemap():
 
             prod_hreflangs = build_symmetrical_hreflang(ru_url, kz_url, uz_url)
 
-            img_rel = p.get("image", "").lstrip("/")
-            img_loc = escape(f"{SITE_URL}/{img_rel}")
+            all_imgs = get_product_images(p)
+            if not all_imgs and p.get("image"):
+                all_imgs = [p["image"].lstrip("/")]
+            img_locs = [escape(f"{SITE_URL}/{im}") for im in all_imgs]
+
+            def _append_image_tags(title_esc: str, caption_esc: str) -> None:
+                for iloc in img_locs:
+                    lines.append("    <image:image>")
+                    lines.append(f"      <image:loc>{iloc}</image:loc>")
+                    lines.append(f"      <image:title>{title_esc}</image:title>")
+                    lines.append(f"      <image:caption>{caption_esc}</image:caption>")
+                    lines.append("    </image:image>")
 
             title_ru = escape(f"{p.get('title', '').strip()} — ручная работа Livi Jewelry")
             materials_ru = ", ".join(p.get("materials") or ["натуральный жемчуг"])
@@ -236,11 +253,7 @@ def generate_sitemap():
             lines.append("    <changefreq>weekly</changefreq>")
             lines.append("    <priority>0.8</priority>")
             lines.extend(prod_hreflangs)
-            lines.append("    <image:image>")
-            lines.append(f"      <image:loc>{img_loc}</image:loc>")
-            lines.append(f"      <image:title>{title_ru}</image:title>")
-            lines.append(f"      <image:caption>{caption_ru}</image:caption>")
-            lines.append("    </image:image>")
+            _append_image_tags(title_ru, caption_ru)
             lines.append("  </url>")
 
             # Казахская карточка товара
@@ -257,11 +270,7 @@ def generate_sitemap():
             lines.append("    <changefreq>weekly</changefreq>")
             lines.append("    <priority>0.8</priority>")
             lines.extend(prod_hreflangs)
-            lines.append("    <image:image>")
-            lines.append(f"      <image:loc>{img_loc}</image:loc>")
-            lines.append(f"      <image:title>{title_kz}</image:title>")
-            lines.append(f"      <image:caption>{caption_kz}</image:caption>")
-            lines.append("    </image:image>")
+            _append_image_tags(title_kz, caption_kz)
             lines.append("  </url>")
 
             # Узбекская карточка товара
@@ -278,11 +287,7 @@ def generate_sitemap():
             lines.append("    <changefreq>weekly</changefreq>")
             lines.append("    <priority>0.8</priority>")
             lines.extend(prod_hreflangs)
-            lines.append("    <image:image>")
-            lines.append(f"      <image:loc>{img_loc}</image:loc>")
-            lines.append(f"      <image:title>{title_uz}</image:title>")
-            lines.append(f"      <image:caption>{caption_uz}</image:caption>")
-            lines.append("    </image:image>")
+            _append_image_tags(title_uz, caption_uz)
             lines.append("  </url>")
 
     lines.append("</urlset>")

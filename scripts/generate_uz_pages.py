@@ -36,6 +36,11 @@ from catalog_pricing import (
     price_html,
     variant_param,
 )
+from product_images import (
+    get_product_images,
+    render_card_multi_badge,
+    render_product_gallery_html,
+)
 
 SITE_URL = "https://livijewelry.kz"
 
@@ -737,6 +742,7 @@ def translate_product_uz(p: dict) -> dict:
             "is_full": opt.get("is_full", False),
         })
 
+    all_imgs = get_product_images(p)
     return {
         "id": pid,
         "sku": p.get("sku") or get_livi_sku(pid),
@@ -746,6 +752,7 @@ def translate_product_uz(p: dict) -> dict:
         "price": int(p.get("price") or 0),
         "category": p.get("category") or "Necklaces",
         "image": "/" + p["image"].lstrip("/"),
+        "images": ["/" + im for im in all_imgs] if all_imgs else ["/" + p["image"].lstrip("/")],
         "materials": mats_uz,
         "materials_ru": mats_ru,
         "specs": p.get("specs") or {},
@@ -774,7 +781,7 @@ def build_uz_card_html(pk: dict, indent: str = "      ", is_first_row: bool = Fa
     alt = html.escape(f"{pk['title']} — qo‘lda yasalgan ({stones}), Livi Jewelry")
     cat = html.escape(pk["category"])
     loading_attr = 'loading="eager" fetchpriority="high"' if priority_high else ('loading="eager"' if is_first_row else 'loading="lazy"')
-    badge_html = ""
+    badge_html = render_card_multi_badge(pk)
     return (
         f'{indent}<article class="card" data-id="{pid}">\n'
         f'{indent}  <a href="/uz/product/{pid}.html" class="card-img-wrap">{badge_html}<img src="/{img}"{srcset_attr} alt="{alt}" {loading_attr} decoding="async" width="600" height="800"></a>\n'
@@ -917,7 +924,7 @@ def generate_uz_index(products_uz: list) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <!-- Preload Mobile LCP Image -->
   <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) 50vw, 300px" fetchpriority="high">
 
@@ -1261,7 +1268,7 @@ def generate_uz_shop(products_uz: list) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <!-- Preload Mobile LCP Image -->
   <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) 50vw, 300px" fetchpriority="high">
 
@@ -1329,6 +1336,7 @@ def generate_uz_shop(products_uz: list) -> str:
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
@@ -1460,9 +1468,12 @@ def generate_uz_shop(products_uz: list) -> str:
         const alt = `${{p.title}} — qo‘lda yasalgan (${{stones}}), Livi Jewelry`;
         const priceNum = window.LiviPricing ? window.LiviPricing.catalogPrice(p) : Number(p.price || 0);
         const priceMarkup = window.LiviPricing ? window.LiviPricing.priceHtml(p, 'uz') : `${{priceNum.toLocaleString('ru-RU').replace(/,/g, ' ')}} ₸`;
+        const imgList = (Array.isArray(p.images) && p.images.length) ? p.images : [p.image];
+        const multiBadge = imgList.length > 1 ? `<span class="card-photo-count" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"></rect><path d="M7 3h12a2 2 0 0 1 2 2v12"></path></svg><span>${{imgList.length}}</span></span>` : '';
         return `
           <article class="card" data-id="${{p.id}}">
             <div class="card-img-wrap">
+              ${{multiBadge}}
               <img src="${{p.image}}" srcset="${{p.image.replace(/\\.webp$/i, '-750w.webp')}} 750w, ${{p.image}} 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="${{alt}}" onerror="if(this.srcset){{this.removeAttribute('srcset');this.src='${{p.image}}';}}else{{this.onerror=null;this.src='/assets/placeholder.jpg';}}" loading="lazy" decoding="async" width="600" height="800">
             </div>
             <div class="body">
@@ -1683,13 +1694,23 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
     cat_uz = CATEGORY_NAMES_UZ.get(category, "Taqinchoqlar")
     cat_hub_url, cat_hub_label = CATEGORY_HUB_LINKS.get(category, ("/uz/shop.html", "Katalog"))
 
-    img_rel = pk["image"].lstrip("/")
+    all_imgs = get_product_images(pk)
+    img_rel = all_imgs[0] if all_imgs else pk["image"].lstrip("/")
     img_abs = f"{SITE_URL}/{img_rel}"
-    img_rel = pk["image"].lstrip("/")
+    all_imgs_abs = [f"{SITE_URL}/{im}" for im in (all_imgs or [img_rel])]
     base_rel, _ = os.path.splitext(img_rel)
     mob_img_rel = f"{base_rel}-750w.webp"
     thumb_img_rel = f"{base_rel}-400w.webp"
     instagram_url = html.escape(pk.get("instagram_url") or "https://www.instagram.com/livi_jwl/")
+    gallery_html = render_product_gallery_html(
+        pk,
+        alt_text=f"{title} — qo‘lda yasalgan ({', '.join(pk.get('materials') or ['Tabiiy marvarid'])}), Livi Jewelry",
+        instagram_url=instagram_url,
+        ig_aria="Modelda koʻrish (Instagram)",
+        ig_label="Modelda koʻrish (Instagram)",
+        lang="uz",
+        extra_wrap_for_single=True,
+    )
     ru_page_url = f"{SITE_URL}/product/{pid}.html"
     kz_page_url = f"{SITE_URL}/kz/product/{pid}.html"
     page_url = f"{SITE_URL}/uz/product/{pid}.html"
@@ -1782,7 +1803,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
         "@context": "https://schema.org",
         "@type": "Product",
         "name": title,
-        "image": [img_abs],
+        "image": all_imgs_abs,
         "description": description,
         "sku": livi_sku,
         "mpn": livi_sku,
@@ -2031,6 +2052,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
         "has_from": has_from,
         "category": category,
         "image": pk["image"],
+        "images": ["/" + im for im in (all_imgs or [img_rel])],
         "bundle_options": bundle_options,
         "ordered_options": [
             {
@@ -2091,7 +2113,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
@@ -2143,6 +2165,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
@@ -2185,19 +2208,7 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
 
     <div class="product-layout">
       <!-- Rasm galereyasi -->
-      <div class="product-gallery">
-        <div class="product-main-img-wrap">
-          <img src="/{img_rel}" srcset="/{thumb_img_rel} 400w, /{mob_img_rel} 750w, /{img_rel} 1440w" sizes="(max-width: 640px) 100vw, 50vw" alt="{html.escape(title)} — qo‘lda yasalgan ({materials_uz_str}), Livi Jewelry" class="product-main-img" id="mainProductImg" width="600" height="800" fetchpriority="high">
-        </div>
-        <a href="{instagram_url}" class="product-ig-btn" id="igModelBtn" target="_blank" rel="noopener" data-item-id="{pid}" aria-label="Modelda koʻrish (Instagram)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span>Modelda koʻrish (Instagram)</span>
-        </a>
-      </div>
+{gallery_html}
 
       <!-- Mahsulot ma’lumotlari -->
       <div class="product-info-col">
@@ -2507,7 +2518,7 @@ def generate_uz_service_pages():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -2650,7 +2661,7 @@ def generate_uz_service_pages():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/storefront-menu.js" defer></script>
@@ -2729,7 +2740,7 @@ def generate_uz_service_pages():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/storefront-menu.js" defer></script>

@@ -79,7 +79,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
 
   <!-- Schema.org JSON-LD: Product (Merchant Listing) -->
   <script type="application/ld+json">
@@ -233,6 +233,7 @@
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
@@ -489,7 +490,7 @@
     </nav>
 
     <div class="product-detail-grid">
-      <div class="product-gallery">
+      <div class="product-gallery" data-gallery-count="1">
         <img src="/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-34000.webp" srcset="/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-34000-400w.webp 400w, /assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-34000-750w.webp 750w, /assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-34000.webp 1440w" sizes="(max-width: 640px) 100vw, 50vw" alt="Колье из жемчуга Майорка и ювелирного стекла — Livi Jewelry" width="900" height="1200" fetchpriority="high" decoding="async" />
         <a href="https://www.instagram.com/livi_jwl/" class="product-ig-btn" id="igModelBtn" target="_blank" rel="noopener" data-item-id="prod_71" aria-label="Үлгідегі көрінісін Instagram-да көру">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -797,7 +798,7 @@
   </a>
 
   <script>
-    const PRODUCT = {"id": "prod_71", "sku": "LIVI-71", "title": "Колье из жемчуга Майорка и ювелирного стекла", "price": 34000, "defaultPrice": 34000, "defaultTitle": "Колье из жемчуга Майорка и ювелирного стекла", "category": "Necklaces", "image": "/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-34000.webp", "url": "https://livijewelry.kz/kz/product/prod_71.html", "bundle_options": []};
+    const PRODUCT = {"id": "prod_71", "sku": "LIVI-71", "title": "Колье из жемчуга Майорка и ювелирного стекла", "price": 34000, "defaultPrice": 34000, "defaultTitle": "Колье из жемчуга Майорка и ювелирного стекла", "category": "Necklaces", "image": "/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-34000.webp", "images": ["/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-34000.webp"], "url": "https://livijewelry.kz/kz/product/prod_71.html", "bundle_options": []};
     let currentActivePrice = PRODUCT.defaultPrice || PRODUCT.price;
     let currentActiveTitle = PRODUCT.defaultTitle || PRODUCT.title;
     window.LIVI_WA_CONTEXT = {

@@ -22,6 +22,7 @@ from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from catalog_pricing import has_from_price, real_bundle_options
+from product_images import get_product_images
 
 SITE_URL = "https://livijewelry.kz"
 PRODUCTS_FILE = "products.json"
@@ -184,8 +185,14 @@ def generate_feed():
         suffix = "?v=full" if has_from_price(p) else ""
         item_link = escape(f"{SITE_URL}/product/{p.get('id')}.html{suffix}")
 
-        img_rel = p.get("image", "").lstrip("/")
+        all_imgs = get_product_images(p)
+        img_rel = all_imgs[0] if all_imgs else p.get("image", "").lstrip("/")
         image_link = escape(f"{SITE_URL}/{img_rel}")
+        extra_img_tags = "\n".join(
+            f"      <g:additional_image_link>{escape(f'{SITE_URL}/{extra}')}</g:additional_image_link>"
+            for extra in all_imgs[1:11]
+        )
+        extra_img_block = f"\n{extra_img_tags}" if extra_img_tags else ""
 
         price_val = int(p.get("price", 0))
         price_str = f"{price_val}.00 KZT"
@@ -207,7 +214,7 @@ def generate_feed():
       <g:title>{g_title}</g:title>
       <g:description>{description}</g:description>
       <g:link>{item_link}</g:link>
-      <g:image_link>{image_link}</g:image_link>
+      <g:image_link>{image_link}</g:image_link>{extra_img_block}
       <g:condition>new</g:condition>
       <g:availability>{availability}</g:availability>
       <g:price>{price_str}</g:price>

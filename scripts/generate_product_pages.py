@@ -39,6 +39,11 @@ from catalog_pricing import (
     real_bundle_options,
     variant_param,
 )
+from product_images import (
+    get_product_images,
+    render_card_multi_badge,
+    render_product_gallery_html,
+)
 
 SITE_URL = "https://livijewelry.kz"
 GA_ID = "G-YFF2TR0N36"
@@ -423,8 +428,10 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
     cat_ru = CATEGORY_NAMES_RU.get(category, "Украшения")
     cat_hub_url, cat_hub_label = CATEGORY_HUB_LINKS.get(category, ("/shop.html", "Каталог"))
 
-    img_rel = product["image"].lstrip("/")
+    all_imgs = get_product_images(product)
+    img_rel = all_imgs[0] if all_imgs else product["image"].lstrip("/")
     img_abs = f"{SITE_URL}/{img_rel}"
+    all_imgs_abs = [f"{SITE_URL}/{im}" for im in (all_imgs or [img_rel])]
     base_rel, _ = os.path.splitext(img_rel)
     mob_img_rel = f"{base_rel}-750w.webp"
     thumb_img_rel = f"{base_rel}-400w.webp"
@@ -438,6 +445,14 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
     materials_str = ", ".join(materials)
     color_str = infer_color(product)
     alt_text = build_clean_alt(product)
+    gallery_html = render_product_gallery_html(
+        product,
+        alt_text=alt_text,
+        instagram_url=instagram_url,
+        ig_aria="Смотреть украшение на модели в Instagram",
+        ig_label="Смотреть на модели в Instagram",
+        lang="ru",
+    )
     meta_desc = build_meta_description(product)
     specs = product.get("specs") or {}
     bundle_options = real_bundle_options(product)
@@ -531,8 +546,9 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
         r_thumb = f"{r_base}-400w.webp"
         r_alt = html.escape(build_clean_alt(rp))
         r_cat = html.escape(rp.get("category") or "")
+        r_badge = render_card_multi_badge(rp)
         related_cards_html.append(f"""      <article class="card" data-rel-id="{r_id}" data-rel-title="{r_title}" data-rel-price="{r_price_num}" data-rel-category="{r_cat}">
-        <a href="/product/{r_id}.html" class="card-img-wrap" style="display:block;">
+        <a href="/product/{r_id}.html" class="card-img-wrap" style="display:block;">{r_badge}
           <img src="{r_img}" srcset="{r_thumb} 400w, {r_mob} 750w, {r_img} 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="{r_alt}" loading="lazy" decoding="async" width="600" height="800">
         </a>
         <div class="body">
@@ -620,7 +636,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
         "name": title,
         "sku": pid,
         "mpn": pid,
-        "image": [img_abs],
+        "image": all_imgs_abs,
         "description": f"{description} Материалы: {materials_str}. Ручная работа Livi Jewelry, гипоаллергенная фурнитура, подарочная упаковка.",
         "material": materials_str,
         "color": color_str,
@@ -794,6 +810,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
         "defaultTitle": default_active_title,
         "category": category,
         "image": "/" + img_rel,
+        "images": ["/" + im for im in (all_imgs or [img_rel])],
         "url": page_url,
         "bundle_options": bundle_options
     }, ensure_ascii=False)
@@ -879,8 +896,9 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=4">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 
   <!-- Schema.org JSON-LD: Product (Merchant Listing) -->
@@ -915,17 +933,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
     </nav>
 
     <div class="product-detail-grid">
-      <div class="product-gallery">
-        <img src="/{img_rel}" srcset="/{thumb_img_rel} 400w, /{mob_img_rel} 750w, /{img_rel} 1440w" sizes="(max-width: 640px) 100vw, 50vw" alt="{html.escape(alt_text)}" width="900" height="1200" fetchpriority="high" decoding="async" />
-        <a href="{instagram_url}" class="product-ig-btn" id="igModelBtn" target="_blank" rel="noopener" data-item-id="{pid}" aria-label="Смотреть украшение на модели в Instagram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span>Смотреть на модели в Instagram</span>
-        </a>
-      </div>
+{gallery_html}
 
       <div class="product-info-col">
         <div class="product-sku-badge">Артикул: {livi_sku} · В наличии · Ручная работа</div>
@@ -1360,7 +1368,7 @@ def build_static_card_html(product: dict, indent: str = "    ", is_first_row: bo
     else:
         srcset_attr = ""
     loading_attr = 'loading="eager" fetchpriority="high"' if priority_high else ('loading="eager"' if is_first_row else 'loading="lazy"')
-    badge_html = ""
+    badge_html = render_card_multi_badge(product)
     return (
         f'{indent}<article class="card" data-id="{pid}">\n'
         f'{indent}  <a href="/product/{pid}.html" class="card-img-wrap">{badge_html}<img src="{img}"{srcset_attr} alt="{alt}" {loading_attr} decoding="async" width="600" height="800"></a>\n'

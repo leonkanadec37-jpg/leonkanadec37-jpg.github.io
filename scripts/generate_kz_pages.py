@@ -35,6 +35,11 @@ from catalog_pricing import (
     real_bundle_options,
     variant_param,
 )
+from product_images import (
+    get_product_images,
+    render_card_multi_badge,
+    render_product_gallery_html,
+)
 
 SITE_URL = "https://livijewelry.kz"
 
@@ -694,6 +699,7 @@ def translate_product_kz(p: dict) -> dict:
             "is_full": opt.get("is_full", False),
         })
 
+    all_imgs = get_product_images(p)
     return {
         "id": pid,
         "sku": p.get("sku") or get_livi_sku(pid),
@@ -703,6 +709,7 @@ def translate_product_kz(p: dict) -> dict:
         "price": int(p.get("price") or 0),
         "category": p.get("category") or "Necklaces",
         "image": "/" + p["image"].lstrip("/"),
+        "images": ["/" + im for im in all_imgs] if all_imgs else ["/" + p["image"].lstrip("/")],
         "materials": mats_kz,
         "materials_ru": mats_ru,
         "specs": p.get("specs") or {},
@@ -732,7 +739,7 @@ def build_kz_card_html(pk: dict, indent: str = "      ", is_first_row: bool = Fa
     alt = html.escape(f"{pk['title']} — қолмен жасалған ({stones}), Livi Jewelry")
     cat = html.escape(pk["category"])
     loading_attr = 'loading="eager" fetchpriority="high"' if priority_high else ('loading="eager"' if is_first_row else 'loading="lazy"')
-    badge_html = ""
+    badge_html = render_card_multi_badge(pk)
     return (
         f'{indent}<article class="card" data-id="{pid}">\n'
         f'{indent}  <a href="/kz/product/{pid}.html" class="card-img-wrap">{badge_html}<img src="/{img}"{srcset_attr} alt="{alt}" {loading_attr} decoding="async" width="600" height="800"></a>\n'
@@ -876,7 +883,7 @@ def generate_kz_index(products_kz: list) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <!-- Preload Mobile LCP Image -->
   <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) 50vw, 300px" fetchpriority="high">
 
@@ -920,6 +927,7 @@ def generate_kz_index(products_kz: list) -> str:
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
@@ -1199,7 +1207,7 @@ def generate_kz_shop(products_kz: list) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <!-- Preload Mobile LCP Image -->
   <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) 50vw, 300px" fetchpriority="high">
 
@@ -1267,6 +1275,7 @@ def generate_kz_shop(products_kz: list) -> str:
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
@@ -1635,12 +1644,22 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
     cat_kz = CATEGORY_NAMES_KZ.get(category, "Әшекейлер")
     cat_hub_url, cat_hub_label = CATEGORY_HUB_LINKS.get(category, ("/kz/shop.html", "Каталог"))
 
-    img_rel = pk["image"].lstrip("/")
+    all_imgs = get_product_images(pk)
+    img_rel = all_imgs[0] if all_imgs else pk["image"].lstrip("/")
     base_rel, _ = os.path.splitext(img_rel)
     mob_img_rel = f"{base_rel}-750w.webp"
     thumb_img_rel = f"{base_rel}-400w.webp"
     img_abs = f"{SITE_URL}/{img_rel}"
+    all_imgs_abs = [f"{SITE_URL}/{im}" for im in (all_imgs or [img_rel])]
     instagram_url = html.escape(pk.get("instagram_url") or "https://www.instagram.com/livi_jwl/")
+    gallery_html = render_product_gallery_html(
+        pk,
+        alt_text=f"{title} — Livi Jewelry",
+        instagram_url=instagram_url,
+        ig_aria="Үлгідегі көрінісін Instagram-да көру",
+        ig_label="Үлгідегі көрінісін Instagram-да көру",
+        lang="kk",
+    )
     ru_page_url = f"{SITE_URL}/product/{pid}.html"
     page_url = f"{SITE_URL}/kz/product/{pid}.html"
     uz_page_url = f"{SITE_URL}/uz/product/{pid}.html"
@@ -1752,8 +1771,9 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
         r_price_markup = price_html(rp, "kz")
         r_img = "/" + rp["image"].lstrip("/")
         r_cat = html.escape(rp.get("category") or "")
+        r_badge = render_card_multi_badge(rp)
         related_cards_html.append(f"""      <article class="card" data-rel-id="{r_id}" data-rel-title="{r_title}" data-rel-price="{r_price_num}" data-rel-category="{r_cat}">
-        <a href="/kz/product/{r_id}.html" class="card-img-wrap" style="display:block;">
+        <a href="/kz/product/{r_id}.html" class="card-img-wrap" style="display:block;">{r_badge}
           <img src="{r_img}" alt="{r_title} — Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
         </a>
         <div class="body">
@@ -1841,7 +1861,7 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
         "name": title,
         "sku": livi_sku,
         "mpn": livi_sku,
-        "image": [img_abs],
+        "image": all_imgs_abs,
         "description": f"{description} Материалдар: {materials_kz_str}. Livi Jewelry авторлық қол еңбегі, гипоаллергенді фурнитура, фирмалық сыйлық қаптамасы.",
         "material": materials_kz_str,
         "color": "Табиғи реңк / Родий / Алтын жалату",
@@ -2055,6 +2075,7 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
         "defaultTitle": default_active_title,
         "category": category,
         "image": "/" + img_rel,
+        "images": ["/" + im for im in (all_imgs or [img_rel])],
         "url": page_url,
         "bundle_options": bundle_options
     }, ensure_ascii=False)
@@ -2141,7 +2162,7 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
 
   <!-- Schema.org JSON-LD: Product (Merchant Listing) -->
   <script type="application/ld+json">
@@ -2159,6 +2180,7 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
@@ -2202,17 +2224,7 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
     </nav>
 
     <div class="product-detail-grid">
-      <div class="product-gallery">
-        <img src="/{img_rel}" srcset="/{thumb_img_rel} 400w, /{mob_img_rel} 750w, /{img_rel} 1440w" sizes="(max-width: 640px) 100vw, 50vw" alt="{html.escape(title)} — Livi Jewelry" width="900" height="1200" fetchpriority="high" decoding="async" />
-        <a href="{instagram_url}" class="product-ig-btn" id="igModelBtn" target="_blank" rel="noopener" data-item-id="{pid}" aria-label="Үлгідегі көрінісін Instagram-да көру">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <span>Үлгідегі көрінісін Instagram-да көру</span>
-        </a>
-      </div>
+{gallery_html}
 
       <div class="product-info-col">
         <div class="product-sku-badge">Артикул: {livi_sku} · Қоймада бар · Қол еңбегі</div>
@@ -2560,11 +2572,12 @@ def generate_kz_service_pages():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
@@ -2626,11 +2639,12 @@ def generate_kz_service_pages():
   <link rel="alternate" hreflang="uz" href="{SITE_URL}/uz/terms.html" />
   <link rel="alternate" hreflang="x-default" href="{SITE_URL}/terms.html" />
   <meta name="robots" content="index, follow">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 
   <!-- Google tag (gtag.js) -->
@@ -2684,11 +2698,12 @@ def generate_kz_service_pages():
   <link rel="alternate" hreflang="uz" href="{SITE_URL}/uz/privacy.html" />
   <link rel="alternate" hreflang="x-default" href="{SITE_URL}/privacy.html" />
   <meta name="robots" content="index, follow">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 
   <!-- Google tag (gtag.js) -->

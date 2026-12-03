@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=5">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YFF2TR0N36"></script>
@@ -333,6 +333,7 @@
   </script>
   <script src="/scripts/catalog-pricing.js"></script>
   <script src="/scripts/storefront-menu.js" defer></script>
+  <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
 </head>
 <body>
@@ -588,9 +589,9 @@
 
     <div class="product-layout">
       <!-- Rasm galereyasi -->
-      <div class="product-gallery">
+      <div class="product-gallery" data-gallery-count="1">
         <div class="product-main-img-wrap">
-          <img src="/assets/kole-iz-agata-i-granata-s-koltsom-40000.webp" srcset="/assets/kole-iz-agata-i-granata-s-koltsom-40000-400w.webp 400w, /assets/kole-iz-agata-i-granata-s-koltsom-40000-750w.webp 750w, /assets/kole-iz-agata-i-granata-s-koltsom-40000.webp 1440w" sizes="(max-width: 640px) 100vw, 50vw" alt="Aqiq va granatdan marjon hamda uzuk — qo‘lda yasalgan (Tabiiy aqiq, Tabiiy granat (yoqut), Gipoallergen zargarlik qotishmasi), Livi Jewelry" class="product-main-img" id="mainProductImg" width="600" height="800" fetchpriority="high">
+          <img src="/assets/kole-iz-agata-i-granata-s-koltsom-40000.webp" srcset="/assets/kole-iz-agata-i-granata-s-koltsom-40000-400w.webp 400w, /assets/kole-iz-agata-i-granata-s-koltsom-40000-750w.webp 750w, /assets/kole-iz-agata-i-granata-s-koltsom-40000.webp 1440w" sizes="(max-width: 640px) 100vw, 50vw" alt="Aqiq va granatdan marjon hamda uzuk — qo‘lda yasalgan (Tabiiy aqiq, Tabiiy granat (yoqut), Gipoallergen zargarlik qotishmasi), Livi Jewelry" width="900" height="1200" fetchpriority="high" decoding="async" />
         </div>
         <a href="https://www.instagram.com/livi_jwl/" class="product-ig-btn" id="igModelBtn" target="_blank" rel="noopener" data-item-id="prod_10" aria-label="Modelda koʻrish (Instagram)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -897,7 +898,7 @@
   </a>
 
   <script>
-    const PRODUCT = {"id": "prod_10", "sku": "LIVI-10", "url": "https://livijewelry.kz/uz/product/prod_10.html", "title": "Aqiq va granatdan marjon hamda uzuk", "price": 48000, "full_price": 48000, "default_price": 36000, "default_title": "Aqiq va granatdan marjon", "default_idx": 1, "default_v": "1", "has_from": true, "category": "Sets", "image": "/assets/kole-iz-agata-i-granata-s-koltsom-40000.webp", "bundle_options": [{"name": "To‘liq to‘plam (marjon + uzuk)", "name_ru": "Полный комплект (колье + кольцо)", "price": 48000, "is_full": true}, {"name": "Aqiq va granatdan marjon", "name_ru": "Колье из агата и граната", "price": 36000, "is_full": false}, {"name": "Granat va aqiqdan uzuk", "name_ru": "Кольцо с гранатом и агатом", "price": 12000, "is_full": false}], "ordered_options": [{"orig_idx": 1, "v": "1", "name": "Aqiq va granatdan marjon", "price": 36000, "is_full": false}, {"orig_idx": 2, "v": "2", "name": "Granat va aqiqdan uzuk", "price": 12000, "is_full": false}, {"orig_idx": 0, "v": "full", "name": "To‘liq to‘plam (marjon + uzuk)", "price": 48000, "is_full": true}]};
+    const PRODUCT = {"id": "prod_10", "sku": "LIVI-10", "url": "https://livijewelry.kz/uz/product/prod_10.html", "title": "Aqiq va granatdan marjon hamda uzuk", "price": 48000, "full_price": 48000, "default_price": 36000, "default_title": "Aqiq va granatdan marjon", "default_idx": 1, "default_v": "1", "has_from": true, "category": "Sets", "image": "/assets/kole-iz-agata-i-granata-s-koltsom-40000.webp", "images": ["/assets/kole-iz-agata-i-granata-s-koltsom-40000.webp"], "bundle_options": [{"name": "To‘liq to‘plam (marjon + uzuk)", "name_ru": "Полный комплект (колье + кольцо)", "price": 48000, "is_full": true}, {"name": "Aqiq va granatdan marjon", "name_ru": "Колье из агата и граната", "price": 36000, "is_full": false}, {"name": "Granat va aqiqdan uzuk", "name_ru": "Кольцо с гранатом и агатом", "price": 12000, "is_full": false}], "ordered_options": [{"orig_idx": 1, "v": "1", "name": "Aqiq va granatdan marjon", "price": 36000, "is_full": false}, {"orig_idx": 2, "v": "2", "name": "Granat va aqiqdan uzuk", "price": 12000, "is_full": false}, {"orig_idx": 0, "v": "full", "name": "To‘liq to‘plam (marjon + uzuk)", "price": 48000, "is_full": true}]};
     let currentActivePrice = PRODUCT.default_price || PRODUCT.price;
     let currentActiveTitle = PRODUCT.default_title || PRODUCT.title;
     window.LIVI_WA_CONTEXT = {

@@ -32,6 +32,7 @@ from catalog_pricing import (
     format_price_num,
 )
 from generate_kaspi_feed import calculate_kaspi_price
+from product_images import get_product_images
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -129,7 +130,11 @@ def run_audit():
     if len(products) < 28:
         fail(f"1. Ожидалось не менее 28 товаров в products.json, найдено {len(products)}")
     else:
-        missing_imgs = [p["id"] for p in products if not os.path.exists(p.get("image", ""))]
+        missing_imgs = []
+        for p in products:
+            imgs = get_product_images(p)
+            if not imgs or any(not os.path.exists(im) for im in imgs):
+                missing_imgs.append(p["id"])
         if missing_imgs:
             fail(f"1. Не найдены файлы картинок для товаров: {missing_imgs}")
         else:
@@ -1479,7 +1484,38 @@ def run_audit():
     else:
         fail(f"57. Карточки: {t57_bad[:6]}")
 
-    EXPECTED_TESTS = 57
+    # 58. Инфраструктура мультифото-галереи (скрипт, стили, страницы RU/KZ/UZ для товаров с 2+ фото)
+    t58_bad = []
+    if not os.path.exists("scripts/product-gallery.js"):
+        t58_bad.append("отсутствует scripts/product-gallery.js")
+    if not os.path.exists("scripts/product_images.py"):
+        t58_bad.append("отсутствует scripts/product_images.py")
+    if os.path.exists("styles.css"):
+        with open("styles.css", "r", encoding="utf-8") as f_css:
+            css_txt = f_css.read()
+        if ".product-gallery--multi" not in css_txt or ".pg-thumbs" not in css_txt:
+            t58_bad.append("в styles.css отсутствуют стили .product-gallery--multi / .pg-thumbs")
+    multi_prods = [p for p in active_prods if len(get_product_images(p)) > 1]
+    for p in multi_prods:
+        pid = p["id"]
+        imgs = get_product_images(p)
+        for prefix in ("", "kz", "uz"):
+            fpath = os.path.join(prefix, "product", f"{pid}.html") if prefix else os.path.join("product", f"{pid}.html")
+            with open(fpath, "r", encoding="utf-8") as f_p:
+                ptxt = f_p.read()
+            if 'product-gallery--multi' not in ptxt or 'class="pg-thumbs"' not in ptxt or 'product-gallery.js' not in ptxt:
+                t58_bad.append(f"{fpath}: нет мультифото-галереи")
+            lds = extract_jsonld_blocks(ptxt)
+            prod_ld = next((x for x in lds if x.get("@type") == "Product"), None)
+            ld_imgs = prod_ld.get("image") if prod_ld else []
+            if not isinstance(ld_imgs, list) or len(ld_imgs) != len(imgs):
+                t58_bad.append(f"{fpath}: в JSON-LD Product.image ожидалось {len(imgs)} URL")
+    if not t58_bad:
+        ok(f"58. Мультифото-галерея: модуль scripts/product-gallery.js и стили готовы (товаров с 2+ фото: {len(multi_prods)})")
+    else:
+        fail(f"58. Мультифото-галерея: {t58_bad[:6]}")
+
+    EXPECTED_TESTS = 58
     if not errors and len(passed) != EXPECTED_TESTS:
         fail(f"Ожидалось {EXPECTED_TESTS} пройденных проверок, фактически PASS: {len(passed)}")
 

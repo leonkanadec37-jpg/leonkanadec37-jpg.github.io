@@ -20,6 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate_mobile_menu import render_full_storefront_header
 from catalog_pricing import catalog_price, price_html
+from product_images import render_card_multi_badge
 
 BASE_URL = "https://livijewelry.kz"
 PRODUCTS_FILE = "products.json"
@@ -1396,7 +1397,7 @@ def generate_hub_page(hub, products):
         pimg_mob = f"{pimg_base}-750w.webp"
         srcset_attr = f' srcset="/{pimg_thumb} 400w, /{pimg_mob} 750w, /{pimg_rel} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
         cards_html.append(f"""        <article class="card" data-id="{pid}" data-name="{clean_attr(ptitle)}" data-price="{pprice}" data-category="{clean_attr(p.get('category', 'Necklaces'))}" onclick="if(!event.target.closest('a'))location.href='/product/{pid}.html'">
-          <div class="card-img-wrap">
+          <div class="card-img-wrap">{render_card_multi_badge(p)}
             <img src="/{pimg_rel}"{srcset_attr} alt="{alt_str}" {"loading=\"eager\" fetchpriority=\"high\"" if idx <= 2 else ("loading=\"eager\"" if idx <= 8 else "loading=\"lazy\"")} decoding="async" width="600" height="800">
           </div>
           <div class="body">
@@ -1491,7 +1492,7 @@ def generate_hub_page(hub, products):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=5">
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -1754,7 +1755,7 @@ def generate_kz_hub_page(slug: str, hub_meta: dict, products: list):
         pimg_mob = f"{pimg_base}-750w.webp"
         srcset_attr = f' srcset="/{pimg_thumb} 400w, /{pimg_mob} 750w, /{pimg_rel} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
         cards_html.append(f"""        <article class="card" data-id="{pid}" data-name="{clean_attr(ptitle_kz)}" data-price="{pprice}" data-category="{clean_attr(p.get('category', 'Necklaces'))}" onclick="if(!event.target.closest('a'))location.href='/kz/product/{pid}.html'">
-          <div class="card-img-wrap">
+          <div class="card-img-wrap">{render_card_multi_badge(p)}
             <img src="/{pimg_rel}"{srcset_attr} alt="{alt_str}" {"loading=\"eager\" fetchpriority=\"high\"" if idx <= 2 else ("loading=\"eager\"" if idx <= 8 else "loading=\"lazy\"")} decoding="async" width="600" height="800">
           </div>
           <div class="body">
@@ -1841,7 +1842,7 @@ def generate_kz_hub_page(slug: str, hub_meta: dict, products: list):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=5">
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -2105,7 +2106,7 @@ def generate_uz_hub_page(slug: str, hub_meta: dict, products: list):
         pimg_mob = f"{pimg_base}-750w.webp"
         srcset_attr = f' srcset="/{pimg_thumb} 400w, /{pimg_mob} 750w, /{pimg_rel} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
         cards_html.append(f"""        <article class="card" data-id="{pid}" data-name="{clean_attr(ptitle_uz)}" data-price="{pprice}" data-category="{clean_attr(p.get('category', 'Necklaces'))}" onclick="if(!event.target.closest('a'))location.href='/uz/product/{pid}.html'">
-          <div class="card-img-wrap">
+          <div class="card-img-wrap">{render_card_multi_badge(p)}
             <img src="/{pimg_rel}"{srcset_attr} alt="{alt_str}" {"loading=\"eager\" fetchpriority=\"high\"" if idx <= 2 else ("loading=\"eager\"" if idx <= 8 else "loading=\"lazy\"")} decoding="async" width="600" height="800">
           </div>
           <div class="body">
@@ -2193,7 +2194,7 @@ def generate_uz_hub_page(slug: str, hub_meta: dict, products: list):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=5">
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -2415,7 +2416,7 @@ def update_sergi_page(products: list):
         srcset_attr = f' srcset="/{img_thumb} 400w, /{img_mob} 750w, /{img} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
         cards_html.append(f"""        <!-- Product {idx} -->
         <article class="card" onclick="if(!event.target.closest('a'))location.href='/product/{pid}.html'">
-          <div class="card-img-wrap">
+          <div class="card-img-wrap">{render_card_multi_badge(p)}
             <img src="/{img}"{srcset_attr} alt="{alt_str}" {"loading=\"eager\" fetchpriority=\"high\"" if idx <= 4 else "loading=\"lazy\""} decoding="async" width="600" height="800">
           </div>
           <div class="body">

@@ -10,9 +10,16 @@
 
 import os
 import json
+import sys
 from PIL import Image
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from product_images import get_product_images
+
+ROOT_DIR = os.path.dirname(_SCRIPTS_DIR)
 PRODUCTS_FILE = os.path.join(ROOT_DIR, "products.json")
 
 # Standalone hero/cover images and required widths
@@ -52,34 +59,36 @@ def generate_mobile_images():
     generated = 0
     skipped = 0
 
-    # 1. Product images: 400w and 750w
+    # 1. Product images (primary + additional gallery photos): 400w and 750w
+    seen_paths = set()
     for p in products:
-        rel_path = (p.get("image") or "").lstrip("/")
-        if not rel_path:
-            continue
-        full_path = os.path.join(ROOT_DIR, rel_path)
-        if not os.path.exists(full_path):
-            continue
+        for rel_path in get_product_images(p):
+            if not rel_path or rel_path in seen_paths:
+                continue
+            seen_paths.add(rel_path)
+            full_path = os.path.join(ROOT_DIR, rel_path)
+            if not os.path.exists(full_path):
+                continue
 
-        base, _ = os.path.splitext(full_path)
-        
-        # 400w
-        try:
-            if resize_image(full_path, 400, 78, f"{base}-400w.webp"):
-                generated += 1
-            else:
-                skipped += 1
-        except Exception as e:
-            print(f"Error generating 400w for {full_path}: {e}")
+            base, _ = os.path.splitext(full_path)
 
-        # 750w
-        try:
-            if resize_image(full_path, 750, 82, f"{base}-750w.webp"):
-                generated += 1
-            else:
-                skipped += 1
-        except Exception as e:
-            print(f"Error generating 750w for {full_path}: {e}")
+            # 400w
+            try:
+                if resize_image(full_path, 400, 78, f"{base}-400w.webp"):
+                    generated += 1
+                else:
+                    skipped += 1
+            except Exception as e:
+                print(f"Error generating 400w for {full_path}: {e}")
+
+            # 750w
+            try:
+                if resize_image(full_path, 750, 82, f"{base}-750w.webp"):
+                    generated += 1
+                else:
+                    skipped += 1
+            except Exception as e:
+                print(f"Error generating 750w for {full_path}: {e}")
 
     # 2. Standalone hero images
     for rel_path, configs in STANDALONE_CONFIG.items():
