@@ -30,8 +30,10 @@
   <!-- Fonts & Design System -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="preload" as="image" href="/assets/komplekt-tsep-braslet-40000-320w.webp" imagesrcset="/assets/komplekt-tsep-braslet-40000-320w.webp 320w, /assets/komplekt-tsep-braslet-40000-400w.webp 400w, /assets/komplekt-tsep-braslet-40000-750w.webp 750w, /assets/komplekt-tsep-braslet-40000.webp 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -2855,7 +2857,20 @@
   <main class="wrap" style="padding-top: 24px;">
     <div class="collection-header" style="margin-bottom: 20px;">
       <h1 style="font-family: var(--font-serif); font-size: clamp(26px, 3.5vw, 38px); font-weight: 300; line-height: 1.25; margin: 0 0 8px; color: var(--fg);">Taqinchoqlar toʻplami</h1>
-      <p style="font-size: 13.5px; color: #777; line-height: 1.5; margin: 0; max-width: 720px; font-weight: 300;">Tabiiy marvarid, ametist, malaxit, feruza va pushti kvarsdan mualliflik toʻplamlari. Toʻplamni toʻliq yoki har bir buyumni alohida xarid qilish imkoniyati.</p>
+      <p style="font-size: 13.5px; color: var(--fg-soft); line-height: 1.5; margin: 0; max-width: 720px; font-weight: 300;">Tabiiy marvarid, ametist, malaxit, feruza va pushti kvarsdan mualliflik toʻplamlari. Toʻplamni toʻliq yoki har bir buyumni alohida xarid qilish imkoniyati.</p>
+      <div class="category-above-fold">
+        <div class="caf-meta">
+          <span class="caf-price">Narxi 20 000 ₸ dan</span>
+          <span class="caf-delivery">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>Qozogʻiston va Oʻzbekiston boʻylab yetkazib berish</span>
+          </span>
+        </div>
+        <a class="btn-wa-hero" href="https://wa.me/77054510584?text=Assalomu%20alaykum%21%20%C2%ABTaqinchoqlar%20to%CA%BBplami%C2%BB%20to%CA%BBplami%20bo%CA%BByicha%20%28narxi%2020%20000%20%E2%82%B8%20dan%29%20ma%CA%BClumot%20olmoqchiman." target="_blank" rel="noopener" data-wa-source="category_hero">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="#25D366" aria-hidden="true"><path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/><path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/></svg>
+          <span>WhatsApp orqali yozish</span>
+        </a>
+      </div>
     </div>
 
     <!-- Navigatsiya: Toshlar va uslublar -->
@@ -2883,10 +2898,11 @@
       <a class="stone-chip" href="/uz/koltsa-i-garnitury-iz-kamney.html">Uzuklar va garniturlar</a>
     </nav>
 
+    <h2 class="sr-only">Toʻplam katalogi</h2>
     <div class="grid" id="grid">
         <article class="card" data-id="prod_04" data-name="Zarhal zanjir va barokko marvaridli bilasuzuk" data-price="25000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_04.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-tsep-braslet-40000.webp" srcset="/assets/komplekt-tsep-braslet-40000-400w.webp 400w, /assets/komplekt-tsep-braslet-40000-750w.webp 750w, /assets/komplekt-tsep-braslet-40000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Zarhal zanjir va barokko marvaridli bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-tsep-braslet-40000.webp" srcset="/assets/komplekt-tsep-braslet-40000-320w.webp 320w, /assets/komplekt-tsep-braslet-40000-400w.webp 400w, /assets/komplekt-tsep-braslet-40000-750w.webp 750w, /assets/komplekt-tsep-braslet-40000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Zarhal zanjir va barokko marvaridli bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_04.html" class="card-title-link">Zarhal zanjir va barokko marvaridli bilasuzuk</a></h3>
@@ -2896,7 +2912,7 @@
         </article>
         <article class="card" data-id="prod_05" data-name="Rodiy qoplangan zanjir va barokko marvaridli bilasuzuk" data-price="25000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_05.html'">
           <div class="card-img-wrap">
-            <img src="/assets/tsep-rodirovannaya-braslet-40000.webp" srcset="/assets/tsep-rodirovannaya-braslet-40000-400w.webp 400w, /assets/tsep-rodirovannaya-braslet-40000-750w.webp 750w, /assets/tsep-rodirovannaya-braslet-40000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Rodiy qoplangan zanjir va barokko marvaridli bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
+            <img src="/assets/tsep-rodirovannaya-braslet-40000.webp" srcset="/assets/tsep-rodirovannaya-braslet-40000-320w.webp 320w, /assets/tsep-rodirovannaya-braslet-40000-400w.webp 400w, /assets/tsep-rodirovannaya-braslet-40000-750w.webp 750w, /assets/tsep-rodirovannaya-braslet-40000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Rodiy qoplangan zanjir va barokko marvaridli bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_05.html" class="card-title-link">Rodiy qoplangan zanjir va barokko marvaridli bilasuzuk</a></h3>
@@ -2906,7 +2922,7 @@
         </article>
         <article class="card" data-id="prod_07" data-name="Ametist va marvaridli to‘g‘nog‘ich, bilasuzuk, uzuk" data-price="40000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_07.html'">
           <div class="card-img-wrap">
-            <img src="/assets/garnitur-iz-ametista-i-zhemchuga-40000.webp" srcset="/assets/garnitur-iz-ametista-i-zhemchuga-40000-400w.webp 400w, /assets/garnitur-iz-ametista-i-zhemchuga-40000-750w.webp 750w, /assets/garnitur-iz-ametista-i-zhemchuga-40000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Ametist va marvaridli to‘g‘nog‘ich, bilasuzuk, uzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/garnitur-iz-ametista-i-zhemchuga-40000.webp" srcset="/assets/garnitur-iz-ametista-i-zhemchuga-40000-320w.webp 320w, /assets/garnitur-iz-ametista-i-zhemchuga-40000-400w.webp 400w, /assets/garnitur-iz-ametista-i-zhemchuga-40000-750w.webp 750w, /assets/garnitur-iz-ametista-i-zhemchuga-40000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Ametist va marvaridli to‘g‘nog‘ich, bilasuzuk, uzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_07.html" class="card-title-link">Ametist va marvaridli to‘g‘nog‘ich, bilasuzuk, uzuk</a></h3>
@@ -2916,7 +2932,7 @@
         </article>
         <article class="card" data-id="prod_09" data-name="Tabiiy avantyurindan marjon va ziraklar" data-price="34000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_09.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-avantyurina-s-sergami-34000.webp" srcset="/assets/kole-iz-avantyurina-s-sergami-34000-400w.webp 400w, /assets/kole-iz-avantyurina-s-sergami-34000-750w.webp 750w, /assets/kole-iz-avantyurina-s-sergami-34000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Tabiiy avantyurindan marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-avantyurina-s-sergami-34000.webp" srcset="/assets/kole-iz-avantyurina-s-sergami-34000-320w.webp 320w, /assets/kole-iz-avantyurina-s-sergami-34000-400w.webp 400w, /assets/kole-iz-avantyurina-s-sergami-34000-750w.webp 750w, /assets/kole-iz-avantyurina-s-sergami-34000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Tabiiy avantyurindan marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_09.html" class="card-title-link">Tabiiy avantyurindan marjon va ziraklar</a></h3>
@@ -2926,7 +2942,7 @@
         </article>
         <article class="card" data-id="prod_10" data-name="Aqiq va granatdan marjon hamda uzuk" data-price="36000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_10.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-agata-i-granata-s-koltsom-40000.webp" srcset="/assets/kole-iz-agata-i-granata-s-koltsom-40000-400w.webp 400w, /assets/kole-iz-agata-i-granata-s-koltsom-40000-750w.webp 750w, /assets/kole-iz-agata-i-granata-s-koltsom-40000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Aqiq va granatdan marjon hamda uzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-agata-i-granata-s-koltsom-40000.webp" srcset="/assets/kole-iz-agata-i-granata-s-koltsom-40000-320w.webp 320w, /assets/kole-iz-agata-i-granata-s-koltsom-40000-400w.webp 400w, /assets/kole-iz-agata-i-granata-s-koltsom-40000-750w.webp 750w, /assets/kole-iz-agata-i-granata-s-koltsom-40000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Aqiq va granatdan marjon hamda uzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_10.html" class="card-title-link">Aqiq va granatdan marjon hamda uzuk</a></h3>
@@ -2936,7 +2952,7 @@
         </article>
         <article class="card" data-id="prod_12" data-name="Jadeit va yo‘lbars ko‘zidan marjon va ziraklar" data-price="36000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_12.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000.webp" srcset="/assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000-400w.webp 400w, /assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000-750w.webp 750w, /assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Jadeit va yo‘lbars ko‘zidan marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000.webp" srcset="/assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000-320w.webp 320w, /assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000-400w.webp 400w, /assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000-750w.webp 750w, /assets/kole-iz-zhadeita-i-tigrovogo-glaza-s-sergami-36000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Jadeit va yo‘lbars ko‘zidan marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_12.html" class="card-title-link">Jadeit va yo‘lbars ko‘zidan marjon va ziraklar</a></h3>
@@ -2946,7 +2962,7 @@
         </article>
         <article class="card" data-id="prod_13" data-name="Mayorka marvarididan marjon va ziraklar" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_13.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-zhemchuga-mayorka-s-sergami-35000.webp" srcset="/assets/kole-iz-zhemchuga-mayorka-s-sergami-35000-400w.webp 400w, /assets/kole-iz-zhemchuga-mayorka-s-sergami-35000-750w.webp 750w, /assets/kole-iz-zhemchuga-mayorka-s-sergami-35000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Mayorka marvarididan marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-zhemchuga-mayorka-s-sergami-35000.webp" srcset="/assets/kole-iz-zhemchuga-mayorka-s-sergami-35000-320w.webp 320w, /assets/kole-iz-zhemchuga-mayorka-s-sergami-35000-400w.webp 400w, /assets/kole-iz-zhemchuga-mayorka-s-sergami-35000-750w.webp 750w, /assets/kole-iz-zhemchuga-mayorka-s-sergami-35000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Mayorka marvarididan marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_13.html" class="card-title-link">Mayorka marvarididan marjon va ziraklar</a></h3>
@@ -2956,7 +2972,7 @@
         </article>
         <article class="card" data-id="prod_15" data-name="Pushti kvars va marvariddan marjon hamda ziraklar" data-price="40000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_15.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000.webp" srcset="/assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000-400w.webp 400w, /assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000-750w.webp 750w, /assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Pushti kvars va marvariddan marjon hamda ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000.webp" srcset="/assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000-320w.webp 320w, /assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000-400w.webp 400w, /assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000-750w.webp 750w, /assets/kole-iz-rozovogo-kvartsa-i-zhemchuga-s-sergami-40000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Pushti kvars va marvariddan marjon hamda ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_15.html" class="card-title-link">Pushti kvars va marvariddan marjon hamda ziraklar</a></h3>
@@ -2966,7 +2982,7 @@
         </article>
         <article class="card" data-id="prod_16" data-name="Tabiiy feruzadan marjon va ziraklar" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_16.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-iz-naturalnoy-biryuzy-50000.webp" srcset="/assets/komplekt-iz-naturalnoy-biryuzy-50000-400w.webp 400w, /assets/komplekt-iz-naturalnoy-biryuzy-50000-750w.webp 750w, /assets/komplekt-iz-naturalnoy-biryuzy-50000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Tabiiy feruzadan marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-iz-naturalnoy-biryuzy-50000.webp" srcset="/assets/komplekt-iz-naturalnoy-biryuzy-50000-320w.webp 320w, /assets/komplekt-iz-naturalnoy-biryuzy-50000-400w.webp 400w, /assets/komplekt-iz-naturalnoy-biryuzy-50000-750w.webp 750w, /assets/komplekt-iz-naturalnoy-biryuzy-50000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Tabiiy feruzadan marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_16.html" class="card-title-link">Tabiiy feruzadan marjon va ziraklar</a></h3>
@@ -2976,7 +2992,7 @@
         </article>
         <article class="card" data-id="prod_18" data-name="To‘g‘nog‘ich, bilasuzuk, ziraklar, uzuk (buyurtma asosida)" data-price="30000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_18.html'">
           <div class="card-img-wrap">
-            <img src="/assets/bulavka-30000.webp" srcset="/assets/bulavka-30000-400w.webp 400w, /assets/bulavka-30000-750w.webp 750w, /assets/bulavka-30000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="To‘g‘nog‘ich, bilasuzuk, ziraklar, uzuk (buyurtma asosida) — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/bulavka-30000.webp" srcset="/assets/bulavka-30000-320w.webp 320w, /assets/bulavka-30000-400w.webp 400w, /assets/bulavka-30000-750w.webp 750w, /assets/bulavka-30000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="To‘g‘nog‘ich, bilasuzuk, ziraklar, uzuk (buyurtma asosida) — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_18.html" class="card-title-link">To‘g‘nog‘ich, bilasuzuk, ziraklar, uzuk (buyurtma asosida)</a></h3>
@@ -2986,7 +3002,7 @@
         </article>
         <article class="card" data-id="prod_21" data-name="«Qulupnaycha» va marvaridli pushti kvars marjonlari" data-price="40000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_21.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-s-klubnichkami-34000.webp" srcset="/assets/kole-s-klubnichkami-34000-400w.webp 400w, /assets/kole-s-klubnichkami-34000-750w.webp 750w, /assets/kole-s-klubnichkami-34000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="«Qulupnaycha» va marvaridli pushti kvars marjonlari — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-s-klubnichkami-34000.webp" srcset="/assets/kole-s-klubnichkami-34000-320w.webp 320w, /assets/kole-s-klubnichkami-34000-400w.webp 400w, /assets/kole-s-klubnichkami-34000-750w.webp 750w, /assets/kole-s-klubnichkami-34000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="«Qulupnaycha» va marvaridli pushti kvars marjonlari — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_21.html" class="card-title-link">«Qulupnaycha» va marvaridli pushti kvars marjonlari</a></h3>
@@ -2996,7 +3012,7 @@
         </article>
         <article class="card" data-id="prod_26" data-name="Feruzali marjon va ziraklar" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_26.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-kole-s-biryuzoy-sergi-50000.webp" srcset="/assets/komplekt-kole-s-biryuzoy-sergi-50000-400w.webp 400w, /assets/komplekt-kole-s-biryuzoy-sergi-50000-750w.webp 750w, /assets/komplekt-kole-s-biryuzoy-sergi-50000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Feruzali marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-kole-s-biryuzoy-sergi-50000.webp" srcset="/assets/komplekt-kole-s-biryuzoy-sergi-50000-320w.webp 320w, /assets/komplekt-kole-s-biryuzoy-sergi-50000-400w.webp 400w, /assets/komplekt-kole-s-biryuzoy-sergi-50000-750w.webp 750w, /assets/komplekt-kole-s-biryuzoy-sergi-50000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Feruzali marjon va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_26.html" class="card-title-link">Feruzali marjon va ziraklar</a></h3>
@@ -3006,7 +3022,7 @@
         </article>
         <article class="card" data-id="prod_27" data-name="Nefrit va gematitdan marjon hamda ziraklar" data-price="45000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_27.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-nefrita-i-gematita-sergi-61000.webp" srcset="/assets/komplekt-nefrita-i-gematita-sergi-61000-400w.webp 400w, /assets/komplekt-nefrita-i-gematita-sergi-61000-750w.webp 750w, /assets/komplekt-nefrita-i-gematita-sergi-61000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Nefrit va gematitdan marjon hamda ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-nefrita-i-gematita-sergi-61000.webp" srcset="/assets/komplekt-nefrita-i-gematita-sergi-61000-320w.webp 320w, /assets/komplekt-nefrita-i-gematita-sergi-61000-400w.webp 400w, /assets/komplekt-nefrita-i-gematita-sergi-61000-750w.webp 750w, /assets/komplekt-nefrita-i-gematita-sergi-61000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Nefrit va gematitdan marjon hamda ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_27.html" class="card-title-link">Nefrit va gematitdan marjon hamda ziraklar</a></h3>
@@ -3016,7 +3032,7 @@
         </article>
         <article class="card" data-id="prod_28" data-name="Tabiiy feruzadan marjon, bilasuzuk, ziraklar, uzuk" data-price="40000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_28.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000.webp" srcset="/assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000-400w.webp 400w, /assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000-750w.webp 750w, /assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Tabiiy feruzadan marjon, bilasuzuk, ziraklar, uzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000.webp" srcset="/assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000-320w.webp 320w, /assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000-400w.webp 400w, /assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000-750w.webp 750w, /assets/komplekt-komplekt-iz-biryuzy-kole-braslet-sergi-koltso-91000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Tabiiy feruzadan marjon, bilasuzuk, ziraklar, uzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_28.html" class="card-title-link">Tabiiy feruzadan marjon, bilasuzuk, ziraklar, uzuk</a></h3>
@@ -3026,7 +3042,7 @@
         </article>
         <article class="card" data-id="prod_30" data-name="Tabiiy toshlardan marjon va bilasuzuk" data-price="26000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_30.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000.webp" srcset="/assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000-400w.webp 400w, /assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000-750w.webp 750w, /assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Tabiiy toshlardan marjon va bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000.webp" srcset="/assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000-320w.webp 320w, /assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000-400w.webp 400w, /assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000-750w.webp 750w, /assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Tabiiy toshlardan marjon va bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_30.html" class="card-title-link">Tabiiy toshlardan marjon va bilasuzuk</a></h3>
@@ -3036,7 +3052,7 @@
         </article>
         <article class="card" data-id="prod_33" data-name="Tabiiy toshlardan marjon, bilasuzuk va ziraklar" data-price="26000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_33.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000.webp" srcset="/assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000-400w.webp 400w, /assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000-750w.webp 750w, /assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Tabiiy toshlardan marjon, bilasuzuk va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000.webp" srcset="/assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000-320w.webp 320w, /assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000-400w.webp 400w, /assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000-750w.webp 750w, /assets/komplekt-komplekt-iz-naturalnykh-kamney-kole-braslet-sergi-48000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Tabiiy toshlardan marjon, bilasuzuk va ziraklar — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_33.html" class="card-title-link">Tabiiy toshlardan marjon, bilasuzuk va ziraklar</a></h3>
@@ -3046,7 +3062,7 @@
         </article>
         <article class="card" data-id="prod_50" data-name="Yo‘lbars ko‘zidan marjon va bilasuzuk" data-price="20000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_50.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-tigrovogo-glaza-i-braslet-32000.webp" srcset="/assets/kole-iz-tigrovogo-glaza-i-braslet-32000-400w.webp 400w, /assets/kole-iz-tigrovogo-glaza-i-braslet-32000-750w.webp 750w, /assets/kole-iz-tigrovogo-glaza-i-braslet-32000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Yo‘lbars ko‘zidan marjon va bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-tigrovogo-glaza-i-braslet-32000.webp" srcset="/assets/kole-iz-tigrovogo-glaza-i-braslet-32000-320w.webp 320w, /assets/kole-iz-tigrovogo-glaza-i-braslet-32000-400w.webp 400w, /assets/kole-iz-tigrovogo-glaza-i-braslet-32000-750w.webp 750w, /assets/kole-iz-tigrovogo-glaza-i-braslet-32000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Yo‘lbars ko‘zidan marjon va bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_50.html" class="card-title-link">Yo‘lbars ko‘zidan marjon va bilasuzuk</a></h3>
@@ -3056,7 +3072,7 @@
         </article>
         <article class="card" data-id="prod_53" data-name="Gematit va zirkonlardan marjon, bilasuzuk" data-price="36000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_53.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-gematita-i-tsirkonov-braslet-51000.webp" srcset="/assets/kole-iz-gematita-i-tsirkonov-braslet-51000-400w.webp 400w, /assets/kole-iz-gematita-i-tsirkonov-braslet-51000-750w.webp 750w, /assets/kole-iz-gematita-i-tsirkonov-braslet-51000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Gematit va zirkonlardan marjon, bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-gematita-i-tsirkonov-braslet-51000.webp" srcset="/assets/kole-iz-gematita-i-tsirkonov-braslet-51000-320w.webp 320w, /assets/kole-iz-gematita-i-tsirkonov-braslet-51000-400w.webp 400w, /assets/kole-iz-gematita-i-tsirkonov-braslet-51000-750w.webp 750w, /assets/kole-iz-gematita-i-tsirkonov-braslet-51000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Gematit va zirkonlardan marjon, bilasuzuk — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_53.html" class="card-title-link">Gematit va zirkonlardan marjon, bilasuzuk</a></h3>
@@ -3066,7 +3082,7 @@
         </article>
         <article class="card" data-id="prod_61" data-name="Колье из горного хрусталя и жемчуга, серьги" data-price="50000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_61.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000.webp" srcset="/assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000-400w.webp 400w, /assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000-750w.webp 750w, /assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из горного хрусталя и жемчуга, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000.webp" srcset="/assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000-320w.webp 320w, /assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000-400w.webp 400w, /assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000-750w.webp 750w, /assets/kole-iz-gornogo-khrustalya-i-zhemchuga-sergi-70000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из горного хрусталя и жемчуга, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_61.html" class="card-title-link">Колье из горного хрусталя и жемчуга, серьги</a></h3>
@@ -3076,7 +3092,7 @@
         </article>
         <article class="card" data-id="prod_63" data-name="Колье из жемчуга и горного хрусталя, серьги" data-price="53000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_63.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000.webp" srcset="/assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000-400w.webp 400w, /assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000-750w.webp 750w, /assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из жемчуга и горного хрусталя, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000.webp" srcset="/assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000-320w.webp 320w, /assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000-400w.webp 400w, /assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000-750w.webp 750w, /assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из жемчуга и горного хрусталя, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_63.html" class="card-title-link">Колье из жемчуга и горного хрусталя, серьги</a></h3>
@@ -3086,7 +3102,7 @@
         </article>
         <article class="card" data-id="prod_67" data-name="Булавка из горного хрусталя, серьги, кольцо" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_67.html'">
           <div class="card-img-wrap">
-            <img src="/assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500.webp" srcset="/assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500-400w.webp 400w, /assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500-750w.webp 750w, /assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Булавка из горного хрусталя, серьги, кольцо — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500.webp" srcset="/assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500-320w.webp 320w, /assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500-400w.webp 400w, /assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500-750w.webp 750w, /assets/bulavka-iz-gornogo-khrustalya-sergi-koltso-62500.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Булавка из горного хрусталя, серьги, кольцо — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_67.html" class="card-title-link">Булавка из горного хрусталя, серьги, кольцо</a></h3>
@@ -3096,7 +3112,7 @@
         </article>
         <article class="card" data-id="prod_68" data-name="Колье из тигрового глаза и граната, серьги" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_68.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000.webp" srcset="/assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000-400w.webp 400w, /assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000-750w.webp 750w, /assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из тигрового глаза и граната, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000.webp" srcset="/assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000-320w.webp 320w, /assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000-400w.webp 400w, /assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000-750w.webp 750w, /assets/kole-iz-tigrovogo-glaza-i-granata-sergi-51000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из тигрового глаза и граната, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_68.html" class="card-title-link">Колье из тигрового глаза и граната, серьги</a></h3>
@@ -3106,7 +3122,7 @@
         </article>
         <article class="card" data-id="prod_72" data-name="Колье из жемчуга Майорка и ювелирного стекла, серьги" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_72.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000.webp" srcset="/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000-400w.webp 400w, /assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000-750w.webp 750w, /assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из жемчуга Майорка и ювелирного стекла, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000.webp" srcset="/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000-320w.webp 320w, /assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000-400w.webp 400w, /assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000-750w.webp 750w, /assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из жемчуга Майорка и ювелирного стекла, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_72.html" class="card-title-link">Колье из жемчуга Майорка и ювелирного стекла, серьги</a></h3>
@@ -3116,7 +3132,7 @@
         </article>
         <article class="card" data-id="prod_73" data-name="Колье из натурального жемчуга и серьги" data-price="75000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_73.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из натурального жемчуга и серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000-320w.webp 320w, /assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-i-sergi-93000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из натурального жемчуга и серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_73.html" class="card-title-link">Колье из натурального жемчуга и серьги</a></h3>
@@ -3126,7 +3142,7 @@
         </article>
         <article class="card" data-id="prod_75" data-name="Колье из чешского стекла и серьги" data-price="50000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_75.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-cheshskogo-stekla-i-sergi-65000.webp" srcset="/assets/kole-iz-cheshskogo-stekla-i-sergi-65000-400w.webp 400w, /assets/kole-iz-cheshskogo-stekla-i-sergi-65000-750w.webp 750w, /assets/kole-iz-cheshskogo-stekla-i-sergi-65000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из чешского стекла и серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-cheshskogo-stekla-i-sergi-65000.webp" srcset="/assets/kole-iz-cheshskogo-stekla-i-sergi-65000-320w.webp 320w, /assets/kole-iz-cheshskogo-stekla-i-sergi-65000-400w.webp 400w, /assets/kole-iz-cheshskogo-stekla-i-sergi-65000-750w.webp 750w, /assets/kole-iz-cheshskogo-stekla-i-sergi-65000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из чешского стекла и серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_75.html" class="card-title-link">Колье из чешского стекла и серьги</a></h3>
@@ -3136,7 +3152,7 @@
         </article>
         <article class="card" data-id="prod_76" data-name="Колье из чешского стекла Бургундия и серьги" data-price="50000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_76.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000.webp" srcset="/assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000-400w.webp 400w, /assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000-750w.webp 750w, /assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из чешского стекла Бургундия и серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000.webp" srcset="/assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000-320w.webp 320w, /assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000-400w.webp 400w, /assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000-750w.webp 750w, /assets/kole-iz-cheshskogo-stekla-burgundiya-i-sergi-64000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из чешского стекла Бургундия и серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_76.html" class="card-title-link">Колье из чешского стекла Бургундия и серьги</a></h3>
@@ -3146,7 +3162,7 @@
         </article>
         <article class="card" data-id="prod_79" data-name="Колье из лунного камня и жемчуга Майорка, кольцо" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_79.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000.webp" srcset="/assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000-400w.webp 400w, /assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000-750w.webp 750w, /assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из лунного камня и жемчуга Майорка, кольцо — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000.webp" srcset="/assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000-320w.webp 320w, /assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000-400w.webp 400w, /assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000-750w.webp 750w, /assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из лунного камня и жемчуга Майорка, кольцо — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_79.html" class="card-title-link">Колье из лунного камня и жемчуга Майорка, кольцо</a></h3>
@@ -3156,7 +3172,7 @@
         </article>
         <article class="card" data-id="prod_92" data-name="Колье из яшмы и граната, браслет" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_92.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-yashmy-i-granata-braslet-51000.webp" srcset="/assets/kole-iz-yashmy-i-granata-braslet-51000-400w.webp 400w, /assets/kole-iz-yashmy-i-granata-braslet-51000-750w.webp 750w, /assets/kole-iz-yashmy-i-granata-braslet-51000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из яшмы и граната, браслет — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-yashmy-i-granata-braslet-51000.webp" srcset="/assets/kole-iz-yashmy-i-granata-braslet-51000-320w.webp 320w, /assets/kole-iz-yashmy-i-granata-braslet-51000-400w.webp 400w, /assets/kole-iz-yashmy-i-granata-braslet-51000-750w.webp 750w, /assets/kole-iz-yashmy-i-granata-braslet-51000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из яшмы и граната, браслет — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_92.html" class="card-title-link">Колье из яшмы и граната, браслет</a></h3>
@@ -3166,7 +3182,7 @@
         </article>
         <article class="card" data-id="prod_93" data-name="Колье из яшмы и браслет" data-price="38000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_93.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-yashmy-i-braslet-53000.webp" srcset="/assets/kole-iz-yashmy-i-braslet-53000-400w.webp 400w, /assets/kole-iz-yashmy-i-braslet-53000-750w.webp 750w, /assets/kole-iz-yashmy-i-braslet-53000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из яшмы и браслет — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-yashmy-i-braslet-53000.webp" srcset="/assets/kole-iz-yashmy-i-braslet-53000-320w.webp 320w, /assets/kole-iz-yashmy-i-braslet-53000-400w.webp 400w, /assets/kole-iz-yashmy-i-braslet-53000-750w.webp 750w, /assets/kole-iz-yashmy-i-braslet-53000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из яшмы и браслет — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_93.html" class="card-title-link">Колье из яшмы и браслет</a></h3>
@@ -3176,7 +3192,7 @@
         </article>
         <article class="card" data-id="prod_99" data-name="Колье Цветная Яшма и браслет" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_99.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-tsvetnaya-yashma-i-braslet-51000.webp" srcset="/assets/kole-tsvetnaya-yashma-i-braslet-51000-400w.webp 400w, /assets/kole-tsvetnaya-yashma-i-braslet-51000-750w.webp 750w, /assets/kole-tsvetnaya-yashma-i-braslet-51000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье Цветная Яшма и браслет — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-tsvetnaya-yashma-i-braslet-51000.webp" srcset="/assets/kole-tsvetnaya-yashma-i-braslet-51000-320w.webp 320w, /assets/kole-tsvetnaya-yashma-i-braslet-51000-400w.webp 400w, /assets/kole-tsvetnaya-yashma-i-braslet-51000-750w.webp 750w, /assets/kole-tsvetnaya-yashma-i-braslet-51000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье Цветная Яшма и браслет — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_99.html" class="card-title-link">Колье Цветная Яшма и браслет</a></h3>
@@ -3186,7 +3202,7 @@
         </article>
         <article class="card" data-id="prod_105" data-name="Колье из Агата и серьги" data-price="34000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_105.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-agata-i-sergi-44000.webp" srcset="/assets/kole-iz-agata-i-sergi-44000-400w.webp 400w, /assets/kole-iz-agata-i-sergi-44000-750w.webp 750w, /assets/kole-iz-agata-i-sergi-44000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из Агата и серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-agata-i-sergi-44000.webp" srcset="/assets/kole-iz-agata-i-sergi-44000-320w.webp 320w, /assets/kole-iz-agata-i-sergi-44000-400w.webp 400w, /assets/kole-iz-agata-i-sergi-44000-750w.webp 750w, /assets/kole-iz-agata-i-sergi-44000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из Агата и серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_105.html" class="card-title-link">Колье из Агата и серьги</a></h3>
@@ -3196,7 +3212,7 @@
         </article>
         <article class="card" data-id="prod_108" data-name="Комплект из авантюрина" data-price="45000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_108.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-iz-avantyurina-45000.webp" srcset="/assets/komplekt-iz-avantyurina-45000-400w.webp 400w, /assets/komplekt-iz-avantyurina-45000-750w.webp 750w, /assets/komplekt-iz-avantyurina-45000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Комплект из авантюрина — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-iz-avantyurina-45000.webp" srcset="/assets/komplekt-iz-avantyurina-45000-320w.webp 320w, /assets/komplekt-iz-avantyurina-45000-400w.webp 400w, /assets/komplekt-iz-avantyurina-45000-750w.webp 750w, /assets/komplekt-iz-avantyurina-45000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Комплект из авантюрина — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_108.html" class="card-title-link">Комплект из авантюрина</a></h3>
@@ -3206,7 +3222,7 @@
         </article>
         <article class="card" data-id="prod_113" data-name="Колье из гематита и тигрового глаза, серьги" data-price="35000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/uz/product/prod_113.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000.webp" srcset="/assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000-400w.webp 400w, /assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000-750w.webp 750w, /assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из гематита и тигрового глаза, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000.webp" srcset="/assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000-320w.webp 320w, /assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000-400w.webp 400w, /assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000-750w.webp 750w, /assets/kole-iz-gematita-i-tigrovogo-glaza-sergi-51000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из гематита и тигрового глаза, серьги — mualliflik qoʻl mehnati buyumi, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/uz/product/prod_113.html" class="card-title-link">Колье из гематита и тигрового глаза, серьги</a></h3>
@@ -3218,7 +3234,7 @@
 
     <!-- SEO Tahririy Matn -->
     <section class="wrap seo-editorial-section" style="max-width: 860px; margin: 40px auto; padding: 0 16px;">
-      <h2 style="font-family: var(--font-serif); font-size: 26px; font-weight: 400; margin-bottom: 16px; color: var(--gold);">Livi Jewelry eksklyuziv qoʻl mehnati taqinchoqlar toʻplamlari</h2>
+      <h2 style="font-family: var(--font-serif); font-size: 26px; font-weight: 400; margin-bottom: 16px; color: var(--gold-text);">Livi Jewelry eksklyuziv qoʻl mehnati taqinchoqlar toʻplamlari</h2>
       <p style="line-height: 1.8; color: var(--muted); margin-bottom: 16px; font-size: 15px;">Zargarlik toʻplami — bu marjon, bilaguzuk, sirgʻa va uzukning rangi hamda uslubi boʻyicha mukammal uygʻunlashgan yaxlit ansamblidir. Ustaxonamizda har bir toʻplam qoʻlda saralab yigʻiladi.</p>
       <p style="line-height: 1.8; color: var(--muted); margin-bottom: 24px; font-size: 15px;">Barcha toʻplamlar pishiq zargarlik simiga teriladi. Sifatli tilla yoki rodiy qoplamasi yillar davomida asl holatini yoʻqotmaydi. Oʻzbekiston va Qozogʻiston boʻylab tezkor yetkazib berish.</p>
     </section>

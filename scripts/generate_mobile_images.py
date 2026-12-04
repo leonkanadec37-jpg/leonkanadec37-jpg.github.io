@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Генератор мобильных WebP-изображений (400w, 750w, 1080w) для Livi Jewelry.
+Генератор мобильных WebP-изображений (320w, 400w, 750w, 1080w) для Livi Jewelry.
 Создает оптимизированные копии фотографий:
-- 400w (quality 78, method 6) для 2-колоночной мобильной сетки (50vw)
-- 750w (quality 82, method 6) для экранов 1-2x и планшетов
-- 1080w (quality 82, method 6) для Hero-обложки на экранах высокой плотности
+- 320w (quality 70, method 6) для 2-колоночной мобильной сетки (<= 390px)
+- 400w (quality 72, method 6) для 2-колоночной мобильной сетки и планшетов
+- 750w (quality 76, method 6) для экранов 1-2x и планшетов
+- 1080w (quality 78, method 6) для Hero-обложки на экранах высокой плотности
 """
 
 import os
 import json
 import sys
-from PIL import Image
+from PIL import Image, ImageOps
 
 _SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _SCRIPTS_DIR not in sys.path:
@@ -25,18 +26,19 @@ PRODUCTS_FILE = os.path.join(ROOT_DIR, "products.json")
 # Standalone hero/cover images and required widths
 STANDALONE_CONFIG = {
     "assets/hero-kole-iz-naturalnogo-zhemchuga-80000.webp": [
-        (750, 82, "-750w.webp"),
-        (1080, 82, "-1080w.webp"),
+        (750, 76, "-750w.webp"),
+        (1080, 78, "-1080w.webp"),
     ]
 }
 
 
-def resize_image(full_path, target_width, quality, out_path):
+def resize_image(full_path, target_width, quality, out_path, force=False):
     # Check if out_path exists and is newer than source
-    if os.path.exists(out_path) and os.path.getmtime(out_path) >= os.path.getmtime(full_path):
+    if not force and os.path.exists(out_path) and os.path.getmtime(out_path) >= os.path.getmtime(full_path):
         return False
 
     with Image.open(full_path) as im:
+        im = ImageOps.exif_transpose(im)
         w, h = im.size
         if w > target_width:
             new_w = target_width
@@ -48,7 +50,7 @@ def resize_image(full_path, target_width, quality, out_path):
     return True
 
 
-def generate_mobile_images():
+def generate_mobile_images(force=False):
     if not os.path.exists(PRODUCTS_FILE):
         print(f"Error: {PRODUCTS_FILE} not found.")
         return
@@ -59,7 +61,7 @@ def generate_mobile_images():
     generated = 0
     skipped = 0
 
-    # 1. Product images (primary + additional gallery photos): 400w and 750w
+    # 1. Product images (primary + additional gallery photos): 320w, 400w, and 750w
     seen_paths = set()
     for p in products:
         for rel_path in get_product_images(p):
@@ -72,23 +74,18 @@ def generate_mobile_images():
 
             base, _ = os.path.splitext(full_path)
 
-            # 400w
-            try:
-                if resize_image(full_path, 400, 78, f"{base}-400w.webp"):
-                    generated += 1
-                else:
-                    skipped += 1
-            except Exception as e:
-                print(f"Error generating 400w for {full_path}: {e}")
-
-            # 750w
-            try:
-                if resize_image(full_path, 750, 82, f"{base}-750w.webp"):
-                    generated += 1
-                else:
-                    skipped += 1
-            except Exception as e:
-                print(f"Error generating 750w for {full_path}: {e}")
+            for target_w, q, suffix in [
+                (320, 66, "-320w.webp"),
+                (400, 64, "-400w.webp"),
+                (750, 76, "-750w.webp"),
+            ]:
+                try:
+                    if resize_image(full_path, target_w, q, f"{base}{suffix}", force=force):
+                        generated += 1
+                    else:
+                        skipped += 1
+                except Exception as e:
+                    print(f"Error generating {target_w}w for {full_path}: {e}")
 
     # 2. Standalone hero images
     for rel_path, configs in STANDALONE_CONFIG.items():
@@ -99,7 +96,7 @@ def generate_mobile_images():
         for w, q, suffix in configs:
             out_path = f"{base}{suffix}"
             try:
-                if resize_image(full_path, w, q, out_path):
+                if resize_image(full_path, w, q, out_path, force=force):
                     generated += 1
                 else:
                     skipped += 1
@@ -110,4 +107,4 @@ def generate_mobile_images():
 
 
 if __name__ == "__main__":
-    generate_mobile_images()
+    generate_mobile_images(force=("--force" in sys.argv))

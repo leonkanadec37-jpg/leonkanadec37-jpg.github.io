@@ -29,8 +29,10 @@
   <!-- Fonts & Haute Joaillerie Design System -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="preload" as="image" href="/assets/braslet-iz-malakhita-25000-320w.webp" imagesrcset="/assets/braslet-iz-malakhita-25000-320w.webp 320w, /assets/braslet-iz-malakhita-25000-400w.webp 400w, /assets/braslet-iz-malakhita-25000-750w.webp 750w, /assets/braslet-iz-malakhita-25000.webp 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -679,7 +681,20 @@
   <main class="wrap" style="padding-top: 24px;">
     <div class="collection-header" style="margin-bottom: 20px;">
       <h1 style="font-family: var(--font-serif); font-size: clamp(26px, 3.5vw, 38px); font-weight: 300; line-height: 1.25; margin: 0 0 8px; color: var(--fg);">Украшения из натурального малахита и нефрита ручной работы</h1>
-      <p style="font-size: 13.5px; color: #777; line-height: 1.5; margin: 0; max-width: 720px; font-weight: 300;">Изысканные браслеты, колье и комплекты из натурального малахита с уникальным ленточным рисунком, зеленого нефрита и позолоченной фурнитуры. Ручная селекция камней в ателье Livi Jewelry.</p>
+      <p style="font-size: 13.5px; color: var(--fg-soft); line-height: 1.5; margin: 0; max-width: 720px; font-weight: 300;">Браслет из малахита купить, колье из малахита купить и серьги с малахитом купить в Livi Jewelry. Также в наличии нефритовый браслет и колье нефрит с доставкой по Казахстану.</p>
+      <div class="category-above-fold">
+        <div class="caf-meta">
+          <span class="caf-price">Цены от 25 000 ₸</span>
+          <span class="caf-delivery">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>Доставка по всему Казахстану</span>
+          </span>
+        </div>
+        <a class="btn-wa-hero" href="https://wa.me/77054510584?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20%C2%AB%D0%9C%D0%B0%D0%BB%D0%B0%D1%85%D0%B8%D1%82%20%D0%B8%20%D0%9D%D0%B5%D1%84%D1%80%D0%B8%D1%82%C2%BB%20%28%D0%BE%D1%82%2025%20000%20%E2%82%B8%29%20%D0%B8%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B5%20%D0%BF%D0%BE%20%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%D1%83." target="_blank" rel="noopener" data-wa-source="category_hero">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="#25D366" aria-hidden="true"><path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/><path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/></svg>
+          <span>Подобрать в WhatsApp</span>
+        </a>
+      </div>
     </div>
 
     <!-- Навигационный блок: Подборки по камням и стилям (горизонтальная скролл-лента) -->
@@ -707,10 +722,11 @@
       <a class="stone-chip" href="/koltsa-i-garnitury-iz-kamney.html">Кольца и сеты</a>
     </nav>
 
+    <h2 class="sr-only">Каталог коллекции</h2>
     <div class="grid" id="grid">
         <article class="card" data-id="prod_06" data-name="Браслет из малахита" data-price="25000" data-category="Bracelets" onclick="if(!event.target.closest('a'))location.href='/product/prod_06.html'">
           <div class="card-img-wrap">
-            <img src="/assets/braslet-iz-malakhita-25000.webp" srcset="/assets/braslet-iz-malakhita-25000-400w.webp 400w, /assets/braslet-iz-malakhita-25000-750w.webp 750w, /assets/braslet-iz-malakhita-25000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Браслет из малахита — авторская ручная работа (Натуральный малахит, Ювелирный сплав, Позолота), Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
+            <img src="/assets/braslet-iz-malakhita-25000.webp" srcset="/assets/braslet-iz-malakhita-25000-320w.webp 320w, /assets/braslet-iz-malakhita-25000-400w.webp 400w, /assets/braslet-iz-malakhita-25000-750w.webp 750w, /assets/braslet-iz-malakhita-25000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Браслет из малахита — авторская ручная работа (Натуральный малахит, Ювелирный сплав, Позолота), Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             
@@ -721,7 +737,7 @@
         </article>
         <article class="card" data-id="prod_27" data-name="Колье из нефрита и гематита, серьги" data-price="45000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/product/prod_27.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-nefrita-i-gematita-sergi-61000.webp" srcset="/assets/komplekt-nefrita-i-gematita-sergi-61000-400w.webp 400w, /assets/komplekt-nefrita-i-gematita-sergi-61000-750w.webp 750w, /assets/komplekt-nefrita-i-gematita-sergi-61000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из нефрита и гематита, серьги — авторская ручная работа (Натуральный нефрит, Гематит, Ювелирный сплав), Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-nefrita-i-gematita-sergi-61000.webp" srcset="/assets/komplekt-nefrita-i-gematita-sergi-61000-320w.webp 320w, /assets/komplekt-nefrita-i-gematita-sergi-61000-400w.webp 400w, /assets/komplekt-nefrita-i-gematita-sergi-61000-750w.webp 750w, /assets/komplekt-nefrita-i-gematita-sergi-61000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из нефрита и гематита, серьги — авторская ручная работа (Натуральный нефрит, Гематит, Ювелирный сплав), Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             
@@ -732,10 +748,10 @@
         </article>
         <article class="card" data-id="prod_01" data-name="Колье из натурального жемчуга с барочной подвеской" data-price="80000" data-category="Necklaces" onclick="if(!event.target.closest('a'))location.href='/product/prod_01.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-naturalnogo-zhemchuga-80000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из натурального жемчуга с барочной подвеской — авторская ручная работа (Натуральный жемчуг, Барочный жемчуг, Ювелирный сплав), Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-naturalnogo-zhemchuga-80000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp 320w, /assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из натурального жемчуга с барочной подвеской — авторская ручная работа (Натуральный жемчуг, Барочный жемчуг, Ювелирный сплав), Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
-            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:4px;">Рекомендуемые изделия из коллекции</div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold-text);margin-bottom:4px;">Рекомендуемые изделия из коллекции</div>
             <h3 class="title"><a href="/product/prod_01.html" class="card-title-link">Колье из натурального жемчуга с барочной подвеской</a></h3>
             <div class="price">80 000 ₸</div>
             <div class="meta" style="font-size: 12px; color: var(--muted); margin-top: 4px;">Натуральный жемчуг, Барочный жемчуг, Ювелирный сплав</div>
@@ -743,10 +759,10 @@
         </article>
         <article class="card" data-id="prod_02" data-name="Колье из натурального жемчуга и горного хрусталя (Премиум)" data-price="60000" data-category="Necklaces" onclick="if(!event.target.closest('a'))location.href='/product/prod_02.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-premium-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из натурального жемчуга и горного хрусталя (Премиум) — авторская ручная работа (Натуральный жемчуг, Горный хрусталь, Ювелирный сплав), Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-premium-80000-320w.webp 320w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из натурального жемчуга и горного хрусталя (Премиум) — авторская ручная работа (Натуральный жемчуг, Горный хрусталь, Ювелирный сплав), Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
-            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:4px;">Рекомендуемые изделия из коллекции</div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold-text);margin-bottom:4px;">Рекомендуемые изделия из коллекции</div>
             <h3 class="title"><a href="/product/prod_02.html" class="card-title-link">Колье из натурального жемчуга и горного хрусталя (Премиум)</a></h3>
             <div class="price">60 000 ₸</div>
             <div class="meta" style="font-size: 12px; color: var(--muted); margin-top: 4px;">Натуральный жемчуг, Горный хрусталь, Ювелирный сплав</div>
@@ -756,9 +772,9 @@
 
     <!-- SEO Editorial Text Section -->
     <section class="wrap seo-editorial-section" style="max-width: 860px; margin: 40px auto; padding: 0 16px;">
-      <h2 style="font-family: var(--font-serif); font-size: 26px; font-weight: 400; margin-bottom: 16px; color: var(--gold);">Украшения из природного малахита и нефрита — изумрудный акцент Livi Jewelry</h2>
-      <p style="line-height: 1.8; color: var(--muted); margin-bottom: 16px; font-size: 15px;">Натуральный малахит и зеленый нефрит — статусные благородные самоцветы. В палитре Livi Jewelry малахит и нефрит сочетаются с теплым сиянием позолоченной фурнитуры и натуральным жемчугом, создавая роскошный образ в стиле высоких ювелирных домов.</p>
-      <p style="line-height: 1.8; color: var(--muted); margin-bottom: 24px; font-size: 15px;">Каждая бусина малахита и нефрита отбирается мастером вручную. Мы упаковываем изделие в подарочный футляр Livi Jewelry и обеспечиваем быструю доставку по Астане, Алматы и всему Казахстану.</p>
+      <h2 style="font-family: var(--font-serif); font-size: 26px; font-weight: 400; margin-bottom: 16px; color: var(--gold-text);">Украшения из природного малахита и нефрита — коллекция Livi Jewelry</h2>
+      <p style="line-height: 1.8; color: var(--muted); margin-bottom: 16px; font-size: 15px;">Натуральный малахит и зеленый нефрит — статусные благородные самоцветы с выразительным природным узором. В ателье Livi Jewelry вы можете малахитовый браслет и браслет из малахита купить в многорядном исполнении, колье из малахита купить в подарок или серьги с малахитом купить в комплекте. Для ценителей глубокого изумрудного оттенка доступны нефритовый браслет и колье нефрит с гематитом и позолотой.</p>
+      <p style="line-height: 1.8; color: var(--muted); margin-bottom: 24px; font-size: 15px;">Каждая бусина отбирается мастером вручную. Мы упаковываем изделие в подарочный футляр Livi Jewelry и обеспечиваем быструю доставку по Астане, Алматы и всему Казахстану.</p>
     </section>
 
     <!-- FAQ Accordion Block -->

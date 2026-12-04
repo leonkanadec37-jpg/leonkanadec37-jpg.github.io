@@ -162,7 +162,6 @@ def main():
         generate_default_keywords,
         generate_default_specs,
         generate_rich_description,
-        generate_default_bundle_options,
         ensure_product_enriched_fields
     )
 
@@ -183,9 +182,6 @@ def main():
         "inStock": not args.out_of_stock,
         "featured": bool(args.featured)
     }
-
-    if args.category == 'Sets' or "комплект" in args.title.lower() or bool(re.search(r'\bсет\b', args.title, re.I)):
-        new_product['bundle_options'] = generate_default_bundle_options(args.title, args.price)
 
     ensure_product_enriched_fields(new_product)
 

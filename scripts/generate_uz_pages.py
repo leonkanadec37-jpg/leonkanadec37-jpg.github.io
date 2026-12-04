@@ -769,12 +769,15 @@ def build_uz_card_html(pk: dict, indent: str = "      ", is_first_row: bool = Fa
     price_markup = price_html(pk, "uz")
     img = pk["image"].lstrip("/")
     base_img, _ = os.path.splitext(img)
+    small_img = f"{base_img}-320w.webp"
     mob_img = f"{base_img}-750w.webp"
     thumb_img = f"{base_img}-400w.webp"
-    if os.path.exists(thumb_img):
-        srcset_attr = f' srcset="/{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
+    if os.path.exists(small_img):
+        srcset_attr = f' srcset="/{small_img} 320w, /{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
+    elif os.path.exists(thumb_img):
+        srcset_attr = f' srcset="/{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
     elif os.path.exists(mob_img):
-        srcset_attr = f' srcset="/{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
+        srcset_attr = f' srcset="/{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
     else:
         srcset_attr = ""
     stones = ", ".join(pk["materials"]).lower()
@@ -799,7 +802,7 @@ def generate_uz_index(products_uz: list) -> str:
     if len(featured) < 8:
         featured = products_uz[:12]
 
-    feat_cards_html = "\n".join(build_uz_card_html(p, indent="      ", is_first_row=(idx < 8), priority_high=(idx < 2)) for idx, p in enumerate(featured))
+    feat_cards_html = "\n".join(build_uz_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(featured))
 
     faq_items = [
         (
@@ -923,10 +926,11 @@ def generate_uz_index(products_uz: list) -> str:
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
   <!-- Preload Mobile LCP Image -->
-  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) 50vw, 300px" fetchpriority="high">
+  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp 320w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
 
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1196,7 +1200,10 @@ def generate_uz_index(products_uz: list) -> str:
 
 
 def generate_uz_shop(products_uz: list) -> str:
-    all_cards_html = "\n".join(build_uz_card_html(p, indent="      ", is_first_row=(idx < 8), priority_high=(idx < 2)) for idx, p in enumerate(products_uz))
+    all_cards_html = "\n".join(build_uz_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(products_uz))
+    prices_uz = [catalog_price(p) for p in products_uz if catalog_price(p) > 0]
+    min_uz = min(prices_uz) if prices_uz else 12000
+    min_uz_fmt = f"{min_uz:,}".replace(",", " ")
 
     item_list_ld = {
         "@context": "https://schema.org",
@@ -1267,10 +1274,11 @@ def generate_uz_shop(products_uz: list) -> str:
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
   <!-- Preload Mobile LCP Image -->
-  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) 50vw, 300px" fetchpriority="high">
+  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp 320w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
 
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1367,7 +1375,20 @@ def generate_uz_shop(products_uz: list) -> str:
 
   <main class="wrap">
     <h1 style="margin-bottom:6px;">Taqinchoqlar katalogi</h1>
-    <p class="catalog-subtitle" style="font-size: 13px; color: #777; line-height: 1.4; margin: 0 0 16px;">Marvarid va tabiiy toshlardan qo‘lda yasalgan taqinchoqlar: marjonlar, bilasuzuklar, ziraklar, to‘plamlar</p>
+    <p class="catalog-subtitle" style="font-size: 13px; color: var(--fg-soft); line-height: 1.4; margin: 0 0 12px;">Marvarid va tabiiy toshlardan qo‘lda yasalgan taqinchoqlar: marjonlar, bilasuzuklar, ziraklar, to‘plamlar</p>
+    <div class="category-above-fold">
+      <div class="caf-meta">
+        <span class="caf-price">Narxi {min_uz_fmt} ₸ dan</span>
+        <span class="caf-delivery">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          <span>Qozogʻiston va Oʻzbekiston boʻylab yetkazib berish</span>
+        </span>
+      </div>
+      <a class="btn-wa-hero" href="https://wa.me/77054510584?text=Assalomu%20alaykum!%20Livi%20Jewelry%20taqinchoqlari%20bo%CA%BByicha%20maslahat%20olmoqchiman." target="_blank" rel="noopener" data-wa-source="category_hero">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="#25D366" aria-hidden="true"><path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/><path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/></svg>
+        <span>WhatsApp orqali yozish</span>
+      </a>
+    </div>
 
     <nav class="stone-chips" aria-label="Tabiiy toshlar bo‘yicha to‘plamlar" style="margin: 18px 0 22px;">
       <a href="/uz/ukrasheniya-iz-barochnogo-zhemchuga.html" class="stone-chip">Barokko marvaridi</a>
@@ -1392,6 +1413,7 @@ def generate_uz_shop(products_uz: list) -> str:
       </div>
     </div>
 
+    <h2 class="sr-only">Taqinchoqlar katalogi</h2>
     <div class="grid" id="grid">
 {all_cards_html}
     </div>
@@ -1474,7 +1496,7 @@ def generate_uz_shop(products_uz: list) -> str:
           <article class="card" data-id="${{p.id}}">
             <div class="card-img-wrap">
               ${{multiBadge}}
-              <img src="${{p.image}}" srcset="${{p.image.replace(/\\.webp$/i, '-750w.webp')}} 750w, ${{p.image}} 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="${{alt}}" onerror="if(this.srcset){{this.removeAttribute('srcset');this.src='${{p.image}}';}}else{{this.onerror=null;this.src='/assets/placeholder.jpg';}}" loading="lazy" decoding="async" width="600" height="800">
+              <img src="${{p.image}}" srcset="${{p.image.replace(/\\.webp$/i, '-320w.webp')}} 320w, ${{p.image.replace(/\\.webp$/i, '-400w.webp')}} 400w, ${{p.image.replace(/\\.webp$/i, '-750w.webp')}} 750w, ${{p.image}} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="${{alt}}" onerror="if(this.srcset){{this.removeAttribute('srcset');this.src='${{p.image}}';}}else{{this.onerror=null;this.src='/assets/placeholder.jpg';}}" loading="lazy" decoding="async" width="600" height="800">
             </div>
             <div class="body">
               <div class="title"><a href="/uz/product/${{p.id}}.html" class="card-title-link" data-id="${{p.id}}" data-title="${{p.title}}" data-price="${{priceNum}}" data-category="${{p.category}}">${{p.title}}</a></div>
@@ -2112,8 +2134,9 @@ def build_uz_product_page(pk: dict, all_products_uz: list) -> str:
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
@@ -2517,8 +2540,9 @@ def generate_uz_service_pages():
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -2660,8 +2684,9 @@ def generate_uz_service_pages():
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/storefront-menu.js" defer></script>
@@ -2739,8 +2764,9 @@ def generate_uz_service_pages():
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/storefront-menu.js" defer></script>

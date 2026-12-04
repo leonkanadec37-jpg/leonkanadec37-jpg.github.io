@@ -26,8 +26,9 @@
   <!-- Fonts & Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -313,21 +314,34 @@
   </header>
 
   <main class="wrap" style="max-width: 900px; padding: 48px 20px 80px;">
-    <div style="text-align: center; margin-bottom: 48px;">
-      <span class="eyebrow" style="letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; color: var(--gold); font-weight: 600;">Сервис и гарантии</span>
+    <div style="text-align: center; margin-bottom: 32px;">
+      <span class="eyebrow" style="letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; color: var(--gold-text); font-weight: 600;">Сервис и гарантии</span>
       <h1 style="font-family: var(--font-serif); font-size: clamp(32px, 4.5vw, 48px); font-weight: 400; margin-top: 10px; color: var(--fg); letter-spacing: 0.02em;">Доставка, оплата и возврат</h1>
-      <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">Всё, что вам нужно знать о получении, оплате и гарантии на украшения Livi Jewelry</p>
+      <p style="color: var(--fg-soft); font-size: 14px; margin-top: 8px;">Всё, что вам нужно знать о получении, оплате и гарантии на украшения Livi Jewelry</p>
+      <div class="category-above-fold" style="max-width: 720px; margin: 16px auto 0; text-align: left;">
+        <div class="caf-meta">
+          <span class="caf-price">Украшения от 12 000 ₸</span>
+          <span class="caf-delivery">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>Доставка по всему Казахстану за 1–3 дня</span>
+          </span>
+        </div>
+        <a class="btn-wa-hero" href="https://wa.me/77054510584?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8%20%D0%B8%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8%20%D0%BF%D0%BE%20%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%D1%83." target="_blank" rel="noopener" data-wa-source="category_hero">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="#25D366" aria-hidden="true"><path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/><path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/></svg>
+          <span>Написать в WhatsApp</span>
+        </a>
+      </div>
     </div>
 
     <!-- Section 1: Доставка -->
     <section class="policy-card">
       <div class="policy-num">01</div>
       <div class="policy-body">
-        <h2>Доставка курьерской службой СДЭК</h2>
-        <p>Мы бережно упаковываем каждое изделие в фирменную жесткую подарочную коробку с бархатным ложементом и отправляем надежными курьерскими службами:</p>
+        <h2>Доставка украшений по Казахстану (СДЭК и курьер)</h2>
+        <p>Быстрая доставка украшений Livi Jewelry в фирменной подарочной коробке с бархатным ложементом работает по всей стране — украшения Казахстан с отправкой из ателье в Астане:</p>
         <ul>
-          <li><strong>По Астане курьером:</strong> 1 500–2 000 ₸, в день заказа при оформлении до 16:00. Также доступен <strong>самовывоз из магазина: просп. Кабанбай Батыра, 43 — бесплатно, по согласованию в WhatsApp</strong>.</li>
-          <li><strong>СДЭК по Казахстану:</strong> 2 000–4 000 ₸ со скидкой магазина, точную сумму сообщим перед оплатой. Экспресс-доставка до двери или в удобный пункт выдачи (ПВЗ). Срок доставки — от <strong>1 до 3 рабочих дней</strong> в любой город РК (Алматы, Шымкент, Караганда, Актобе, Атырау и все регионы).</li>
+          <li><strong>Украшения Астана (курьером):</strong> 1 500–2 000 ₸, в день заказа при оформлении до 16:00. Также доступен <strong>самовывоз из магазина: просп. Кабанбай Батыра, 43 — бесплатно, по согласованию в WhatsApp</strong>.</li>
+          <li><strong>СДЭК по Казахстану:</strong> 2 000–4 000 ₸ со скидкой магазина, точную сумму сообщим перед оплатой. Экспресс-доставка до двери или в удобный пункт выдачи (ПВЗ) за <strong>1–3 рабочих дня</strong>: доставляем украшения Алматы, украшения Шымкент, украшения Караганда, украшения Павлодар, украшения Костанай, украшения Актау, украшения Атырау, украшения Актобе и во все города РК.</li>
           <li><strong>Международная доставка:</strong> в Узбекистан и другие страны отправляем курьерской службой СДЭК или Казпочтой, стоимость и сроки рассчитываются индивидуально при оформлении.</li>
           <li><strong>Отслеживание:</strong> сразу после передачи посылки в службу доставки мы отправляем вам персональный трек-номер для онлайн-отслеживания в WhatsApp.</li>
         </ul>

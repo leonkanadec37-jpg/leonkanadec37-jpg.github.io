@@ -542,6 +542,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
         r_price_markup = price_html(rp, "ru")
         r_img = "/" + rp["image"].lstrip("/")
         r_base, _ = os.path.splitext(r_img)
+        r_small = f"{r_base}-320w.webp"
         r_mob = f"{r_base}-750w.webp"
         r_thumb = f"{r_base}-400w.webp"
         r_alt = html.escape(build_clean_alt(rp))
@@ -549,7 +550,7 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
         r_badge = render_card_multi_badge(rp)
         related_cards_html.append(f"""      <article class="card" data-rel-id="{r_id}" data-rel-title="{r_title}" data-rel-price="{r_price_num}" data-rel-category="{r_cat}">
         <a href="/product/{r_id}.html" class="card-img-wrap" style="display:block;">{r_badge}
-          <img src="{r_img}" srcset="{r_thumb} 400w, {r_mob} 750w, {r_img} 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="{r_alt}" loading="lazy" decoding="async" width="600" height="800">
+          <img src="{r_img}" srcset="{r_small} 320w, {r_thumb} 400w, {r_mob} 750w, {r_img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="{r_alt}" loading="lazy" decoding="async" width="600" height="800">
         </a>
         <div class="body">
           <div class="title"><a href="/product/{r_id}.html" class="card-title-link">{r_title}</a></div>
@@ -895,8 +896,9 @@ def build_product_page_html(product: dict, all_products: list, home_html: str) -
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
   <script src="/scripts/storefront-menu.js" defer></script>
   <script src="/scripts/product-gallery.js" defer></script>
   <script src="/scripts/wa-order.js" defer></script>
@@ -1359,12 +1361,15 @@ def build_static_card_html(product: dict, indent: str = "    ", is_first_row: bo
     alt = html.escape(build_clean_alt(product))
     cat = html.escape(product.get("category") or "")
     base_img, _ = os.path.splitext(img)
+    small_img = f"{base_img}-320w.webp"
     mob_img = f"{base_img}-750w.webp"
     thumb_img = f"{base_img}-400w.webp"
-    if os.path.exists(thumb_img):
-        srcset_attr = f' srcset="/{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
+    if os.path.exists(small_img):
+        srcset_attr = f' srcset="/{small_img} 320w, /{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
+    elif os.path.exists(thumb_img):
+        srcset_attr = f' srcset="/{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
     elif os.path.exists(mob_img):
-        srcset_attr = f' srcset="/{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
+        srcset_attr = f' srcset="/{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
     else:
         srcset_attr = ""
     loading_attr = 'loading="eager" fetchpriority="high"' if priority_high else ('loading="eager"' if is_first_row else 'loading="lazy"')
@@ -1424,7 +1429,7 @@ def sync_static_catalogs(products: list):
             flags=re.DOTALL,
         )
 
-        cards_block = "\n".join(build_static_card_html(p, indent="      ", is_first_row=(idx < 8), priority_high=(idx < 2)) for idx, p in enumerate(products))
+        cards_block = "\n".join(build_static_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(products))
         new_grid = f'<div class="grid" id="grid">\n{cards_block}\n    </div>'
         shop_html = re.sub(
             r'<div class="grid" id="grid">.*?</div>\s*(?=(?:<div id="catalogError"|<section|</main>))',
@@ -1458,7 +1463,7 @@ def sync_static_catalogs(products: list):
         featured.extend(p for p in products if p["id"] not in featured_ids)
         featured = featured[:len(FEATURED_IDS)]
 
-        feat_cards = "\n".join(build_static_card_html(p, indent="      ", is_first_row=True, priority_high=(idx < 2)) for idx, p in enumerate(featured))
+        feat_cards = "\n".join(build_static_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(featured))
         new_feat = f'<div id="featGrid" class="grid" aria-live="polite">\n{feat_cards}\n    </div>'
         index_html = re.sub(
             r'<div id="featGrid" class="grid" aria-live="polite">.*?</div>(?=\s*(?:<div class="catalog-more-wrap"|</section>))',

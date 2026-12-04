@@ -65,13 +65,17 @@ def image_variants(img_rel: str) -> tuple[str, str, str]:
 
 def build_srcset_attr(
     img_rel: str,
-    sizes: str = "(max-width: 768px) 50vw, 300px",
+    sizes: str = "(max-width: 768px) calc(50vw - 22px), 300px",
     leading_slash: bool = True,
 ) -> str:
-    """Build srcset attribute string using existing 400w / 750w variants on disk."""
+    """Build srcset attribute string using existing 320w / 400w / 750w variants on disk."""
     thumb_rel, mob_rel, full_rel = image_variants(img_rel)
+    base, _ = os.path.splitext(full_rel)
+    small_rel = f"{base}-320w.webp"
     prefix = "/" if leading_slash else ""
     parts: list[str] = []
+    if os.path.exists(os.path.join(ROOT_DIR, small_rel)):
+        parts.append(f"{prefix}{small_rel} 320w")
     if os.path.exists(os.path.join(ROOT_DIR, thumb_rel)):
         parts.append(f"{prefix}{thumb_rel} 400w")
     if os.path.exists(os.path.join(ROOT_DIR, mob_rel)):

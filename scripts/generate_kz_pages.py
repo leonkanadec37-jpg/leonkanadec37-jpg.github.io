@@ -727,12 +727,15 @@ def build_kz_card_html(pk: dict, indent: str = "      ", is_first_row: bool = Fa
     price_markup = price_html(pk, "kz")
     img = pk["image"].lstrip("/")
     base_img, _ = os.path.splitext(img)
+    small_img = f"{base_img}-320w.webp"
     mob_img = f"{base_img}-750w.webp"
     thumb_img = f"{base_img}-400w.webp"
-    if os.path.exists(thumb_img):
-        srcset_attr = f' srcset="/{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
+    if os.path.exists(small_img):
+        srcset_attr = f' srcset="/{small_img} 320w, /{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
+    elif os.path.exists(thumb_img):
+        srcset_attr = f' srcset="/{thumb_img} 400w, /{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
     elif os.path.exists(mob_img):
-        srcset_attr = f' srcset="/{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) 50vw, 300px"'
+        srcset_attr = f' srcset="/{mob_img} 750w, /{img} 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px"'
     else:
         srcset_attr = ""
     stones = ", ".join(pk["materials"]).lower()
@@ -757,7 +760,7 @@ def generate_kz_index(products_kz: list) -> str:
     if len(featured) < 8:
         featured = products_kz[:12]
 
-    feat_cards_html = "\n".join(build_kz_card_html(p, indent="      ", is_first_row=(idx < 8), priority_high=(idx < 2)) for idx, p in enumerate(featured))
+    feat_cards_html = "\n".join(build_kz_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(featured))
 
     faq_items = [
         (
@@ -882,10 +885,11 @@ def generate_kz_index(products_kz: list) -> str:
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
   <!-- Preload Mobile LCP Image -->
-  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) 50vw, 300px" fetchpriority="high">
+  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp 320w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
 
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1135,7 +1139,10 @@ def generate_kz_index(products_kz: list) -> str:
 
 
 def generate_kz_shop(products_kz: list) -> str:
-    all_cards_html = "\n".join(build_kz_card_html(p, indent="      ", is_first_row=(idx < 8), priority_high=(idx < 2)) for idx, p in enumerate(products_kz))
+    all_cards_html = "\n".join(build_kz_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(products_kz))
+    prices_kz = [catalog_price(p) for p in products_kz if catalog_price(p) > 0]
+    min_kz = min(prices_kz) if prices_kz else 12000
+    min_kz_fmt = f"{min_kz:,}".replace(",", " ")
 
     item_list_ld = {
         "@context": "https://schema.org",
@@ -1206,10 +1213,11 @@ def generate_kz_shop(products_kz: list) -> str:
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
   <!-- Preload Mobile LCP Image -->
-  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) 50vw, 300px" fetchpriority="high">
+  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp 320w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
 
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1307,7 +1315,20 @@ def generate_kz_shop(products_kz: list) -> str:
 
   <main class="wrap">
     <h1 style="margin-bottom:6px;">Әшекейлер каталогы</h1>
-    <p class="catalog-subtitle" style="font-size: 13px; color: #777; line-height: 1.4; margin: 0 0 16px;">Інжу және табиғи тастардан жасалған әшекейлер каталогы: алқалар, білезіктер, сырғалар, жиынтықтар</p>
+    <p class="catalog-subtitle" style="font-size: 13px; color: var(--fg-soft); line-height: 1.4; margin: 0 0 12px;">Інжу және табиғи тастардан жасалған әшекейлер каталогы: алқалар, білезіктер, сырғалар, жиынтықтар</p>
+    <div class="category-above-fold">
+      <div class="caf-meta">
+        <span class="caf-price">Бағасы {min_kz_fmt} ₸ бастап</span>
+        <span class="caf-delivery">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          <span>Бүкіл Қазақстан бойынша жеткізу</span>
+        </span>
+      </div>
+      <a class="btn-wa-hero" href="https://wa.me/77054510584?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20Livi%20Jewelry%20%D3%99%D1%88%D0%B5%D0%BA%D0%B5%D0%B9%D0%BB%D0%B5%D1%80%D1%96%20%D0%B1%D0%BE%D0%B9%D1%8B%D0%BD%D1%88%D0%B0%20%D0%BA%D0%B5%D2%A3%D0%B5%D1%81%20%D0%B0%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96." target="_blank" rel="noopener" data-wa-source="category_hero">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="#25D366" aria-hidden="true"><path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/><path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/></svg>
+        <span>WhatsApp-қа жазу</span>
+      </a>
+    </div>
 
     <nav class="stone-chips" aria-label="Табиғи тастар бойынша топтамалар" style="margin: 18px 0 22px;">
       <a href="/kz/ukrasheniya-iz-barochnogo-zhemchuga.html" class="stone-chip">Барокко інжуі</a>
@@ -1332,10 +1353,18 @@ def generate_kz_shop(products_kz: list) -> str:
       </div>
     </div>
 
+    <h2 class="sr-only">Барлық әшекей бұйымдар</h2>
     <div class="grid" id="grid">
 {all_cards_html}
     </div>
     <div id="catalogError" class="empty-state" hidden style="display:none" aria-hidden="true"></div>
+
+    <section class="wrap shop-seo-editorial" aria-label="Livi Jewelry авторлық әшекей бұйымдары">
+      <h2>Қазақстандық авторлық әшекей бұйымдар — табиғи інжу мен асыл тастар</h2>
+      <p>
+        Livi Jewelry шеберханасында табиғи інжу мен минералдардан қолмен жасалған әшекей бұйымдар, нәзік қазақи әшекей және заманауи ұлттық әшекей рухындағы авторлық үлгілер ұсынылған. Әрбір алқа, сырға, білезік пен жиынтық сыйлық қорабына салынып, Астана, Алматы және бүкіл Қазақстан бойынша жеткізу қызметімен жіберіледі.
+      </p>
+    </section>
 
     <section class="hub-interlink-section" aria-label="Тастар мен стильдер бойынша топтамалар">
       <details class="hub-interlink-accordion">
@@ -2161,8 +2190,9 @@ def build_kz_product_page(pk: dict, all_products_kz: list) -> str:
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
 
   <!-- Schema.org JSON-LD: Product (Merchant Listing) -->
   <script type="application/ld+json">
@@ -2571,8 +2601,9 @@ def generate_kz_service_pages():
   <meta property="og:image" content="{SITE_URL}/assets/icons/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/catalog-pricing.js"></script>
@@ -2639,7 +2670,7 @@ def generate_kz_service_pages():
   <link rel="alternate" hreflang="uz" href="{SITE_URL}/uz/terms.html" />
   <link rel="alternate" hreflang="x-default" href="{SITE_URL}/terms.html" />
   <meta name="robots" content="index, follow">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/catalog-pricing.js"></script>
@@ -2698,7 +2729,7 @@ def generate_kz_service_pages():
   <link rel="alternate" hreflang="uz" href="{SITE_URL}/uz/privacy.html" />
   <link rel="alternate" hreflang="x-default" href="{SITE_URL}/privacy.html" />
   <meta name="robots" content="index, follow">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/scripts/catalog-pricing.js"></script>

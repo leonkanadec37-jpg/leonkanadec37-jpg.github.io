@@ -100,7 +100,7 @@ def render_page(cfg: dict) -> str:
   <title>{e(cfg['title'])}</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="{SITE_URL}{cfg['shop']}">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=6">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
 

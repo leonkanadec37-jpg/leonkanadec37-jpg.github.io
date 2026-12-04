@@ -29,8 +29,10 @@
   <!-- Fonts & Design System -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
+  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="preload" as="image" href="/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp" imagesrcset="/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp 320w, /assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
 
   <!-- Icons & Manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
@@ -904,7 +906,20 @@
   <main class="wrap" style="padding-top: 24px;">
     <div class="collection-header" style="margin-bottom: 20px;">
       <h1 style="font-family: var(--font-serif); font-size: clamp(26px, 3.5vw, 38px); font-weight: 300; line-height: 1.25; margin: 0 0 8px; color: var(--fg);">Барокко інжуі</h1>
-      <p style="font-size: 13.5px; color: #777; line-height: 1.5; margin: 0; max-width: 720px; font-weight: 300;">Қайталанбас табиғи органикалық пішіні бар ірі барокко інжуі қойылған алқалар, тізбектер, білезіктер мен сырғалар. Қалың перламутр қабаты мен премиум жылтыр.</p>
+      <p style="font-size: 13.5px; color: var(--fg-soft); line-height: 1.5; margin: 0; max-width: 720px; font-weight: 300;">Қайталанбас табиғи органикалық пішіні бар ірі барокко інжуі қойылған алқалар, тізбектер, білезіктер мен сырғалар. Қалың перламутр қабаты мен премиум жылтыр.</p>
+      <div class="category-above-fold">
+        <div class="caf-meta">
+          <span class="caf-price">Бағасы 25 000 ₸ бастап</span>
+          <span class="caf-delivery">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>Бүкіл Қазақстан бойынша жеткізу</span>
+          </span>
+        </div>
+        <a class="btn-wa-hero" href="https://wa.me/77054510584?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%C2%AB%D0%91%D0%B0%D1%80%D0%BE%D0%BA%D0%BA%D0%BE%20%D1%96%D0%BD%D0%B6%D1%83%D1%96%C2%BB%20%D1%82%D0%BE%D0%BF%D1%82%D0%B0%D0%BC%D0%B0%D1%81%D1%8B%20%D0%B1%D0%BE%D0%B9%D1%8B%D0%BD%D1%88%D0%B0%20%28%D0%B1%D0%B0%D2%93%D0%B0%D1%81%D1%8B%2025%20000%20%E2%82%B8%20%D0%B1%D0%B0%D1%81%D1%82%D0%B0%D0%BF%29%20%D0%BA%D0%B5%D2%A3%D0%B5%D1%81%20%D0%B0%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96." target="_blank" rel="noopener" data-wa-source="category_hero">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="#25D366" aria-hidden="true"><path d="M16 2.9A13.1 13.1 0 0 0 2.9 16c0 2.3.6 4.5 1.8 6.5L2 30l7.8-2.5A13 13 0 0 0 16 29a13.1 13.1 0 0 0 0-26.2Zm0 23.8c-2.2 0-4.2-.6-6.1-1.8l-.4-.2-4.6 1.5 1.5-4.5-.3-.4a11.1 11.1 0 1 1 9.9 5.4Z"/><path d="M12.3 10.7c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1.1 2.8 1.3 3 .2.4.3.5c.2.3 2 3.2 5 4.3.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.2.2-1.3-.1-.1-.2-.2-.5-.4-.2-.1-1.3-.6-1.5-.6s-.3 0-.5.3c-.2.3-.6.8-.7.9-.1.2-.3.2-.5.1-.2 0-.9-.3-1.7-.8-.6-.3-1.1-.9-1.3-1-.1-.2 0-.4.1-.5.1-.1.3-.3.4-.4.2-.2.3-.3.4-.5.1-.2.1-.3 0-.5-.1-.1-.5-1.1-.7-1.5-.2-.4-.3-.4-.5-.5h-.4Z"/></svg>
+          <span>WhatsApp-қа жазу</span>
+        </a>
+      </div>
     </div>
 
     <!-- Навигация: Тастар мен стильдер -->
@@ -932,10 +947,11 @@
       <a class="stone-chip" href="/kz/koltsa-i-garnitury-iz-kamney.html">Сақиналар мен сәттер</a>
     </nav>
 
+    <h2 class="sr-only">Топтама каталогы</h2>
     <div class="grid" id="grid">
         <article class="card" data-id="prod_01" data-name="Барокко інжу алқасы бар табиғи інжуден жасалған көпқатарлы алқа" data-price="80000" data-category="Necklaces" onclick="if(!event.target.closest('a'))location.href='/kz/product/prod_01.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-naturalnogo-zhemchuga-80000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Барокко інжу алқасы бар табиғи інжуден жасалған көпқатарлы алқа — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-naturalnogo-zhemchuga-80000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp 320w, /assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Барокко інжу алқасы бар табиғи інжуден жасалған көпқатарлы алқа — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/kz/product/prod_01.html" class="card-title-link">Барокко інжу алқасы бар табиғи інжуден жасалған көпқатарлы алқа</a></h3>
@@ -945,7 +961,7 @@
         </article>
         <article class="card" data-id="prod_02" data-name="Табиғи інжу мен тау хрусталінен жасалған алқа (Премиум)" data-price="60000" data-category="Necklaces" onclick="if(!event.target.closest('a'))location.href='/kz/product/prod_02.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-premium-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Табиғи інжу мен тау хрусталінен жасалған алқа (Премиум) — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" fetchpriority="high" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp" srcset="/assets/kole-iz-naturalnogo-zhemchuga-premium-80000-320w.webp 320w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000-400w.webp 400w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000-750w.webp 750w, /assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Табиғи інжу мен тау хрусталінен жасалған алқа (Премиум) — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/kz/product/prod_02.html" class="card-title-link">Табиғи інжу мен тау хрусталінен жасалған алқа (Премиум)</a></h3>
@@ -955,7 +971,7 @@
         </article>
         <article class="card" data-id="prod_04" data-name="Алтын жалатылған тізбек және барокко інжулі білезік" data-price="25000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/kz/product/prod_04.html'">
           <div class="card-img-wrap">
-            <img src="/assets/komplekt-tsep-braslet-40000.webp" srcset="/assets/komplekt-tsep-braslet-40000-400w.webp 400w, /assets/komplekt-tsep-braslet-40000-750w.webp 750w, /assets/komplekt-tsep-braslet-40000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Алтын жалатылған тізбек және барокко інжулі білезік — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/komplekt-tsep-braslet-40000.webp" srcset="/assets/komplekt-tsep-braslet-40000-320w.webp 320w, /assets/komplekt-tsep-braslet-40000-400w.webp 400w, /assets/komplekt-tsep-braslet-40000-750w.webp 750w, /assets/komplekt-tsep-braslet-40000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Алтын жалатылған тізбек және барокко інжулі білезік — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/kz/product/prod_04.html" class="card-title-link">Алтын жалатылған тізбек және барокко інжулі білезік</a></h3>
@@ -965,7 +981,7 @@
         </article>
         <article class="card" data-id="prod_05" data-name="Родий жалатылған тізбек және барокко інжулі білезік" data-price="25000" data-category="Sets" onclick="if(!event.target.closest('a'))location.href='/kz/product/prod_05.html'">
           <div class="card-img-wrap">
-            <img src="/assets/tsep-rodirovannaya-braslet-40000.webp" srcset="/assets/tsep-rodirovannaya-braslet-40000-400w.webp 400w, /assets/tsep-rodirovannaya-braslet-40000-750w.webp 750w, /assets/tsep-rodirovannaya-braslet-40000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Родий жалатылған тізбек және барокко інжулі білезік — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/tsep-rodirovannaya-braslet-40000.webp" srcset="/assets/tsep-rodirovannaya-braslet-40000-320w.webp 320w, /assets/tsep-rodirovannaya-braslet-40000-400w.webp 400w, /assets/tsep-rodirovannaya-braslet-40000-750w.webp 750w, /assets/tsep-rodirovannaya-braslet-40000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Родий жалатылған тізбек және барокко інжулі білезік — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/kz/product/prod_05.html" class="card-title-link">Родий жалатылған тізбек және барокко інжулі білезік</a></h3>
@@ -975,7 +991,7 @@
         </article>
         <article class="card" data-id="prod_22" data-name="Табиғи інжу қосылған «Гранж» авторлық алқасы" data-price="40000" data-category="Necklaces" onclick="if(!event.target.closest('a'))location.href='/kz/product/prod_22.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-granzh-45000.webp" srcset="/assets/kole-granzh-45000-400w.webp 400w, /assets/kole-granzh-45000-750w.webp 750w, /assets/kole-granzh-45000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Табиғи інжу қосылған «Гранж» авторлық алқасы — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-granzh-45000.webp" srcset="/assets/kole-granzh-45000-320w.webp 320w, /assets/kole-granzh-45000-400w.webp 400w, /assets/kole-granzh-45000-750w.webp 750w, /assets/kole-granzh-45000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Табиғи інжу қосылған «Гранж» авторлық алқасы — авторлық қолөнер туындысы, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/kz/product/prod_22.html" class="card-title-link">Табиғи інжу қосылған «Гранж» авторлық алқасы</a></h3>
@@ -985,7 +1001,7 @@
         </article>
         <article class="card" data-id="prod_117" data-name="Колье из бирюзы и натурального барочного жемчуга" data-price="32000" data-category="Necklaces" onclick="if(!event.target.closest('a'))location.href='/kz/product/prod_117.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000.webp" srcset="/assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000-400w.webp 400w, /assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000-750w.webp 750w, /assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из бирюзы и натурального барочного жемчуга — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000.webp" srcset="/assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000-320w.webp 320w, /assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000-400w.webp 400w, /assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000-750w.webp 750w, /assets/kole-iz-biryuzy-i-naturalnogo-barochnogo-zhemchuga-32000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из бирюзы и натурального барочного жемчуга — авторлық қолөнер туындысы, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/kz/product/prod_117.html" class="card-title-link">Колье из бирюзы и натурального барочного жемчуга</a></h3>
@@ -995,7 +1011,7 @@
         </article>
         <article class="card" data-id="prod_119" data-name="Колье из Агата и барочной жемчужины" data-price="32000" data-category="Necklaces" onclick="if(!event.target.closest('a'))location.href='/kz/product/prod_119.html'">
           <div class="card-img-wrap">
-            <img src="/assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000.webp" srcset="/assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000-400w.webp 400w, /assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000-750w.webp 750w, /assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000.webp 1440w" sizes="(max-width: 768px) 50vw, 300px" alt="Колье из Агата и барочной жемчужины — авторлық қолөнер туындысы, Livi Jewelry" loading="eager" decoding="async" width="600" height="800">
+            <img src="/assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000.webp" srcset="/assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000-320w.webp 320w, /assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000-400w.webp 400w, /assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000-750w.webp 750w, /assets/kole-iz-agata-i-barochnoy-zhemchuzhiny-32000.webp 1440w" sizes="(max-width: 768px) calc(50vw - 22px), 300px" alt="Колье из Агата и барочной жемчужины — авторлық қолөнер туындысы, Livi Jewelry" loading="lazy" decoding="async" width="600" height="800">
           </div>
           <div class="body">
             <h3 class="title"><a href="/kz/product/prod_119.html" class="card-title-link">Колье из Агата и барочной жемчужины</a></h3>
@@ -1007,7 +1023,7 @@
 
     <!-- SEO Редакциялық Мәтін -->
     <section class="wrap seo-editorial-section" style="max-width: 860px; margin: 40px auto; padding: 0 16px;">
-      <h2 style="font-family: var(--font-serif); font-size: 26px; font-weight: 400; margin-bottom: 16px; color: var(--gold);">Табиғи барокко інжуінің қасиеті мен құндылығы — Livi Jewelry</h2>
+      <h2 style="font-family: var(--font-serif); font-size: 26px; font-weight: 400; margin-bottom: 16px; color: var(--gold-text);">Табиғи барокко інжуінің қасиеті мен құндылығы — Livi Jewelry</h2>
       <p style="line-height: 1.8; color: var(--muted); margin-bottom: 16px; font-size: 15px;">Барокко інжуі (Baroque Pearl) — табиғаттың өзі жаратқан асимметриялық бірегей пішін. Әрбір інжу түйіршігінің екінші қайталануы дүниеде жоқ.</p>
       <p style="line-height: 1.8; color: var(--muted); margin-bottom: 24px; font-size: 15px;">Біз ірі барокко інжуін алтын және родий жалатылған сапалы фурнитурамен үйлестіреміз. Әр бұйым өлшемі жеке тапсырыспен реттеледі.</p>
     </section>
