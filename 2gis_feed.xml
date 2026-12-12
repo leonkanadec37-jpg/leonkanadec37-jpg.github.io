@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2026-12-13 00:18">
+<yml_catalog date="2026-12-13 00:55">
   <shop>
     <name>Livi Jewelry</name>
     <company>Livi Jewelry — Авторские украшения ручной работы</company>
@@ -790,13 +790,13 @@
       </offer>
       <offer id="prod_108" available="true">
         <name>Комплект из авантюрина</name>
-        <url>https://livijewelry.kz/product/prod_108.html</url>
+        <url>https://livijewelry.kz/product/prod_108.html?v=full</url>
         <price>45000</price>
         <currencyId>KZT</currencyId>
         <categoryId>4</categoryId>
         <picture>https://livijewelry.kz/assets/komplekt-iz-avantyurina-45000.webp</picture>
         <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Эксклюзивный авторский сет: Комплект из авантюрина. Полная стоимость — 45 000 тг. Каждое изделие сета можно приобрести по отдельности или полным комплектом. Украшения выполнены из отборных натуральных минералов и жемчуга с выразительным природным блеском. Гипоаллергенная фурнитура со стойким родированием или позолотой не вызывает раздражения. Подарочная шкатулка Livi Jewelry.]]></description>
+        <description><![CDATA[В комплекте: Колье из авантюрина — 33 000 тг, Серьги из авантюрина — 12 000 тг. Полная стоимость комплекта — 45 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
       </offer>
       <offer id="prod_109" available="true">
         <name>Сотуары с кисточками</name>
