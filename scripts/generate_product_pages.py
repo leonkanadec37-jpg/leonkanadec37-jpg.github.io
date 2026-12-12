@@ -1385,12 +1385,41 @@ def build_static_card_html(product: dict, indent: str = "    ", is_first_row: bo
     )
 
 
+def sort_products_newest_first(products: list) -> list:
+    """Возвращает товары от последних добавленных к самым давно добавленным."""
+    def _key(item):
+        idx, prod = item
+        m = re.search(r"(\d+)", str(prod.get("id") or ""))
+        num = int(m.group(1)) if m else 0
+        return (num, idx)
+
+    return [p for _, p in sorted(enumerate(products), key=_key, reverse=True)]
+
+
 def sync_static_catalogs(products: list):
     """Встраивает статическую HTML-разметку карточек и JSON-LD ItemList в shop.html и index.html для Googlebot без JS."""
+    catalog_products = sort_products_newest_first(products)
+
     # 1. shop.html
     if os.path.exists("shop.html"):
         with open("shop.html", "r", encoding="utf-8") as f:
             shop_html = f.read()
+
+        if catalog_products:
+            first_img = catalog_products[0]["image"].lstrip("/")
+            first_base, _ = os.path.splitext(first_img)
+            preload_tag = (
+                f'<link rel="preload" as="image" href="/{first_base}-320w.webp" '
+                f'imagesrcset="/{first_base}-320w.webp 320w, /{first_base}-400w.webp 400w, '
+                f'/{first_base}-750w.webp 750w, /{first_img} 1440w" '
+                f'imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">'
+            )
+            shop_html = re.sub(
+                r'<link rel="preload" as="image" href="[^"]+"[^>]*fetchpriority="high">',
+                lambda _: preload_tag,
+                shop_html,
+                count=1,
+            )
 
         item_list_ld = {
             "@context": "https://schema.org",
@@ -1417,7 +1446,7 @@ def sync_static_catalogs(products: list):
                         },
                     },
                 }
-                for idx, p in enumerate(products)
+                for idx, p in enumerate(catalog_products)
             ],
         }
         ld_script = f'<script type="application/ld+json" id="shopItemListLd">\n{json.dumps(item_list_ld, ensure_ascii=False, indent=2)}\n  </script>'
@@ -1429,7 +1458,7 @@ def sync_static_catalogs(products: list):
             flags=re.DOTALL,
         )
 
-        cards_block = "\n".join(build_static_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(products))
+        cards_block = "\n".join(build_static_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(catalog_products))
         new_grid = f'<div class="grid" id="grid">\n{cards_block}\n    </div>'
         shop_html = re.sub(
             r'<div class="grid" id="grid">.*?</div>\s*(?=(?:<div id="catalogError"|<section|</main>))',

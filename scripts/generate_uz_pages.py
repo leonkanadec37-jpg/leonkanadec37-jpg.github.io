@@ -1199,11 +1199,25 @@ def generate_uz_index(products_uz: list) -> str:
 """
 
 
+def sort_products_newest_first(products: list) -> list:
+    """Возвращает товары от последних добавленных к самым давно добавленным."""
+    def _key(item):
+        idx, prod = item
+        m = re.search(r"(\d+)", str(prod.get("id") or ""))
+        num = int(m.group(1)) if m else 0
+        return (num, idx)
+
+    return [p for _, p in sorted(enumerate(products), key=_key, reverse=True)]
+
+
 def generate_uz_shop(products_uz: list) -> str:
+    products_uz = sort_products_newest_first(products_uz)
     all_cards_html = "\n".join(build_uz_card_html(p, indent="      ", is_first_row=(idx < 4), priority_high=(idx == 0)) for idx, p in enumerate(products_uz))
     prices_uz = [catalog_price(p) for p in products_uz if catalog_price(p) > 0]
     min_uz = min(prices_uz) if prices_uz else 12000
     min_uz_fmt = f"{min_uz:,}".replace(",", " ")
+    first_img_rel = products_uz[0]["image"].lstrip("/") if products_uz else "assets/kole-iz-naturalnogo-zhemchuga-80000.webp"
+    first_img_base, _ = os.path.splitext(first_img_rel)
 
     item_list_ld = {
         "@context": "https://schema.org",
@@ -1278,7 +1292,7 @@ def generate_uz_shop(products_uz: list) -> str:
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=optional"></noscript>
   <link rel="stylesheet" href="/styles.css?v=6">
   <!-- Preload Mobile LCP Image -->
-  <link rel="preload" as="image" href="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp" imagesrcset="{SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-320w.webp 320w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-400w.webp 400w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000-750w.webp 750w, {SITE_URL}/assets/kole-iz-naturalnogo-zhemchuga-80000.webp 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
+  <link rel="preload" as="image" href="{SITE_URL}/{first_img_base}-320w.webp" imagesrcset="{SITE_URL}/{first_img_base}-320w.webp 320w, {SITE_URL}/{first_img_base}-400w.webp 400w, {SITE_URL}/{first_img_base}-750w.webp 750w, {SITE_URL}/{first_img_rel} 1440w" imagesizes="(max-width: 768px) calc(50vw - 22px), 300px" fetchpriority="high">
 
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
