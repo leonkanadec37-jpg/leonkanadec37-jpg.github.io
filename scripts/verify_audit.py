@@ -1052,24 +1052,36 @@ def run_audit():
     # ---------------------------------------------------------
     by_id = {p["id"]: p for p in products}
 
-    # 49. catalog_pricing: эталонные комплекты и синтетические случаи
+    # 49. catalog_pricing: комплекты из каталога и синтетические случаи
     t49_ok = True
-    expected_benchmarks = {
-        "prod_11": (61000, 45000),
-        "prod_21": (74000, 40000),
-        "prod_18": (74000, 30000),
-        "prod_04": (40000, 25000),
-        "prod_73": (93000, 75000),
+    syn_bundle = {
+        "id": "syn_bundle",
+        "price": 61000,
+        "bundle_options": [
+            {"name": "Полный комплект (Колье + серьги)", "price": 61000, "is_full": True},
+            {"name": "Колье", "price": 45000, "is_full": False},
+            {"name": "Серьги", "price": 16000, "is_full": False},
+        ],
     }
-    for b_id, (exp_full, exp_cat) in expected_benchmarks.items():
-        bp = by_id.get(b_id)
-        if not bp:
-            fail(f"49. Отсутствует эталонный товар {b_id} в products.json")
+    if not has_from_price(syn_bundle) or catalog_price(syn_bundle) != 45000:
+        fail(f"49. Синтетический комплект дал неверный результат: cat={catalog_price(syn_bundle)}, has_from={has_from_price(syn_bundle)}")
+        t49_ok = False
+    live_sets_checked = 0
+    for p in products:
+        if not has_from_price(p):
+            continue
+        non_full_prices = [
+            int(o.get("price", 0))
+            for o in (p.get("bundle_options") or [])
+            if not o.get("is_full") and str(o.get("name") or "").strip() not in PLACEHOLDER_OPTION_NAMES
+        ]
+        if not non_full_prices or catalog_price(p) != max(non_full_prices):
+            fail(f"49. {p.get('id')}: catalog_price={catalog_price(p)} не совпадает с главным предметом {max(non_full_prices) if non_full_prices else None}")
             t49_ok = False
-        else:
-            if int(bp.get("price", 0)) != exp_full or not has_from_price(bp) or catalog_price(bp) != exp_cat:
-                fail(f"49. {b_id}: ожидалось full={exp_full}, cat={exp_cat}, has_from=True; получено full={bp.get('price')}, cat={catalog_price(bp)}, has_from={has_from_price(bp)}")
-                t49_ok = False
+        live_sets_checked += 1
+    if live_sets_checked < 10:
+        fail(f"49. Проверено слишком мало комплектов с реальными bundle_options: {live_sets_checked}")
+        t49_ok = False
     syn_placeholder = {
         "id": "syn_ph",
         "price": 50000,
@@ -1094,7 +1106,7 @@ def run_audit():
         fail(f"49. {e}")
         t49_ok = False
     if t49_ok:
-        ok("49. Задача 008 (catalog_pricing): Эталонные комплекты (prod_11/21/18/04/73), заглушки 70/30 и одиночные товары рассчитываются корректно")
+        ok(f"49. Задача 008 (catalog_pricing): {live_sets_checked} комплектов каталога, синтетические кейсы, заглушки 70/30 и одиночные товары рассчитываются корректно")
 
     # 50. Каталоги RU/KZ/UZ (shop.html, index.html) и ItemList: «от/бастап/dan» + catalog_price
     t50_ok = True

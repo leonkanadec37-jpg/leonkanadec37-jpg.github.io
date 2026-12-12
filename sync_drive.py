@@ -13,6 +13,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
 import re
+import io
 import json
 import shutil
 import argparse
@@ -102,20 +103,34 @@ def compute_diff(fp1, fp2):
 def normalize_title(title):
     return re.sub(r'[\s\W_]+', '', title.lower())
 
-def optimize_image(src_path, dst_path, max_w=1440, max_h=1920, quality=82):
+def _save_optimized_webp(src_path, target, max_w=1440, max_h=1920, quality=82):
+    """Приводит изображение к стандарту каталога (EXIF-ориентация, max 1440x1920, WebP)."""
     with Image.open(src_path) as im:
         im = ImageOps.exif_transpose(im)
         if im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info):
             im = im.convert('RGBA')
         else:
             im = im.convert('RGB')
-        
+
         w, h = im.size
         if w > max_w or h > max_h:
             im.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-        
-        os.makedirs(os.path.dirname(dst_path), exist_ok=True)
-        im.save(dst_path, "WEBP", quality=quality, method=6)
+
+        im.save(target, "WEBP", quality=quality, method=6)
+
+def get_optimized_fingerprint(src_path, max_w=1440, max_h=1920, quality=82):
+    """Fingerprint после конвертации в WebP — устраняет ложные расхождения с assets/*.webp."""
+    try:
+        buf = io.BytesIO()
+        _save_optimized_webp(src_path, buf, max_w=max_w, max_h=max_h, quality=quality)
+        buf.seek(0)
+        return get_image_fingerprint(buf)
+    except Exception:
+        return None
+
+def optimize_image(src_path, dst_path, max_w=1440, max_h=1920, quality=82):
+    os.makedirs(os.path.dirname(dst_path), exist_ok=True)
+    _save_optimized_webp(src_path, dst_path, max_w=max_w, max_h=max_h, quality=quality)
 
 def format_num(n):
     return f"{n:,}".replace(',', ' ')
@@ -135,8 +150,11 @@ def parse_item_info(raw_title):
     raw = raw_title.strip()
     
     # Игнорируем видео и не-товары
-    if 'не товар' in raw.lower() or raw.lower().endswith('.mp4') or 'video' in raw.lower():
+    if 'не товар' in raw.lower() or raw.lower().endswith(('.mp4', '.mov')) or 'video' in raw.lower():
         return None
+
+    # Убираем расширение изображения и лишний суффикс '_' (например, '_.png', '_.heif')
+    raw = re.sub(r'[_\s]*(?:\.(?:jpg|jpeg|png|webp|heic|heif|mpo))?[_\s]*$', '', raw, flags=re.IGNORECASE).strip()
 
     note = ""
     if "под заказ" in raw.lower():
@@ -463,9 +481,6 @@ def generate_rich_description(title, category, price, elements=None, base_desc="
     return desc
 
 def generate_default_bundle_options(title, price, elements=None):
-    clean_title = re.sub(r'\(под заказ\)', '', title, flags=re.I).strip()
-    clean_title = re.sub(r'^(?:комплект|сет|гарнитур)\s*:\s*(?:комплект|сет|гарнитур)?\s*', '', clean_title, flags=re.I).strip()
-    clean_title = re.sub(r'^(?:комплект|сет|гарнитур)\s*:\s*', '', clean_title, flags=re.I).strip()
     if elements and len(elements) > 1:
         elem_names = [e[0] for e in elements]
         total_p = sum(p for _, p in elements)
@@ -473,14 +488,7 @@ def generate_default_bundle_options(title, price, elements=None):
         for name, p in elements:
             opts.append({"name": name, "price": p, "is_full": False})
         return opts
-    
-    main_price = int(price * 0.7)
-    sec_price = price - main_price
-    return [
-        {"name": f"Полный комплект ({clean_title})", "price": price, "is_full": True},
-        {"name": "Основное украшение комплекта", "price": main_price, "is_full": False},
-        {"name": "Дополнительный элемент сета", "price": sec_price, "is_full": False}
-    ]
+    return []
 
 def ensure_product_enriched_fields(p, elements=None):
     pid = p.get('id', 'prod_01')
@@ -514,7 +522,9 @@ def ensure_product_enriched_fields(p, elements=None):
     if is_set:
         b_opts = p.get('bundle_options')
         if not isinstance(b_opts, list) or len(b_opts) < 2:
-            p['bundle_options'] = generate_default_bundle_options(title, price, elements)
+            gen_opts = generate_default_bundle_options(title, price, elements)
+            if gen_opts:
+                p['bundle_options'] = gen_opts
 
     desc = p.get('description', '').strip()
     if len(desc) < 180 or desc.startswith(f"{title} —"):
@@ -735,6 +745,17 @@ def sync_products(drive_url=None, local_folder=None, auto_commit=False, auto_pus
                     duplicate_reason = f"визуально совпадает с {pid} (\"{ep.get('title')}\", diff={diff:.2f})"
                     break
 
+        if not is_duplicate and cand_fp and not force and not src.lower().endswith('.webp'):
+            opt_fp = get_optimized_fingerprint(src)
+            if opt_fp:
+                for pid, (efp, ep) in existing_fps.items():
+                    diff = compute_diff(opt_fp, efp)
+                    if diff < diff_threshold:
+                        is_duplicate = True
+                        matched_prod = ep
+                        duplicate_reason = f"визуально совпадает с {pid} (\"{ep.get('title')}\", webp_diff={diff:.2f})"
+                        break
+
         # 2. Проверка по нормализованному названию и цене (только при отсутствии фото)
         if not is_duplicate and not force and not cand_fp:
             norm_cand = normalize_title(parsed_info['title'])
@@ -755,11 +776,19 @@ def sync_products(drive_url=None, local_folder=None, auto_commit=False, auto_pus
                     break
 
         if is_duplicate and matched_prod:
-            if cand.get('drive_id') and not matched_prod.get('drive_id'):
-                matched_prod['drive_id'] = cand['drive_id']
+            drive_id_updated = False
+            if cand.get('drive_id'):
+                old_did = matched_prod.get('drive_id')
+                used_by_other = any(
+                    p is not matched_prod and p.get('drive_id') == cand['drive_id']
+                    for p in products
+                )
+                if not used_by_other and (not old_did or (drive_url and old_did not in current_drive_ids)):
+                    matched_prod['drive_id'] = cand['drive_id']
+                    drive_id_updated = True
             
             # Актуализируем описание, цены комплекта и заголовок
-            changed = False
+            changed = drive_id_updated
             is_set = len(parsed_info.get('elements', [])) > 1 or parsed_info.get('category') == 'Sets'
             
             # Для сетов - сохраняем отредактированное чистое название, применяем категорию Sets и полную цену
@@ -862,7 +891,9 @@ def sync_products(drive_url=None, local_folder=None, auto_commit=False, auto_pus
             "featured": True
         }
         if cat == 'Sets' or len(parsed_info.get('elements', [])) > 1:
-            new_prod['bundle_options'] = generate_default_bundle_options(title, price, elements=parsed_info.get('elements', []))
+            gen_opts = generate_default_bundle_options(title, price, elements=parsed_info.get('elements', []))
+            if gen_opts:
+                new_prod['bundle_options'] = gen_opts
 
         if cand.get('drive_id'):
             new_prod['drive_id'] = cand['drive_id']
@@ -870,7 +901,7 @@ def sync_products(drive_url=None, local_folder=None, auto_commit=False, auto_pus
         ensure_product_enriched_fields(new_prod, elements=parsed_info.get('elements', []))
 
         products.append(new_prod)
-        existing_fps[new_id] = (cand_fp, new_prod)
+        existing_fps[new_id] = (get_image_fingerprint(dst_path) or cand_fp, new_prod)
         added_count += 1
         print(f"[ADD] Добавлен товар {new_id}: {title} ({price} тг) -> assets/{filename}")
 
@@ -1020,6 +1051,7 @@ def sync_products(drive_url=None, local_folder=None, auto_commit=False, auto_pus
         shutil.rmtree(temp_dir, ignore_errors=True)
 
 if __name__ == "__main__":
+    sys.exit("DEPRECATED: каталог ведётся через Railway Admin")
     parser = argparse.ArgumentParser(description="Синхронизация каталога Livi Jewelry с защитой от дубликатов")
     parser.add_argument("drive_url", nargs="?", default=None, help="Ссылка на папку Google Drive")
     parser.add_argument("--local-folder", default=None, help="Путь к локальной папке с фотографиями")
