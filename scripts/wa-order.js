@@ -1,5 +1,5 @@
 /*!
- * Livi Jewelry — заказ в WhatsApp: единый трекинг конверсий (Google Ads + GA4 + Meta Pixel).
+ * Livi Jewelry — заказ в WhatsApp: единый трекинг конверсий (Google Ads + GA4 + Meta Pixel + OpenAI Ads Pixel).
  *
  * Корзины на сайте нет. Единственная Primary-конверсия Google Ads — клик по ЛЮБОЙ ссылке
  * WhatsApp (кнопка в карточке, sticky-бар, плавающий виджет, шапка, футер, быстрый просмотр).
@@ -33,9 +33,34 @@
     // (иначе будет двойной учёт).
     SEND_GTAG_CONVERSION: true,
     GA4_EVENT: 'generate_lead',
+    OAI_PIXEL_ID: 'SPKj319NoppqgNKDiKSDEr',
+    OAI_SDK_URL: 'https://bzrcdn.openai.com/sdk/oaiq.min.js',
+    OAI_EVENT: 'lead_created',
     CURRENCY: 'KZT',
     DEDUP_MS: 1500
   };
+
+  // Инициализация OpenAI Ads Measurement Pixel на всех страницах сайта (единая точка подключения).
+  (function initOpenAIPixel() {
+    if (!CFG.OAI_PIXEL_ID) return;
+    try {
+      if (!window.oaiq) {
+        var q = function () { q.q.push(arguments); };
+        q.q = [];
+        window.oaiq = q;
+        var j = document.createElement('script');
+        j.async = true;
+        j.src = CFG.OAI_SDK_URL;
+        var f = document.getElementsByTagName('script')[0];
+        if (f && f.parentNode) f.parentNode.insertBefore(j, f);
+        else (document.head || document.documentElement).appendChild(j);
+      }
+      if (!window.__liviOaiPixelInited) {
+        window.__liviOaiPixelInited = true;
+        window.oaiq('init', { pixelId: CFG.OAI_PIXEL_ID });
+      }
+    } catch (e) {}
+  })();
 
   var WA_SELECTOR = 'a[href*="wa.me/"], a[href*="api.whatsapp.com/"], a[href*="web.whatsapp.com/"], a[href^="whatsapp:"]';
   var IG_SELECTOR = 'a[href*="instagram.com"]';
@@ -183,6 +208,13 @@
           lead.content_type = 'product';
         }
         window.fbq('track', 'Lead', lead, { eventID: txId });
+      }
+    } catch (e) {}
+
+    // 5) OpenAI Ads Measurement Pixel («WhatsApp клик (заказ)» → lead_created).
+    try {
+      if (typeof window.oaiq === 'function' && CFG.OAI_EVENT) {
+        window.oaiq('measure', CFG.OAI_EVENT, { type: 'customer_action' }, { event_id: txId });
       }
     } catch (e) {}
   }
