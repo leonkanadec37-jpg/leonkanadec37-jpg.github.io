@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2026-12-16 09:27">
+<yml_catalog date="2026-12-16 09:49">
   <shop>
     <name>Livi Jewelry</name>
     <company>Livi Jewelry — Авторские украшения ручной работы</company>
@@ -374,7 +374,7 @@
         <price>40000</price>
         <currencyId>KZT</currencyId>
         <categoryId>1</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-akva-kvartsa-i-zhemchuga-40000.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-iz-akva-kvartsa-i-zhemchuga-40000-2.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Авторское украшение ручной работы: Колье из аква кварца и жемчуга. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>
