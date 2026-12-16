@@ -14,6 +14,7 @@
 9. Модель продаж «только WhatsApp»: корзины и чекаута нет ни на одной странице (тесты 55–57)
 """
 
+import csv
 import json
 import os
 import re
@@ -1527,7 +1528,55 @@ def run_audit():
     else:
         fail(f"58. Мультифото-галерея: {t58_bad[:6]}")
 
-    EXPECTED_TESTS = 58
+    # 59. OpenAI / ChatGPT товарный фид (openai_feed.csv)
+    t59_bad = []
+    if not os.path.exists("openai_feed.csv"):
+        t59_bad.append("отсутствует openai_feed.csv")
+    else:
+        from generate_openai_feed import FIELDNAMES as OPENAI_FIELDNAMES
+        with open("openai_feed.csv", "r", encoding="utf-8", newline="") as f_oai:
+            reader = csv.DictReader(f_oai)
+            if reader.fieldnames != OPENAI_FIELDNAMES:
+                t59_bad.append("не совпадают заголовки openai_feed.csv")
+            oai_rows = list(reader)
+        if len(oai_rows) != len(products):
+            t59_bad.append(f"строк {len(oai_rows)} != {len(products)}")
+        by_id_oai = {r.get("item_id"): r for r in oai_rows}
+        if len(by_id_oai) != len(oai_rows):
+            t59_bad.append("дубликаты item_id в openai_feed.csv")
+        req_cols = (
+            "item_id", "title", "description", "url", "brand",
+            "seller_name", "image_url", "availability", "price",
+            "target_countries", "store_country",
+        )
+        for p in products:
+            pid = p["id"]
+            row = by_id_oai.get(pid)
+            if not row:
+                t59_bad.append(f"нет товара {pid}")
+                continue
+            for col in req_cols:
+                if not (row.get(col) or "").strip():
+                    t59_bad.append(f"{pid}: пустое поле {col}")
+            exp_price = f"{int(p['price'])}.00 KZT"
+            if row.get("price") != exp_price:
+                t59_bad.append(f"{pid}: price={row.get('price')} != {exp_price}")
+            if row.get("target_countries") != '["KZ"]' or row.get("store_country") != "KZ":
+                t59_bad.append(f"{pid}: некорректный geo ({row.get('target_countries')}, {row.get('store_country')})")
+            rurl = row.get("url", "")
+            if has_from_price(p) and not rurl.endswith("?v=full"):
+                t59_bad.append(f"{pid}: комплект без ?v=full")
+            if not has_from_price(p) and "?v=" in rurl:
+                t59_bad.append(f"{pid}: лишний ?v= у обычного товара")
+            is_arch = bool(p.get("archived")) or not p.get("inStock", True)
+            if is_arch and (row.get("availability") != "out_of_stock" or row.get("is_eligible_search") != "false"):
+                t59_bad.append(f"{pid}: архивный/проданный товар должен быть out_of_stock и is_eligible_search=false")
+    if not t59_bad:
+        ok(f"59. OpenAI / ChatGPT фид: openai_feed.csv содержит {len(products)} товаров в формате OpenAI Commerce (KZT, KZ, полные цены)")
+    else:
+        fail(f"59. OpenAI / ChatGPT фид: {t59_bad[:6]}")
+
+    EXPECTED_TESTS = 59
     if not errors and len(passed) != EXPECTED_TESTS:
         fail(f"Ожидалось {EXPECTED_TESTS} пройденных проверок, фактически PASS: {len(passed)}")
 

@@ -12,6 +12,7 @@ Thumbs.db
 !feeds/2gis_catalog.csv
 !feeds/kaspi_catalog.csv
 !feeds/pinterest_bulk_pins.csv
+!openai_feed.csv
 backups/
 tests/fixtures/*.webp
 tests/fixtures/*.png

@@ -45,6 +45,7 @@ STEPS = [
     ("scripts/generate_kaspi_feed.py", "6/10 Генерация товарного фида и каталога Kaspi.kz"),
     ("scripts/generate_2gis_catalog.py", "7/10 Генерация товарного фида и каталога 2ГИС"),
     ("scripts/generate_pinterest_assets.py", "8/10 Генерация каталога и пинов Pinterest"),
+    ("scripts/generate_openai_feed.py", "8/10 Генерация товарного фида OpenAI / ChatGPT (openai_feed.csv)"),
     ("scripts/generate_sitemap.py", "9/10 Генерация карты сайта sitemap.xml"),
     ("scripts/verify_audit.py", "10/10 Запуск валидации технического аудита и 45 тестов инвариантов"),
 ]
