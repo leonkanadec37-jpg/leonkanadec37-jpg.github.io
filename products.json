@@ -842,7 +842,11 @@
     },
     "inStock": true,
     "featured": true,
-    "drive_id": "1oFCuzIx9OtSgb3ZBmFf6VrJ3CZODYdRF"
+    "drive_id": "1oFCuzIx9OtSgb3ZBmFf6VrJ3CZODYdRF",
+    "images": [
+      "assets/kole-iz-flyuorita-i-tsirkonov-35000.webp",
+      "assets/kole-iz-flyuorita-i-tsirkonov-35000-2.webp"
+    ]
   },
   {
     "id": "prod_21",
