@@ -42,7 +42,7 @@
     "seo_slug": "kole-iz-naturalnogo-zhemchuga-i-gornogo-hrustalya-premium",
     "category": "Necklaces",
     "price": 80000,
-    "image": "assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp",
+    "image": "assets/kole-iz-naturalnogo-zhemchuga-i-gornogo-hrustalya-premium-80000-2.webp",
     "materials": [
       "Натуральный жемчуг",
       "Горный хрусталь",
@@ -65,7 +65,12 @@
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
     "inStock": true,
-    "featured": true
+    "featured": true,
+    "images": [
+      "assets/kole-iz-naturalnogo-zhemchuga-i-gornogo-hrustalya-premium-80000-2.webp",
+      "assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp",
+      "assets/kole-iz-naturalnogo-zhemchuga-i-gornogo-hrustalya-premium-80000-3.webp"
+    ]
   },
   {
     "id": "prod_04",

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2026-12-13 00:55">
+<yml_catalog date="2026-12-16 07:58">
   <shop>
     <name>Livi Jewelry</name>
     <company>Livi Jewelry — Авторские украшения ручной работы</company>
@@ -34,7 +34,7 @@
         <price>80000</price>
         <currencyId>KZT</currencyId>
         <categoryId>1</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-iz-naturalnogo-zhemchuga-i-gornogo-hrustalya-premium-80000-2.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Многослойное колье из натурального жемчуга премиальной селекции и искрящегося граненого горного хрусталя с акцентной подвеской из барочной жемчужины. Игра граней горного хрусталя усиливает перламутровое сияние жемчуга, создавая воздушный праздничный образ. Гипоаллергенная фурнитура не тускнеет и комфортна для чувствительной кожи.]]></description>
       </offer>
