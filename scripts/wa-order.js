@@ -58,6 +58,7 @@
       if (!window.__liviOaiPixelInited) {
         window.__liviOaiPixelInited = true;
         window.oaiq('init', { pixelId: CFG.OAI_PIXEL_ID });
+        window.oaiq('measure', 'page_viewed', { type: 'contents' });
       }
     } catch (e) {}
   })();
@@ -214,7 +215,13 @@
     // 5) OpenAI Ads Measurement Pixel («WhatsApp клик (заказ)» → lead_created).
     try {
       if (typeof window.oaiq === 'function' && CFG.OAI_EVENT) {
-        window.oaiq('measure', CFG.OAI_EVENT, { type: 'customer_action' }, { event_id: txId });
+        var oaiProps = { type: 'customer_action' };
+        if (value) {
+          // OpenAI Pixel API expects integer monetary amount in ISO 4217 minor units (KZT * 100).
+          oaiProps.amount = Math.round(value * 100);
+          oaiProps.currency = CFG.CURRENCY;
+        }
+        window.oaiq('measure', CFG.OAI_EVENT, oaiProps, { event_id: txId });
       }
     } catch (e) {}
   }
