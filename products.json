@@ -684,7 +684,7 @@
     "seo_slug": "ukrashenie-sotuar-iz-agata-i-granata",
     "category": "Lariats",
     "price": 36000,
-    "image": "assets/ukrashenie-sotuar-iz-agata-i-granata-36000.webp",
+    "image": "assets/ukrashenie-sotuar-iz-agata-i-granata-36000-2.webp",
     "materials": [
       "Натуральный агат",
       "Натуральный гранат",
@@ -708,7 +708,12 @@
     },
     "inStock": true,
     "featured": true,
-    "drive_id": "1N8ypvM0U3s4r7zamH7SetK7iMdKEDnQQ"
+    "drive_id": "1N8ypvM0U3s4r7zamH7SetK7iMdKEDnQQ",
+    "images": [
+      "assets/ukrashenie-sotuar-iz-agata-i-granata-36000-2.webp",
+      "assets/ukrashenie-sotuar-iz-agata-i-granata-36000.webp",
+      "assets/ukrashenie-sotuar-iz-agata-i-granata-36000-3.webp"
+    ]
   },
   {
     "id": "prod_18",
