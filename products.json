@@ -2410,9 +2410,11 @@
       "clasp": "Ювелирный карабин с удлинителем",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": true,
+    "inStock": false,
     "featured": true,
-    "drive_id": "1ued2_q5ZHZvZMyvFF_x8IJe_ytIzpXWf"
+    "drive_id": "1ued2_q5ZHZvZMyvFF_x8IJe_ytIzpXWf",
+    "archived": true,
+    "archived_at": "2026-12-17"
   },
   {
     "id": "prod_79",
