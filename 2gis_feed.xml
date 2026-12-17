@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2026-12-17 14:43">
+<yml_catalog date="2026-12-17 14:44">
   <shop>
     <name>Livi Jewelry</name>
     <company>Livi Jewelry — Авторские украшения ручной работы</company>
@@ -68,7 +68,7 @@
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Изысканный многорядный браслет из отборного натурального малахита глубокого изумрудного оттенка с неповторимым природным ленточным рисунком. Дополнен золотистыми бусинами-акцентами и регулируемой застежкой. Малахит приятно охлаждает кожу и привлекает взгляды своим насыщенным зеленым узором. Браслет идеально сочетается как с повседневным гардеробом, так и с вечерними нарядами.]]></description>
       </offer>
-      <offer id="prod_07" available="true">
+      <offer id="prod_07" available="false">
         <name>Булавка из аметиста и жемчуга, браслет, кольцо</name>
         <url>https://livijewelry.kz/product/prod_07.html?v=full</url>
         <price>74000</price>
