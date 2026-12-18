@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE yml_catalog SYSTEM "shops.dtd">
-<yml_catalog date="2026-12-17 15:28">
+<yml_catalog date="2026-12-18 22:04">
   <shop>
     <name>Livi Jewelry</name>
     <company>Livi Jewelry — Авторские украшения ручной работы</company>
@@ -35,6 +35,8 @@
         <currencyId>KZT</currencyId>
         <categoryId>1</categoryId>
         <picture>https://livijewelry.kz/assets/kole-iz-naturalnogo-zhemchuga-i-gornogo-hrustalya-premium-80000-2.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-iz-naturalnogo-zhemchuga-premium-80000.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-iz-naturalnogo-zhemchuga-i-gornogo-hrustalya-premium-80000-3.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Многослойное колье из натурального жемчуга премиальной селекции и искрящегося граненого горного хрусталя с акцентной подвеской из барочной жемчужины. Игра граней горного хрусталя усиливает перламутровое сияние жемчуга, создавая воздушный праздничный образ. Гипоаллергенная фурнитура не тускнеет и комфортна для чувствительной кожи.]]></description>
       </offer>
@@ -67,16 +69,6 @@
         <picture>https://livijewelry.kz/assets/braslet-iz-malakhita-25000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Изысканный многорядный браслет из отборного натурального малахита глубокого изумрудного оттенка с неповторимым природным ленточным рисунком. Дополнен золотистыми бусинами-акцентами и регулируемой застежкой. Малахит приятно охлаждает кожу и привлекает взгляды своим насыщенным зеленым узором. Браслет идеально сочетается как с повседневным гардеробом, так и с вечерними нарядами.]]></description>
-      </offer>
-      <offer id="prod_07" available="false">
-        <name>Булавка из аметиста и жемчуга, браслет, кольцо</name>
-        <url>https://livijewelry.kz/product/prod_07.html?v=full</url>
-        <price>74000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>4</categoryId>
-        <picture>https://livijewelry.kz/assets/garnitur-iz-ametista-i-zhemchuga-40000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[В комплекте: Булавка из аметиста и жемчуга — 40 000 тг, Браслет — 20 000 тг, Кольцо — 14 000 тг. Полная стоимость комплекта — 74 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Аристократичный комплект ручной работы, объединяющий глубокий фиолетовый аметист и мягкий перламутровый жемчуг. Дизайнерская булавка станет акцентом на лацкане пиджака, пальто или шарфе, а браслет и кольцо завершат цельный образ. Надежная гипоаллергенная фурнитура.]]></description>
       </offer>
       <offer id="prod_08" available="true">
         <name>Колье «Лапы» из натурального жемчуга</name>
@@ -128,16 +120,6 @@
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из жемчуга Майорка — 35 000 тг, Серьги — 10 000 тг. Полная стоимость комплекта — 45 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Классический комплект из органического жемчуга Майорка безупречной сферической формы с сияющим люстром. Идеальный выбор для свадебного торжества, юбилея или элегантного вечернего выхода. Серьги с английским замком надежно фиксируются в мочке уха.]]></description>
       </offer>
-      <offer id="prod_14" available="false">
-        <name>Колье из коралла и яшмы, браслет, серьги</name>
-        <url>https://livijewelry.kz/product/prod_14.html?v=full</url>
-        <price>60000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>4</categoryId>
-        <picture>https://livijewelry.kz/assets/komplekt-iz-koralla-i-yashmy-40000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[В комплекте: Колье из коралла и яшмы — 40 000 тг, Браслет — 10 000 тг, Серьги — 10 000 тг. Полная стоимость комплекта — 60 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Живописный этнический сет, объединяющий теплый терракотовый коралл и фактурную пейзажную яшму. Изделия несут мощную природную энергетику тепла и солнца, превосходно дополняя льняные, шелковые и шерстяные наряды. Серьги и браслет доступны отдельно.]]></description>
-      </offer>
       <offer id="prod_15" available="true">
         <name>Колье из розового кварца и жемчуга, серьги</name>
         <url>https://livijewelry.kz/product/prod_15.html?v=full</url>
@@ -165,6 +147,8 @@
         <currencyId>KZT</currencyId>
         <categoryId>5</categoryId>
         <picture>https://livijewelry.kz/assets/ukrashenie-sotuar-iz-agata-i-granata-36000-4.webp</picture>
+        <picture>https://livijewelry.kz/assets/ukrashenie-sotuar-iz-agata-i-granata-36000-5.webp</picture>
+        <picture>https://livijewelry.kz/assets/ukrashenie-sotuar-iz-agata-i-granata-36000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Длинное акцентное украшение-сотуар ручной работы из натурального граненого граната винного оттенка и черного бархатного агата с изящной шелковистой кистью. Сотуар визуально удлиняет силуэт, создавая элегантный французский шик в стиле ар-деко. Можно носить длинной ниспадающей нитью поверх водолазки, завязать узлом или обернуть вокруг шеи в два яруса. Гипоаллергенная фурнитура.]]></description>
       </offer>
@@ -195,6 +179,7 @@
         <currencyId>KZT</currencyId>
         <categoryId>1</categoryId>
         <picture>https://livijewelry.kz/assets/kole-iz-flyuorita-i-tsirkonov-35000.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-iz-flyuorita-i-tsirkonov-35000-2.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Утонченное авторское колье ручной работы из натурального полупрозрачного флюорита аквамариновых и лавандовых оттенков с сияющими вставками из цирконов. Камни флюорита обладают удивительной внутренней игрой света, которая при движении создает нежное свечение. Идеально для легких летних платьев, романтических выходов и подарка близкому человеку. Родиевое покрытие защищает от потемнения.]]></description>
       </offer>
@@ -237,16 +222,6 @@
         <picture>https://livijewelry.kz/assets/kole-iz-zhemchuga-i-lazurita-40000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Изысканное колье ручной работы из натурального перламутрового жемчуга и благородного ультрамаринового лазурита с золотистыми искрами природного пирита. Контраст глубокого королевского синего и теплого белого перламутра придает изделию царственную выразительность. Прекрасно гармонирует с монохромной одеждой, денимом и шелком. Надежный ювелирный тросик и гипоаллергенная фурнитура. Бесплатная регулировка посадки по вашим меркам.]]></description>
-      </offer>
-      <offer id="prod_25" available="false">
-        <name>Колье из граната и жемчуга</name>
-        <url>https://livijewelry.kz/product/prod_25.html</url>
-        <price>40000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>1</categoryId>
-        <picture>https://livijewelry.kz/assets/granata-i-zhemchuga-40000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Авторское колье ручной работы из натурального граната и отборного жемчуга с выразительным контрастом оттенков. Бордово-винные грани граната красиво чередуются с нежным молочно-белым перламутром, подчеркивая женственность и изящество шеи. Украшение легко адаптируется под повседневный и праздничный стиль. Замок из гипоаллергенного сплава не темнеет и не вызывает раздражения.]]></description>
       </offer>
       <offer id="prod_26" available="true">
         <name>Колье с бирюзой и серьги</name>
@@ -297,16 +272,6 @@
         <picture>https://livijewelry.kz/assets/komplekt-kole-iz-naturalnykh-kamney-braslet-38000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из натуральных камней — 26 000 тг, Браслет — 12 000 тг. Полная стоимость комплекта — 38 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
-      </offer>
-      <offer id="prod_31" available="false">
-        <name>Колье из яшмы и браслет</name>
-        <url>https://livijewelry.kz/product/prod_31.html?v=full</url>
-        <price>46000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>4</categoryId>
-        <picture>https://livijewelry.kz/assets/komplekt-kole-iz-yashmy-braslet-46000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[В комплекте: Колье из яшмы — 34 000 тг, браслет — 12 000 тг. Полная стоимость комплекта — 46 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
       </offer>
       <offer id="prod_33" available="true">
         <name>Колье, браслет и серьги из натуральных камней</name>
@@ -375,6 +340,8 @@
         <currencyId>KZT</currencyId>
         <categoryId>1</categoryId>
         <picture>https://livijewelry.kz/assets/kole-iz-akva-kvartsa-i-zhemchuga-40000-2.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-iz-akva-kvartsa-i-zhemchuga-40000.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-iz-akva-kvartsa-i-zhemchuga-40000-3.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Авторское украшение ручной работы: Колье из аква кварца и жемчуга. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>
@@ -407,16 +374,6 @@
         <picture>https://livijewelry.kz/assets/kole-iz-zhemchuga-i-gornogo-khrustalya-sergi-69000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из жемчуга и горного хрусталя — 53 000 тг, Серьги — 16 000 тг. Полная стоимость комплекта — 69 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
-      </offer>
-      <offer id="prod_64" available="false">
-        <name>Колье из Агата и браслет</name>
-        <url>https://livijewelry.kz/product/prod_64.html?v=full</url>
-        <price>47000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>4</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-agata-i-braslet-47000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[В комплекте: Колье из Агата — 35 000 тг, Браслет — 12 000 тг. Полная стоимость комплекта — 47 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
       </offer>
       <offer id="prod_65" available="true">
         <name>Колье из натурального жемчуга</name>
@@ -478,26 +435,6 @@
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Авторское украшение ручной работы: Колье из граната и чешского стекла. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>
-      <offer id="prod_71" available="false">
-        <name>Колье из жемчуга Майорка и ювелирного стекла</name>
-        <url>https://livijewelry.kz/product/prod_71.html</url>
-        <price>34000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>1</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-34000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Авторское украшение ручной работы: Колье из жемчуга Майорка и ювелирного стекла. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
-      </offer>
-      <offer id="prod_72" available="false">
-        <name>Колье из жемчуга Майорка и ювелирного стекла, серьги</name>
-        <url>https://livijewelry.kz/product/prod_72.html?v=full</url>
-        <price>49000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>4</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[В комплекте: Колье из жемчуга Майорка и ювелирного стекла — 35 000 тг, Серьги — 14 000 тг. Полная стоимость комплекта — 49 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
-      </offer>
       <offer id="prod_73" available="true">
         <name>Колье из натурального жемчуга и серьги</name>
         <url>https://livijewelry.kz/product/prod_73.html?v=full</url>
@@ -528,36 +465,6 @@
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье из чешского стекла Бургундия — 50 000 тг, Серьги — 14 000 тг. Полная стоимость комплекта — 64 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
       </offer>
-      <offer id="prod_77" available="false">
-        <name>Колье из жемчуга Майорка и ювелирного стекла, серьги</name>
-        <url>https://livijewelry.kz/product/prod_77.html?v=full</url>
-        <price>49000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>4</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-sergi-49000-1.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[В комплекте: Колье из жемчуга Майорка и ювелирного стекла — 35 000 тг, Серьги — 14 000 тг. Полная стоимость комплекта — 49 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
-      </offer>
-      <offer id="prod_78" available="false">
-        <name>Колье из жемчуга Майорка и ювелирного стекла</name>
-        <url>https://livijewelry.kz/product/prod_78.html</url>
-        <price>35000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>1</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-zhemchuga-mayorka-i-yuvelirnogo-stekla-35000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Авторское украшение ручной работы: Колье из жемчуга Майорка и ювелирного стекла. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
-      </offer>
-      <offer id="prod_79" available="false">
-        <name>Колье из лунного камня и жемчуга Майорка, кольцо</name>
-        <url>https://livijewelry.kz/product/prod_79.html?v=full</url>
-        <price>51000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>4</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-lunnogo-kamnya-i-zhemchuga-mayorka-koltso-51000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[В комплекте: Колье из лунного камня и жемчуга Майорка — 35 000 тг, Кольцо — 16 000 тг. Полная стоимость комплекта — 51 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
-      </offer>
       <offer id="prod_81" available="true">
         <name>Сотуар из чешского стекла</name>
         <url>https://livijewelry.kz/product/prod_81.html</url>
@@ -567,16 +474,6 @@
         <picture>https://livijewelry.kz/assets/sotuar-iz-cheshskogo-stekla-30000.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Авторское украшение ручной работы: Сотуар из чешского стекла. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
-      </offer>
-      <offer id="prod_82" available="false">
-        <name>Сотуар из авантюрина</name>
-        <url>https://livijewelry.kz/product/prod_82.html</url>
-        <price>40000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>5</categoryId>
-        <picture>https://livijewelry.kz/assets/sotuar-iz-avantyurina-40000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Авторское украшение ручной работы: Сотуар из авантюрина. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>
       <offer id="prod_83" available="true">
         <name>Кольцо</name>
@@ -708,16 +605,6 @@
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[В комплекте: Колье Цветная Яшма — 35 000 тг, Браслет — 16 000 тг. Полная стоимость комплекта — 51 000 тг. Каждое изделие можно приобрести по отдельности или полным сетом. Изысканный авторский комплект ручной работы из отборных натуральных камней. Стойкая гипоаллергенная фурнитура комфортна для чувствительной кожи и не темнеет. Фирменная подарочная упаковка Livi Jewelry.]]></description>
       </offer>
-      <offer id="prod_100" available="false">
-        <name>Колье из лунного камня и жемчуга</name>
-        <url>https://livijewelry.kz/product/prod_100.html</url>
-        <price>36000</price>
-        <currencyId>KZT</currencyId>
-        <categoryId>1</categoryId>
-        <picture>https://livijewelry.kz/assets/kole-iz-lunnogo-kamnya-i-zhemchuga-36000.webp</picture>
-        <vendor>Livi Jewelry</vendor>
-        <description><![CDATA[Авторское украшение ручной работы: Колье из лунного камня и жемчуга. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
-      </offer>
       <offer id="prod_101" available="true">
         <name>Гальяно в черном цвете</name>
         <url>https://livijewelry.kz/product/prod_101.html</url>
@@ -775,6 +662,7 @@
         <currencyId>KZT</currencyId>
         <categoryId>1</categoryId>
         <picture>https://livijewelry.kz/assets/kole-galyano-kholodnyy-led-60000.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-galyano-kholodnyy-led-60000-2.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Авторское украшение ручной работы: Колье Гальяно «Холодный лёд». Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>
@@ -785,6 +673,7 @@
         <currencyId>KZT</currencyId>
         <categoryId>1</categoryId>
         <picture>https://livijewelry.kz/assets/mnogoryadnoe-kole-iz-zhemchuga-mayorka-50000.webp</picture>
+        <picture>https://livijewelry.kz/assets/mnogoryadnoe-kole-iz-zhemchuga-mayorka-50000-2.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Авторское украшение ручной работы: Многорядное Колье из жемчуга Майорка. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>
@@ -895,6 +784,7 @@
         <currencyId>KZT</currencyId>
         <categoryId>1</categoryId>
         <picture>https://livijewelry.kz/assets/kole-iz-zhemchuga-mayorka-i-gornogo-khrustalya-35000.webp</picture>
+        <picture>https://livijewelry.kz/assets/kole-iz-zhemchuga-mayorka-i-gornogo-khrustalya-35000-2.webp</picture>
         <vendor>Livi Jewelry</vendor>
         <description><![CDATA[Авторское украшение ручной работы: Колье из жемчуга Майорка и горного хрусталя. Выполнено из отборных натуральных минералов высокого качества селекции с природным сиянием и неповторимой текстурой. Гипоаллергенная ювелирная фурнитура со стойким защитным покрытием не темнеет и безопасна для чувствительной кожи. Быстрая бережная доставка по Казахстану. Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry.]]></description>
       </offer>

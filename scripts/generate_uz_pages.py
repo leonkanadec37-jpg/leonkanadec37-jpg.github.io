@@ -859,6 +859,7 @@ def generate_uz_index(products_uz: list) -> str:
                 "sameAs": [
                     "https://www.instagram.com/livi_jwl/",
                     "https://maps.app.goo.gl/yrLFpFFKjz9kE1GHA",
+                    "https://2gis.kz/astana/firm/70000001118796596",
                     "https://wa.me/77054510584"
                 ],
                 "openingHoursSpecification": [{

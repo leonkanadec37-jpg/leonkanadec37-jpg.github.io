@@ -74,7 +74,11 @@ def generate():
     # 2. Подготовка строк для CSV
     csv_rows = []
 
+    active_count = 0
     for p in products:
+        if p.get("archived") or not p.get("inStock", True):
+            continue
+
         p_id = p.get("id", "")
         title = clean_text(p.get("title", ""))
         price = p.get("price", 0)
@@ -83,15 +87,24 @@ def generate():
         cat_id = cat_info["id"]
         cat_name = cat_info["name"]
 
-        raw_img = p.get("image", "").lstrip("/")
-        image_url = f"{SITE_URL}/{raw_img}" if raw_img else ""
+        raw_imgs = []
+        primary_img = p.get("image", "").lstrip("/")
+        if primary_img:
+            raw_imgs.append(primary_img)
+        for extra in p.get("images") or []:
+            cleaned = str(extra).lstrip("/")
+            if cleaned and cleaned not in raw_imgs:
+                raw_imgs.append(cleaned)
+        image_urls = [f"{SITE_URL}/{img}" for img in raw_imgs]
+        image_url = image_urls[0] if image_urls else ""
+
         suffix = "?v=full" if has_from_price(p) else ""
         product_url = f"{SITE_URL}/product/{p_id}.html{suffix}"
 
         description = clean_text(p.get("description", ""))
-        in_stock = p.get("inStock", True)
-        avail_str_yml = "true" if in_stock else "false"
-        avail_str_csv = "в наличии" if in_stock else "под заказ"
+        is_preorder = "под заказ" in title.lower()
+        avail_str_yml = "true"
+        avail_str_csv = "под заказ" if is_preorder else "в наличии"
 
         # Добавляем в YML
         yml_lines.append(f'      <offer id="{p_id}" available="{avail_str_yml}">')
@@ -100,8 +113,8 @@ def generate():
         yml_lines.append(f'        <price>{price}</price>')
         yml_lines.append('        <currencyId>KZT</currencyId>')
         yml_lines.append(f'        <categoryId>{cat_id}</categoryId>')
-        if image_url:
-            yml_lines.append(f'        <picture>{image_url}</picture>')
+        for img_url in image_urls:
+            yml_lines.append(f'        <picture>{img_url}</picture>')
         yml_lines.append('        <vendor>Livi Jewelry</vendor>')
         yml_lines.append(f'        <description><![CDATA[{description}]]></description>')
         yml_lines.append('      </offer>')
@@ -118,6 +131,7 @@ def generate():
             "vendor": "Livi Jewelry",
             "availability": avail_str_csv,
         })
+        active_count += 1
 
     yml_lines.append('    </offers>')
     yml_lines.append('  </shop>')
@@ -126,7 +140,7 @@ def generate():
     # Запись YML
     with open(OUTPUT_YML, "w", encoding="utf-8") as f:
         f.write("\n".join(yml_lines) + "\n")
-    print(f"Успешно сгенерирован YML: {OUTPUT_YML} ({len(products)} товаров)")
+    print(f"Успешно сгенерирован YML: {OUTPUT_YML} ({active_count} активных товаров из {len(products)})")
 
     # Запись CSV (UTF-8-SIG для корректного открытия в Excel)
     fieldnames = ["name", "price", "currency", "category", "url", "picture", "description", "vendor", "availability"]
