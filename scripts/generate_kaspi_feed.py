@@ -26,6 +26,7 @@ os.makedirs("feeds", exist_ok=True)
 COMPANY_NAME = "Livi Jewelry"
 MERCHANT_ID = os.environ.get("KASPI_MERCHANT_ID", "30485133")
 DEFAULT_STORE_ID = os.environ.get("KASPI_STORE_ID", "PP1")
+DEFAULT_STOCK_COUNT = int(os.environ.get("KASPI_DEFAULT_STOCK", "1"))
 
 # Компенсация комиссии маркетплейса Kaspi (по умолчанию +15% с округлением до 500 тенге)
 KASPI_COMMISSION_MARKUP = float(os.environ.get("KASPI_COMMISSION_MARKUP", "1.15"))
@@ -114,13 +115,14 @@ def generate_kaspi_xml(products: list, output_file: str = OUTPUT_XML):
 
         available_str = "yes" if in_stock else "no"
         preorder_days = 5 if preorder_flag else 0
+        stock_count = int(p.get("stockCount") or DEFAULT_STOCK_COUNT) if in_stock else 0
 
         xml_lines.append(f'    <offer sku="{sku}">')
         xml_lines.append(f'      <model>{title}</model>')
         xml_lines.append(f'      <brand>{escape(COMPANY_NAME)}</brand>')
         xml_lines.append('      <availabilities>')
         xml_lines.append(
-            f'        <availability available="{available_str}" storeId="{DEFAULT_STORE_ID}" preOrder="{preorder_days}"/>'
+            f'        <availability available="{available_str}" storeId="{DEFAULT_STORE_ID}" preOrder="{preorder_days}" stockCount="{stock_count}"/>'
         )
         xml_lines.append('      </availabilities>')
         xml_lines.append(f'      <price>{price_val}</price>')
