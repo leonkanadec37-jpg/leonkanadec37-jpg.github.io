@@ -58,7 +58,33 @@
       if (!window.__liviOaiPixelInited) {
         window.__liviOaiPixelInited = true;
         window.oaiq('init', { pixelId: CFG.OAI_PIXEL_ID });
-        window.oaiq('measure', 'page_viewed', { type: 'contents' });
+
+        // Передаём описание реально открытой страницы, а не пустой контейнер.
+        // Для карточки товара дополнительно фиксируем стандартный contents_viewed.
+        var pagePath = window.location.pathname || '/';
+        window.oaiq('measure', 'page_viewed', {
+          type: 'contents',
+          contents: [{
+            id: pagePath,
+            name: document.title || 'Livi Jewelry',
+            content_type: 'page'
+          }]
+        });
+
+        var productContext = window.LIVI_WA_CONTEXT;
+        if (productContext && typeof productContext.getItem === 'function') {
+          var viewedItem = productContext.getItem() || {};
+          if (viewedItem.id) {
+            window.oaiq('measure', 'contents_viewed', {
+              type: 'contents',
+              contents: [{
+                id: viewedItem.id,
+                name: viewedItem.name || viewedItem.id,
+                content_type: 'product'
+              }]
+            });
+          }
+        }
       }
     } catch (e) {}
   })();
