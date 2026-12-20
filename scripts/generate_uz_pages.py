@@ -1017,6 +1017,10 @@ def generate_uz_index(products_uz: list) -> str:
     <div class="home-trust-item"><span>SDEK 1–3 kun</span></div>
     <span class="home-trust-dot">·</span>
     <div class="home-trust-item"><span>Kaspi / Xalqaro to‘lov</span></div>
+    <span class="home-trust-dot">·</span>
+    <div class="home-trust-item"><span>12 000 ₸ dan</span></div>
+    <span class="home-trust-dot">·</span>
+    <div class="home-trust-item"><span>14 kun qaytarish</span></div>
   </div>
 
   <section class="section-category-tiles">
@@ -1396,7 +1400,7 @@ def generate_uz_shop(products_uz: list) -> str:
         <span class="caf-price">Narxi {min_uz_fmt} ₸ dan</span>
         <span class="caf-delivery">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-          <span>Qozogʻiston va Oʻzbekiston boʻylab yetkazib berish</span>
+          <span>Qozogʻiston va Oʻzbekiston boʻylab yetkazib berish · 14 kun qaytarish</span>
         </span>
       </div>
       <a class="btn-wa-hero" href="https://wa.me/77054510584?text=Assalomu%20alaykum!%20Livi%20Jewelry%20taqinchoqlari%20bo%CA%BByicha%20maslahat%20olmoqchiman." target="_blank" rel="noopener" data-wa-source="category_hero">

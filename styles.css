@@ -4722,11 +4722,11 @@ main.wrap > h1 {
 }
 @media (max-width: 640px) {
   .home-trust-strip {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    padding: 10px 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px 12px;
     font-size: 11px;
-    gap: 6px;
+    gap: 4px 12px;
     overflow-x: auto;
     scrollbar-width: none;
   }

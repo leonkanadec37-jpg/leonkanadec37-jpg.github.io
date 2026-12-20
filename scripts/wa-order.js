@@ -89,7 +89,76 @@
     } catch (e) {}
   })();
 
-  var WA_SELECTOR = 'a[href*="wa.me/"], a[href*="api.whatsapp.com/"], a[href*="web.whatsapp.com/"], a[href^="whatsapp:"]';
+  // ---- Код источника трафика (ref) для текста сообщения WhatsApp ----
+  var REF_KEY = 'livi_wa_ref';
+  var REF_TTL_MS = 30 * 24 * 3600 * 1000;
+  var REF_BY_SOURCE = {
+    google: 'gads', googleads: 'gads', adwords: 'gads', gads: 'gads',
+    meta: 'meta', facebook: 'meta', fb: 'meta', instagram: 'meta', ig: 'meta',
+    openai: 'oai', chatgpt: 'oai', oai: 'oai',
+    tiktok: 'tt', tt: 'tt'
+  };
+
+  function detectRef(search) {
+    var p;
+    try { p = new URLSearchParams(search); } catch (e) { return ''; }
+    var src = String(p.get('utm_source') || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (src && REF_BY_SOURCE[src]) return REF_BY_SOURCE[src];
+    if (p.get('gclid') || p.get('gbraid') || p.get('wbraid')) return 'gads';
+    if (p.get('fbclid')) return 'meta';
+    if (src) return src.slice(0, 12); // неизвестный источник — как есть, коротко
+    return '';
+  }
+
+  var memRef = '';
+  function storeGet() {
+    try {
+      var raw = window.localStorage.getItem(REF_KEY) || window.sessionStorage.getItem(REF_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.ref && Date.now() - o.ts < REF_TTL_MS) return o.ref;
+      }
+    } catch (e) {}
+    return memRef;
+  }
+  function storeSet(ref) {
+    memRef = ref;
+    var v = JSON.stringify({ ref: ref, ts: Date.now() });
+    try { window.localStorage.setItem(REF_KEY, v); } catch (e) {}
+    try { window.sessionStorage.setItem(REF_KEY, v); } catch (e) {}
+  }
+
+  // Платный заход перезаписывает сохранённый код; заход без меток (органика) его не стирает.
+  (function captureRef() {
+    var r = detectRef(window.location.search);
+    if (r) storeSet(r);
+  })();
+
+  function currentRef() { return storeGet(); }
+
+  function withRef(href) {
+    var ref = currentRef();
+    if (!ref || /ref%3A/i.test(href)) return href;
+    var tag = encodeURIComponent('ref: ' + ref);
+    var nl = '%0A%0A';
+    var m = href.match(/^([^#]*?[?&]text=)([^&#]*)(.*)$/);
+    if (m) return m[1] + m[2] + nl + tag + m[3];
+    var hash = '';
+    var h = href.indexOf('#');
+    if (h >= 0) { hash = href.slice(h); href = href.slice(0, h); }
+    return href + (href.indexOf('?') >= 0 ? '&' : '?') + 'text=' + tag + hash;
+  }
+
+  function applyRef(a) {
+    try {
+      var cur = a.getAttribute('href');
+      if (!cur || /^whatsapp:/i.test(cur)) return;
+      var next = withRef(cur);
+      if (next !== cur) a.setAttribute('href', next);
+    } catch (e) {}
+  }
+
+  var WA_SELECTOR ='a[href*="wa.me/"], a[href*="api.whatsapp.com/"], a[href*="web.whatsapp.com/"], a[href^="whatsapp:"]';
   var IG_SELECTOR = 'a[href*="instagram.com"]';
 
   function toAmount(v) {
@@ -191,6 +260,7 @@
         var ga = {
           method: 'whatsapp',
           lead_source: source,
+          wa_ref: currentRef() || 'org',
           currency: CFG.CURRENCY,
           transport_type: 'beacon'
         };
@@ -216,6 +286,7 @@
         wa_value: value || 0,
         wa_currency: CFG.CURRENCY,
         wa_source: source,
+        wa_ref: currentRef() || 'org',
         wa_item_id: item.id,
         wa_item_name: item.name,
         wa_item_sku: item.sku,
@@ -270,6 +341,7 @@
     var a = t.closest(WA_SELECTOR);
     if (a) {
       ensureNewTab(a);
+      applyRef(a);
       trackWhatsApp(a);
       return;
     }
@@ -283,7 +355,7 @@
 
   function normalizeAll() {
     var links = document.querySelectorAll(WA_SELECTOR);
-    for (var i = 0; i < links.length; i++) ensureNewTab(links[i]);
+    for (var i = 0; i < links.length; i++) { ensureNewTab(links[i]); applyRef(links[i]); }
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', normalizeAll);
@@ -294,8 +366,11 @@
   window.LiviWA = {
     config: CFG,
     href: function (text) {
-      return 'https://wa.me/' + CFG.PHONE + (text ? '?text=' + encodeURIComponent(text) : '');
+      return withRef('https://wa.me/' + CFG.PHONE + (text ? '?text=' + encodeURIComponent(text) : ''));
     },
+    ref: currentRef,
+    withRef: withRef,
+    detectRef: detectRef,
     track: trackWhatsApp
   };
 })();

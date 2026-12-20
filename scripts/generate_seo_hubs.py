@@ -38,17 +38,17 @@ def render_category_above_fold(lang: str, min_price: int, collection_name: str, 
     min_fmt = f"{int(min_price):,}".replace(",", " ")
     if lang == "kk":
         price_text = price_prefix or f"Бағасы {min_fmt} ₸ бастап"
-        delivery_text = "Бүкіл Қазақстан бойынша жеткізу"
+        delivery_text = "Бүкіл Қазақстан бойынша жеткізу · 14 күн қайтару"
         btn_text = "WhatsApp-қа жазу"
         msg = f"Сәлеметсіз бе! «{collection_name}» топтамасы бойынша (бағасы {min_fmt} ₸ бастап) кеңес алғым келеді."
     elif lang == "uz":
         price_text = price_prefix or f"Narxi {min_fmt} ₸ dan"
-        delivery_text = "Qozogʻiston va Oʻzbekiston boʻylab yetkazib berish"
+        delivery_text = "Qozogʻiston va Oʻzbekiston boʻylab yetkazib berish · 14 kun qaytarish"
         btn_text = "WhatsApp orqali yozish"
         msg = f"Assalomu alaykum! «{collection_name}» toʻplami boʻyicha (narxi {min_fmt} ₸ dan) maʼlumot olmoqchiman."
     else:
         price_text = price_prefix or f"Цены от {min_fmt} ₸"
-        delivery_text = "Доставка по всему Казахстану"
+        delivery_text = "Доставка по всему Казахстану · Возврат 14 дней"
         btn_text = "Подобрать в WhatsApp"
         msg = f"Здравствуйте! Подскажите по коллекции «{collection_name}» (от {min_fmt} ₸) и доставке по Казахстану."
     wa_href = f"https://wa.me/77054510584?text={urllib.parse.quote(msg)}"

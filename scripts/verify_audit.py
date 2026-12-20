@@ -1468,6 +1468,11 @@ def run_audit():
             if 'target="_blank"' not in ln:
                 t56_bad.append(f"{hp}: ссылка без target=_blank")
                 break
+    with open("scripts/wa-order.js", "r", encoding="utf-8") as f_ref:
+        wa_js_txt = f_ref.read()
+    for needle in ("livi_wa_ref", "function withRef", "applyRef(a);", "wa_ref"):
+        if needle not in wa_js_txt:
+            t56_bad.append(f"wa-order.js: нет {needle} (код источника ref)")
     if not t56_bad:
         ok("56. Конверсия WhatsApp: все страницы со ссылками wa.me подключают wa-order.js, inline-дублей конверсий нет, переход в мессенджер в новой вкладке (без потери хита)")
     else:
