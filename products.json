@@ -931,9 +931,11 @@
       "clasp": "Акцентный замок-карабин ювелирного класса",
       "packaging": "Фирменная подарочная шкатулка и бархатный мешочек Livi Jewelry"
     },
-    "inStock": true,
+    "inStock": false,
     "featured": true,
-    "drive_id": "1yBZUOdgCtxSy1WKnQh3HxgLUjq3ZHgEc"
+    "drive_id": "1yBZUOdgCtxSy1WKnQh3HxgLUjq3ZHgEc",
+    "archived": true,
+    "archived_at": "2026-12-23"
   },
   {
     "id": "prod_23",
